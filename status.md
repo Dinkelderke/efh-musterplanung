@@ -1,7 +1,7 @@
 # Status
 
-**Erledigt:** Grundlagen (Standort, Klima, Quellenrecherche), Architekturmodell, Bauphysik, Heizlast, Kühllast, Fußbodenheizung/-kühlung, 3D-Leitungsnetz, Kollisionsprüfung (0 ungelöst), Durchbruchslogik.
+**Erledigt:** Phasen 1 bis 6 (Grundlagen, Architektur, TGA-Berechnungen, 53 Pläne, IFC-Modelle, Berichte B-01 bis B-13, Listen, LV, Kosten, Montageunterlagen), Prüfskript mit Zweitrechnung.
 
-**Offen:** Hydraulik, Trinkwasser, Entwässerung, Lüftung, Elektro, Vorbemessung; Pläne; IFC; XLSX/Berichte; Listen, LV, Montageunterlagen; Prüfungen.
+**Offen:** Sichtprüfung der restlichen Pläne, unabhängige Prüfung durch drei Fachrollen, Selbsteinschätzung, Abnahme.
 
-**Nächster Schritt:** `planung/hydraulik.py`
+**Nächster Schritt:** unabhängige Prüfung.

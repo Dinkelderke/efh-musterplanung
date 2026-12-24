@@ -1,0 +1,14 @@
+ifcopenshell
+ezdxf
+openpyxl
+reportlab
+matplotlib
+shapely
+numpy
+scipy
+pymupdf
+trimesh
+manifold3d
+rtree
+pillow
+networkx

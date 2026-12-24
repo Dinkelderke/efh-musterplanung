@@ -45,6 +45,11 @@ def heb():
 from .hydraulik_basis import lam_col
 def _l(w, d): return lam_col(w, d, .1e-3, 1.31e-6)
 GRUBE_Z = -3.435
+# Unbelüftete Anschlussleitungen DIN EN 12056-2 Tab. 4/5, System I (Sekundärquelle, am Original zu prüfen): Nennweite → max. Q_ww l/s; L ≤ 4 m, Höhenunterschied ≤ 1 m, höchstens 3 Bögen 90°, J ≥ 1 %
+QUNB = {"DN 50": .80, "DN 70": 1.50, "DN 90": 2.25, "DN 100": 2.50}; UNB = ("S2", "S3", "S4", "S5", "S10", "S6", "G2", "G3", "G4", "G5", "G6")
+def unbelueftet(i):
+    l = LTG[i]; q = qww(AN[i])[0]; dz = l.pts[0][2]-l.pts[-1][2]; bog = sum(math.degrees(math.acos(max(-1, min(1, sum((y-x)*(w-v) for x, y, v, w in zip(a, b, b, c))/math.dist(a, b)/math.dist(b, c))))) for a, b, c in zip(l.pts, l.pts[1:], l.pts[2:]))/90
+    return dict(q=q, qmax=QUNB[DIM[l.dim][2]], L=l.L, dz=dz, bog=bog, J=gefaelle(l))
 HEB = heb()
 TA = {}
 for i, l in AN.items():

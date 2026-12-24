@@ -1,0 +1,106 @@
+[
+{
+"nr": "B-01",
+"datei": "B-01_Flaechen_Rauminhalte",
+"formeln": 47,
+"fehler": [],
+"vergleich": 49,
+"abw": []
+},
+{
+"nr": "B-02",
+"datei": "B-02_Bauphysik",
+"formeln": 197,
+"fehler": [],
+"vergleich": 25,
+"abw": []
+},
+{
+"nr": "B-03",
+"datei": "B-03_Heizlast",
+"formeln": 469,
+"fehler": [],
+"vergleich": 301,
+"abw": []
+},
+{
+"nr": "B-04",
+"datei": "B-04_Kuehllast",
+"formeln": 37,
+"fehler": [],
+"vergleich": 6,
+"abw": []
+},
+{
+"nr": "B-05",
+"datei": "B-05_Flaechenheizung_Rohrnetz_Pumpen",
+"formeln": 508,
+"fehler": [],
+"vergleich": 181,
+"abw": []
+},
+{
+"nr": "B-06",
+"datei": "B-06_Waermeerzeuger",
+"formeln": 45,
+"fehler": [],
+"vergleich": 26,
+"abw": []
+},
+{
+"nr": "B-07",
+"datei": "B-07_Trinkwasser",
+"formeln": 265,
+"fehler": [],
+"vergleich": 109,
+"abw": []
+},
+{
+"nr": "B-08",
+"datei": "B-08_Entwaesserung",
+"formeln": 84,
+"fehler": [],
+"vergleich": 24,
+"abw": []
+},
+{
+"nr": "B-09",
+"datei": "B-09_Lueftung",
+"formeln": 97,
+"fehler": [],
+"vergleich": 33,
+"abw": []
+},
+{
+"nr": "B-10",
+"datei": "B-10_Elektro_PV",
+"formeln": 90,
+"fehler": [],
+"vergleich": 60,
+"abw": []
+},
+{
+"nr": "B-11",
+"datei": "B-11_Variantenvergleich",
+"formeln": 100,
+"fehler": [],
+"vergleich": 0,
+"abw": []
+},
+{
+"nr": "B-12",
+"datei": "B-12_Tragwerk_Vorbemessung",
+"formeln": 44,
+"fehler": [],
+"vergleich": 26,
+"abw": []
+},
+{
+"nr": "B-13",
+"datei": "B-13_Brandschutz_Rettungswege",
+"formeln": 21,
+"fehler": [],
+"vergleich": 2,
+"abw": []
+}
+]

@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.6480439813
+2461399.657199074
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.6480555558
+2461399.657199074
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{30AD2D97-AA15-4488-B84E-8B82619A0F76}
+{185A04C8-CFF3-4354-BB81-4B9D61B62676}
   9
 $VERSIONGUID
   2
-{3F93D545-E3E1-4BDB-BADA-3A3AA6016772}
+{A4351FE4-B0A3-454D-AAD9-9D4E123C935A}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -8315,7 +8315,7 @@ AcDbText
  40
 1.8
   1
-C3  25 x 2,7
+C3  32 x 3,2
   7
 EFH
  72
@@ -11801,7 +11801,7 @@ AcDbText
  40
 1.8
   1
-C11  20 x 2,8
+C11  25 x 2,7
   7
 EFH
  72
@@ -11839,7 +11839,7 @@ AcDbText
  40
 1.8
   1
-L 1,4 m · Vs 0,38 l/s · 2,3 m/s
+L 1,4 m · Vs 0,38 l/s · 1,3 m/s
   7
 EFH
  72
@@ -15097,7 +15097,7 @@ AcDbText
  40
 1.8
   1
-C13  16 x 2,2
+C13  20 x 2,8
   7
 EFH
  72
@@ -15135,7 +15135,7 @@ AcDbText
  40
 1.8
   1
-L 2,6 m · Vs 0,24 l/s · 2,2 m/s
+L 2,6 m · Vs 0,24 l/s · 1,5 m/s
   7
 EFH
  72
@@ -18721,7 +18721,7 @@ AcDbText
  40
 1.7
   1
-0,98
+0,95
   7
 EFH
  11
@@ -18823,7 +18823,7 @@ AcDbText
  40
 1.7
   1
-2,39
+2,43
   7
 EFH
  11
@@ -18891,7 +18891,7 @@ AcDbText
  40
 1.7
   1
-1,39
+1,43
   7
 EFH
  11
@@ -18953,7 +18953,7 @@ AcDbText
  40
 1.7
   1
-PWC
+PWH
   7
 EFH
  11
@@ -19021,7 +19021,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C11-C15
+C1-C2-C10-W1-W2-W11-W15
   7
 EFH
  11
@@ -19055,7 +19055,7 @@ AcDbText
  40
 1.7
   1
-0,56
+0,53
   7
 EFH
  11
@@ -19157,7 +19157,7 @@ AcDbText
  40
 1.7
   1
-2,70
+2,71
   7
 EFH
  11
@@ -19225,7 +19225,7 @@ AcDbText
  40
 1.7
   1
-1,70
+1,71
   7
 EFH
  11
@@ -19321,7 +19321,7 @@ AcDbText
  40
 1.7
   1
-Dusche EG
+Badewanne
   7
 EFH
  11
@@ -19355,7 +19355,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W2-W11-W15
+C1-C2-C10-W1-W9
   7
 EFH
  11
@@ -19389,7 +19389,7 @@ AcDbText
  40
 1.7
   1
-0,53
+0,55
   7
 EFH
  11
@@ -19423,7 +19423,7 @@ AcDbText
  40
 1.7
   1
-0,35
+0,22
   7
 EFH
  11
@@ -19491,7 +19491,7 @@ AcDbText
  40
 1.7
   1
-2,71
+2,82
   7
 EFH
  11
@@ -19559,7 +19559,7 @@ AcDbText
  40
 1.7
   1
-1,71
+1,82
   7
 EFH
  11
@@ -19655,7 +19655,7 @@ AcDbText
  40
 1.7
   1
-Badewanne
+Spüle
   7
 EFH
  11
@@ -19689,7 +19689,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W9
+C1-C2-C10-W1-W2-W3-W4-W5
   7
 EFH
  11
@@ -19723,7 +19723,7 @@ AcDbText
  40
 1.7
   1
-0,55
+0,50
   7
 EFH
  11
@@ -19757,7 +19757,7 @@ AcDbText
  40
 1.7
   1
-0,22
+0,23
   7
 EFH
  11
@@ -19825,7 +19825,7 @@ AcDbText
  40
 1.7
   1
-2,82
+2,86
   7
 EFH
  11
@@ -19893,7 +19893,7 @@ AcDbText
  40
 1.7
   1
-1,82
+1,86
   7
 EFH
  11
@@ -19955,7 +19955,7 @@ AcDbText
  40
 1.7
   1
-PWH
+PWC
   7
 EFH
  11
@@ -19989,7 +19989,7 @@ AcDbText
  40
 1.7
   1
-Spüle
+Dusche EG
   7
 EFH
  11
@@ -20023,7 +20023,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W2-W3-W4-W5
+C1-C2-C3-C11-C15
   7
 EFH
  11
@@ -20057,7 +20057,7 @@ AcDbText
  40
 1.7
   1
-0,50
+0,40
   7
 EFH
  11
@@ -20091,7 +20091,7 @@ AcDbText
  40
 1.7
   1
-0,23
+0,35
   7
 EFH
  11
@@ -20159,7 +20159,7 @@ AcDbText
  40
 1.7
   1
-2,86
+2,87
   7
 EFH
  11
@@ -20227,7 +20227,7 @@ AcDbText
  40
 1.7
   1
-1,86
+1,87
   7
 EFH
  11
@@ -20289,7 +20289,7 @@ AcDbText
  40
 1.7
   1
-PWC
+PWH
   7
 EFH
  11
@@ -20323,7 +20323,7 @@ AcDbText
  40
 1.7
   1
-Außenzapfstelle DN 15
+Waschtisch EG
   7
 EFH
  11
@@ -20357,7 +20357,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C4-C5-C6-C7
+C1-C2-C10-W1-W2-W11-W16
   7
 EFH
  11
@@ -20391,7 +20391,7 @@ AcDbText
  40
 1.7
   1
-1,05
+0,48
   7
 EFH
  11
@@ -20425,7 +20425,7 @@ AcDbText
  40
 1.7
   1
-0,18
+0,23
   7
 EFH
  11
@@ -20493,7 +20493,7 @@ AcDbText
  40
 1.7
   1
-2,38
+2,89
   7
 EFH
  11
@@ -20527,7 +20527,7 @@ AcDbText
  40
 1.7
   1
-0,5
+1,0
   7
 EFH
  11
@@ -20561,7 +20561,7 @@ AcDbText
  40
 1.7
   1
-1,88
+1,89
   7
 EFH
  11
@@ -20623,7 +20623,7 @@ AcDbText
  40
 1.7
   1
-PWH
+PWC
   7
 EFH
  11
@@ -20657,7 +20657,7 @@ AcDbText
  40
 1.7
   1
-Waschtisch EG
+Außenzapfstelle DN 15
   7
 EFH
  11
@@ -20691,7 +20691,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W2-W11-W16
+C1-C2-C3-C4-C5-C6-C7
   7
 EFH
  11
@@ -20725,7 +20725,7 @@ AcDbText
  40
 1.7
   1
-0,48
+0,98
   7
 EFH
  11
@@ -20759,7 +20759,7 @@ AcDbText
  40
 1.7
   1
-0,23
+0,18
   7
 EFH
  11
@@ -20827,7 +20827,7 @@ AcDbText
  40
 1.7
   1
-2,89
+2,45
   7
 EFH
  11
@@ -20861,7 +20861,7 @@ AcDbText
  40
 1.7
   1
-1,0
+0,5
   7
 EFH
  11
@@ -20895,7 +20895,7 @@ AcDbText
  40
 1.7
   1
-1,89
+1,95
   7
 EFH
  11
@@ -20991,7 +20991,7 @@ AcDbText
  40
 1.7
   1
-Waschtisch EG
+Dusche KG
   7
 EFH
  11
@@ -21025,7 +21025,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C11-C16
+C1-C2-C3-C4-C12
   7
 EFH
  11
@@ -21059,7 +21059,7 @@ AcDbText
  40
 1.7
   1
-0,49
+0,59
   7
 EFH
  11
@@ -21093,7 +21093,7 @@ AcDbText
  40
 1.7
   1
-0,23
+0,06
   7
 EFH
  11
@@ -21161,7 +21161,7 @@ AcDbText
  40
 1.7
   1
-2,90
+2,96
   7
 EFH
  11
@@ -21229,7 +21229,7 @@ AcDbText
  40
 1.7
   1
-1,90
+1,96
   7
 EFH
  11
@@ -21325,7 +21325,7 @@ AcDbText
  40
 1.7
   1
-Handwaschbecken
+Geschirrspüler
   7
 EFH
  11
@@ -21359,7 +21359,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C11-C16
+C1-C2-C3-C4-C5-C6
   7
 EFH
  11
@@ -21393,7 +21393,7 @@ AcDbText
  40
 1.7
   1
-0,49
+0,95
   7
 EFH
  11
@@ -21427,7 +21427,7 @@ AcDbText
  40
 1.7
   1
-0,23
+0,20
   7
 EFH
  11
@@ -21495,7 +21495,7 @@ AcDbText
  40
 1.7
   1
-2,90
+2,46
   7
 EFH
  11
@@ -21529,7 +21529,7 @@ AcDbText
  40
 1.7
   1
-1,0
+0,5
   7
 EFH
  11
@@ -21563,7 +21563,7 @@ AcDbText
  40
 1.7
   1
-1,90
+1,96
   7
 EFH
  11
@@ -21625,7 +21625,7 @@ AcDbText
  40
 1.7
   1
-PWC
+PWH
   7
 EFH
  11
@@ -21693,7 +21693,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C4-C12
+C1-C2-C10-W1-W2-W3-W12
   7
 EFH
  11
@@ -21727,7 +21727,7 @@ AcDbText
  40
 1.7
   1
-0,62
+0,56
   7
 EFH
  11
@@ -21829,7 +21829,7 @@ AcDbText
  40
 1.7
   1
-2,93
+2,98
   7
 EFH
  11
@@ -21897,7 +21897,7 @@ AcDbText
  40
 1.7
   1
-1,93
+1,98
   7
 EFH
  11
@@ -21993,7 +21993,7 @@ AcDbText
  40
 1.7
   1
-Geschirrspüler
+Waschtisch EG
   7
 EFH
  11
@@ -22027,7 +22027,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C4-C5-C6
+C1-C2-C3-C11-C16
   7
 EFH
  11
@@ -22061,7 +22061,7 @@ AcDbText
  40
 1.7
   1
-0,98
+0,33
   7
 EFH
  11
@@ -22095,7 +22095,7 @@ AcDbText
  40
 1.7
   1
-0,20
+0,23
   7
 EFH
  11
@@ -22163,7 +22163,7 @@ AcDbText
  40
 1.7
   1
-2,43
+3,06
   7
 EFH
  11
@@ -22197,7 +22197,7 @@ AcDbText
  40
 1.7
   1
-0,5
+1,0
   7
 EFH
  11
@@ -22231,7 +22231,7 @@ AcDbText
  40
 1.7
   1
-1,93
+2,06
   7
 EFH
  11
@@ -22293,7 +22293,7 @@ AcDbText
  40
 1.7
   1
-PWH
+PWC
   7
 EFH
  11
@@ -22327,7 +22327,7 @@ AcDbText
  40
 1.7
   1
-Dusche KG
+Handwaschbecken
   7
 EFH
  11
@@ -22361,7 +22361,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W2-W3-W12
+C1-C2-C3-C11-C16
   7
 EFH
  11
@@ -22395,7 +22395,7 @@ AcDbText
  40
 1.7
   1
-0,56
+0,33
   7
 EFH
  11
@@ -22429,7 +22429,7 @@ AcDbText
  40
 1.7
   1
-0,06
+0,23
   7
 EFH
  11
@@ -22497,7 +22497,7 @@ AcDbText
  40
 1.7
   1
-2,98
+3,06
   7
 EFH
  11
@@ -22565,7 +22565,7 @@ AcDbText
  40
 1.7
   1
-1,98
+2,06
   7
 EFH
  11
@@ -26749,7 +26749,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T15:33:11.962352+00:00
+1.4.5 @ 2026-12-24T15:46:22.632305+00:00
   0
 VISUALSTYLE
   5
@@ -33311,7 +33311,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T15:33:12.047798+00:00
+1.4.5 @ 2026-12-24T15:46:22.713305+00:00
   0
 ENDSEC
   0
