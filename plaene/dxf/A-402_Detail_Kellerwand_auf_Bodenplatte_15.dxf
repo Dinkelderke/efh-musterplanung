@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.6981944446
+2461399.7170949075
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.6981944446
+2461399.7170949075
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{DBFC1E7B-3A1A-46C6-B7DC-1D63159E8209}
+{4DCDB409-5629-436F-8B31-BE16F658F947}
   9
 $VERSIONGUID
   2
-{1EE93321-4D52-44A5-A637-FDDDE701D212}
+{1AE292DD-B148-462B-96E1-B645974F16FA}
   9
 $EXTNAMES
 290
@@ -14199,7 +14199,7 @@ AcDbText
  40
 1.9
   1
-Einwirkung W1.1-E: Bodenfeuchte und nicht drückendes Wasser; stark durchlässiger Baugrund und Verfüllung mit kf > 1·10⁻⁴ m/s nachweisen
+Einwirkung W1.1-E: Bodenfeuchte und nicht drückendes Wasser; stark durchlässiger Baugrund und Verfüllung mit kf > 0,0001 m/s nachweisen
   7
 EFH
  11
@@ -14233,7 +14233,7 @@ AcDbText
  40
 1.9
   1
-(Annahme Kiessand 2·10⁻⁴ m/s). Sonst Dränung (W1.2-E) oder Lastfall W2.1-E, Bedarfsposition im LV.
+(Annahme Kiessand 0,0002 m/s). Sonst Dränung (W1.2-E) oder Lastfall W2.1-E, Bedarfsposition im LV.
   7
 EFH
  11
@@ -17545,7 +17545,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:45:24.192000+00:00
+1.4.5 @ 2026-12-24T17:12:37.424301+00:00
   0
 VISUALSTYLE
   5
@@ -24107,7 +24107,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:45:24.358803+00:00
+1.4.5 @ 2026-12-24T17:12:37.567136+00:00
   0
 ENDSEC
   0

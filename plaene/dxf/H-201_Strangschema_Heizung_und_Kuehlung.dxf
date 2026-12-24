@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.698738426
+2461399.717592593
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.698738426
+2461399.717592593
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{36E6859B-8897-4844-B588-047CB2B67462}
+{3C8C79B5-5971-4633-B234-4D744760FCF7}
   9
 $VERSIONGUID
   2
-{F20E63D1-FE50-49A8-BAF3-BDFBF7CA63C6}
+{9C47A227-DD9D-46F8-BCEB-1D7CAB910102}
   9
 $EXTNAMES
 290
@@ -7151,7 +7151,7 @@ AcDbText
  40
 1.8
   1
-H1V 28 x 1,2, 575 l/h, 0,31 m/s, Dämmung 30
+H1V 28 x 1,2, 574 l/h, 0,31 m/s, Dämmung 30
   7
 EFH
  72
@@ -8309,7 +8309,7 @@ AcDbText
  40
 2.2
   1
-H08 Verteiler EG Uponor Vario S, 11 Kreise  ·  Σ 575 l/h  ·  H 1,25 m
+H08 Verteiler EG Uponor Vario S, 11 Kreise  ·  Σ 574 l/h  ·  H 1,25 m
   7
 EFHB
  11
@@ -11279,7 +11279,7 @@ AcDbText
  40
 1.8
   1
-88 m
+87 m
   7
 EFH
  72
@@ -11351,7 +11351,7 @@ AcDbText
  40
 1.8
   1
-62 l/h
+60 l/h
   7
 EFH
  72
@@ -19691,7 +19691,7 @@ AcDbText
  40
 1.7
   1
-88
+87
   7
 EFH
  11
@@ -19725,7 +19725,7 @@ AcDbText
  40
 1.7
   1
-62
+60
   7
 EFH
  11
@@ -19759,7 +19759,7 @@ AcDbText
  40
 1.7
   1
-25,0
+24,1
   7
 EFH
  11
@@ -19793,7 +19793,7 @@ AcDbText
  40
 1.7
   1
-3,5
+3,4
   7
 EFH
  11
@@ -19827,7 +19827,7 @@ AcDbText
  40
 1.7
   1
-36,8
+37,9
   7
 EFH
  11
@@ -19861,7 +19861,7 @@ AcDbText
  40
 1.7
   1
-40,0
+40,9
   7
 EFH
  11
@@ -19895,7 +19895,7 @@ AcDbText
  40
 1.7
   1
-1,03
+1,01
   7
 EFH
  11
@@ -27589,7 +27589,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:46:11.829022+00:00
+1.4.5 @ 2026-12-24T17:13:20.311216+00:00
   0
 VISUALSTYLE
   5
@@ -34151,7 +34151,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:46:11.915972+00:00
+1.4.5 @ 2026-12-24T17:13:20.397367+00:00
   0
 ENDSEC
   0

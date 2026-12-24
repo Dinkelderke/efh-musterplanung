@@ -76,8 +76,8 @@ def grund(f, g, art="arch", stempel=True):
         f.linie([(3.86, 6.46), (4.91, 6.46), (4.91, 8.725)], "A-GRAU" if G else "A-TREPPE", .5)
     else:
         q = GRUBE; f.rechteck(q["x0"], q["y0"], q["x1"], q["y1"], "A-GRAU" if G else "A-VERDECKT")
-STP = {"E01": (3.9, 1.9), "E02": (1.9, 6.35), "E03": (9.2, 5.42), "E04": (7.0, 7.7), "E05": (8.78, 6.98), "E06": (8.62, 8.90), "E07": (10.95, 8.05), "E08": (13.6, 3.5), "E09": (9.6, 3.0), "E10": (13.65, 7.0),
-       "K01": (8.6, 5.42), "K02": (8.9, 8.05), "K03": (9.5, 2.4), "K04": (14.12, 5.45), "K05": (2.6, 2.4), "K06": (6.6, 2.4), "K07": (13.75, 8.45), "K08": (13.2, 2.4), "K09": (2.0, 7.4)}
+STP = {"E01": (3.9, 1.9), "E02": (1.9, 6.35), "E03": (7.05, 5.72), "E04": (7.0, 7.7), "E05": (8.78, 6.98), "E06": (8.62, 8.90), "E07": (10.95, 8.05), "E08": (13.6, 3.5), "E09": (9.6, 3.0), "E10": (13.65, 7.0),
+       "K01": (8.6, 5.42), "K02": (8.9, 8.05), "K03": (9.5, 2.4), "K04": (13.75, 5.72), "K05": (2.6, 2.4), "K06": (6.6, 2.4), "K07": (13.75, 9.32), "K08": (13.2, 2.4), "K09": (2.0, 7.4)}
 def stempel(f, g, kurz=False, extra=None):
     for r in raeume(g):
         z = [f"{r.nr} {r.name}"]
@@ -85,7 +85,7 @@ def stempel(f, g, kurz=False, extra=None):
             z += [f"A = {z_(r.nrf)} m²   U = {z_(r.fertig.length)} m", f"LH = {z_(r.lh)} m   {r.belag}", f"OKFF {kote(OKFF[g])} / OKRD {kote(OKRD[g])}"]
         if extra and extra.get(r.nr): z += extra[r.nr]
         x, y = STP[r.nr]; h = 1.9 if not kurz else 1.8
-        if r.nr in ("E04", "E05", "E06", "E07") and not kurz: z = [f"{r.nr}", r.name, f"{z_(r.nrf)} m²"]
+        if r.nr in ("E04", "E05", "E06", "E07", "K04") and not kurz: z = [f"{r.nr}", r.name, f"{z_(r.nrf)} m²"]
         f.notiz([(x, y)], z, h, nah=False, linie=False, rahmen=not kurz, prio=2, fett=False)
 def achsen(f, g, ex=1.9):
     for n, x in ACHSEN_X: f.achse(x, n, "x", -.45, D+ex)

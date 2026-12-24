@@ -4,11 +4,11 @@ from .haus import *
 SAN = [
  dict(id="E07.1", raum="E07", art="Dusche", name="Dusche bodengleich 90/100, Duschrinne wandnah", r=(9.725, 6.485, 10.625, 7.485), ok=0, kw="C15", ww="W15", sw="S2", el="Unterputz-Thermostat, UK Körper +1,10", vr="KW/WW 0,15 l/s"),
  dict(id="E07.2", raum="E07", art="WC", name="Wand-WC spülrandlos", r=(9.725, 7.82, 10.265, 8.18), ok=.42, kw="C15", ww=None, sw="S3", el="Vorwandelement WC, Bauhöhe 1,12 m, UP-Spülkasten", vr="0,13 l/s"),
- dict(id="E07.3", raum="E07", art="WT", name="Doppelwaschtisch 120, zwei Becken, Beckenmitten 60 cm", r=(9.725, 8.45, 10.205, 9.65), ok=.86, kw="C16", ww="W16", sw="S11", el="2 Vorwandelemente WT, 4 Eckventile", vr="je Becken KW/WW 0,07 l/s"),
+ dict(id="E07.3", raum="E07", art="WT", name="Doppelwaschtisch 120, zwei Becken, Beckenmitten 60 cm", r=(9.725, 8.45, 10.205, 9.65), ok=.86, mehr=("C20", "W17", "S12"), kw="C19", ww="W16", sw="S11", el="2 Vorwandelemente WT, 4 Eckventile", vr="je Becken KW/WW 0,07 l/s"),
  dict(id="E07.4", raum="E07", art="Wanne", name="Badewanne 180/80", r=(11.485, 8.00, 12.285, 9.80), ok=.58, kw="C9", ww="W9", sw="S6", el="UP-Wannenarmatur, UK Körper +0,60", vr="KW/WW 0,15 l/s"),
  dict(id="E07.5", raum="E07", art="HHK", name="Handtuchheizkörper elektrisch 600 W, 600 x 1200", r=(12.225, 7.36, 12.285, 7.96), ok=1.80, kw=None, ww=None, sw=None, el="UP-Dose +0,60, Schutzbereich beachten", vr="-"),
  dict(id="E06.1", raum="E06", art="WC", name="Wand-WC spülrandlos", r=(8.77, 8.115, 9.13, 8.655), ok=.42, kw="C18", ww=None, sw="S4", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
- dict(id="E06.2", raum="E06", art="WT", name="Handwaschbecken 45/28, nur kalt", r=(9.13, 8.90, 9.41, 9.35), ok=.86, kw="C16", ww=None, sw="S10", el="Eckventil +0,55", vr="KW 0,07 l/s"),
+ dict(id="E06.2", raum="E06", art="WT", name="Handwaschbecken 45/28, nur kalt", r=(9.13, 8.825, 9.41, 9.275), ok=.86, kw="C16", ww=None, sw="S10", el="Eckventil +0,55", vr="KW 0,07 l/s"),
  dict(id="K04.1", raum="K04", art="WC", name="Wand-WC spülrandlos", r=(12.77, 6.36, 13.13, 6.90), ok=.42, kw="C12", ww=None, sw="G1", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
  dict(id="K04.2", raum="K04", art="WT", name="Waschtisch 60", r=(13.45, 6.43, 14.05, 6.90), ok=.86, kw="C12", ww="W12", sw="G6", el="Vorwandelement WT", vr="KW/WW 0,07 l/s"),
  dict(id="K04.3", raum="K04", art="Dusche", name="Dusche bodengleich 90/90, Rinne nordseitig", r=(14.325, 6.00, 15.24, 6.90), ok=0, kw="C12", ww="W12", sw="G2", el="UP-Thermostat +1,10", vr="KW/WW 0,15 l/s"),
@@ -30,7 +30,7 @@ _r("E02", ("SD", .8, 9.77, 1.10, "F14"), ("SD", 2.95, 9.77, 1.10, "F14"), ("SD",
 _r("E03", ("L", 6.6, 5.75, 0, "F18"), ("L", 10.2, 5.75, 0, "F18"), ("WL", 3.90, 8.2, 2.0, "F18"), ("K", 7.95, 5.16, 1.05, "F18"), ("K", 11.1, 6.33, 1.05, "F18"), ("S", 9.75, 6.33, .3, "F20"), ("RWM", 9.3, 5.75, 0, "F25"))
 _r("E04", ("L", 7.1, 8.0, 0, "F18"), ("W", 7.99, 9.70, 1.05, "F18"), ("SD", 7.99, 7.4, .3, "F20"), ("D", 7.99, 7.1, 1.5, "F25"), ("TH", 7.99, 8.5, 1.5, "F3"))
 _r("E05", ("L", 8.78, 6.85, 0, "F18"), ("A", 9.36, 6.60, 1.05, "F18"), ("S", 9.36, 6.90, .3, "F20"))
-_r("E06", ("L", 8.75, 9.2, 0, "F21"), ("A", 8.19, 8.75, 1.05, "F21"), ("S", 9.36, 9.55, 1.15, "F22"))
+_r("E06", ("L", 8.75, 9.2, 0, "F21"), ("A", 7.99, 8.80, 1.05, "F21"), ("S", 9.36, 9.55, 1.15, "F22"))
 _r("E07", ("L", 10.8, 7.9, 0, "F21"), ("WL", 9.57, 9.05, 1.95, "F21"), ("A", 11.15, 6.53, 1.05, "F21"), ("SF", 9.57, 9.72, 1.15, "F22"), ("F", 12.24, 7.65, .6, "F7"), ("TH", 11.0, 6.53, 1.5, "F3"))
 _r("E08", ("L", 13.3, 2.6, 0, "F21"), ("W", 12.42, 4.89, 1.05, "F21"), ("SD", 12.75, .22, .3, "F19"), ("SD", 14.95, .22, .3, "F19"), ("SD", 15.27, 3.6, .3, "F19"), ("D", 15.27, 3.3, .3, "F25"), ("RF", 12.25, 4.89, 1.25, "F24"), ("TH", 11.33, 4.5, 1.5, "F3"), ("RWM", 13.3, 3.4, 0, "F25"))
 _r("E09", ("L", 9.5, 2.5, 0, "F21"), ("A", 10.03, 4.89, 1.05, "F21"), ("SD", 8.9, .22, .3, "F19"), ("SD", 10.6, .22, .3, "F19"), ("SD", 11.12, 3.4, .3, "F19"), ("D", 10.75, .22, .3, "F25"), ("RF", 9.85, 4.89, 1.05, "F24"), ("TH", 11.12, 4.5, 1.5, "F3"), ("RWM", 9.5, 3.4, 0, "F25"))
@@ -47,7 +47,7 @@ _r("K09", ("L", 1.9, 7.4, 0, "F23"), ("A", 3.64, 6.35, 1.05, "F23"), ("S", 3.64,
 # Abweichende Übergabepunkte (Leitungsende liegt an einem anderen Objekt): (Objekt, Leitung) -> (Punkt, Anschlussart)
 _T = "T-Stück durchgeschleift, Stich ≤ 0,7 m"
 ANSCHL = {("E07.2", "C15"): ((9.57, 8.00, .95), _T), ("E02.2", "C6"): ((2.05, 9.68, .35), "Kombi-Eckventil an Spüle"), ("E02.2", "S8a"): ((1.90, 9.665, .47), "Geräteanschluss am Spülensiphon"),
- ("K04.1", "C12"): ((12.95, 6.96, -2.025), _T), ("K04.2", "C12"): ((13.65, 6.96, -2.425), _T), ("K04.2", "W12"): ((13.85, 7.05, -2.425), _T), ("E07.3", "C16"): ((9.67, 8.85, .55), "Eckventil Becken Süd (C19)"), ("E07.3", "W16"): ((9.67, 8.65, .55), "Eckventil Becken Süd (W16)")}
+ ("K04.1", "C12"): ((12.95, 6.96, -2.025), _T), ("K04.2", "C12"): ((13.85, 6.96, -2.425), _T), ("K04.2", "W12"): ((13.65, 6.96, -2.425), _T), ("E07.3", "C19"): ((9.67, 8.85, .55), "Eckventil Becken Süd kalt"), ("E07.3", "W16"): ((9.67, 8.65, .55), "Eckventil Becken Süd warm"), ("E07.3", "C20"): ((9.67, 9.45, .55), "Eckventil Becken Nord kalt"), ("E07.3", "W17"): ((9.67, 9.25, .55), "Eckventil Becken Nord warm")}
 ACHSEN_X = [("1", 0.0), ("2", 3.7725), ("3", 6.0475), ("4", 7.7725), ("5", W)]
 ACHSEN_Y = [("A", 0.0), ("B", 5.0225), ("C", D)]
 def lage(x=None, y=None):

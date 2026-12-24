@@ -39,8 +39,10 @@ class Sch:
             p.linie([(x, y), (x+o[0]*.5, y+o[1]*.5)], L, .18, c); p.kreis(x+o[0], y+o[1], 1.9, L, .25, c, fill=(255, 255, 255)); p.text(x+o[0], y+o[1]-.65, t, 1.3, "m", farbe=c, pruef=False)
             if pos in A_: s.bez(x+o[0]*1.6, y+o[1]*1.6-(0 if seite in "lr" else 0), pos, seite, 1.6 if seite in "ou" else .8, 1.7)
             return
+        elif art == "DUR":
+            p.kreis(x, y, 1.7, L, .25, c, fill=(255, 255, 255)); p.linie([q(-1.7, 0), q(1.7, 0)], L, .5, c); g = Polygon([(x+1.7, y-1.0), (x+1.7, y+1.0), (x+3.4, y)]) if seite != "l" else Polygon([(x-1.7, y-1.0), (x-1.7, y+1.0), (x-3.4, y)]); p.fuell(g, (1, 1, 1)); p.umriss(g, L, .25, c)
         else: p.fuell(box(x-r, y-r*.8, x+r, y+r*.8), (1, 1, 1)); p.rechteck(x-r, y-r*.8, x+r, y+r*.8, L, .25, c); p.text(x, y-.6, {"LA": "LA", "SF": "SF"}.get(art, "?"), 1.4, "m", farbe=c, pruef=False)
-        if pos in A_: s.bez(x, y, pos, seite, 3.2 if seite in "ou" else 2.6, 1.7)
+        if pos in A_: s.bez(x, y+(3.0 if art == "DUR" else 0), pos, seite, 3.2 if seite in "ou" else 2.6, 1.7)
     def rvab(s, pos, x, y, seite="r"):
         """Rückflussverhinderer mit Durchlass nach unten"""
         c = GR_ if s.grau else SW_; r = 2.2; g = Polygon([(x-r*.55, y+r), (x+r*.55, y+r), (x, y-r*.8)]); s.p.fuell(g, (1, 1, 1)); s.p.umriss(g, "T-GERAET", .25, c); s.p.linie([(x-r*.6, y-r*.8), (x+r*.6, y-r*.8)], "T-GERAET", .35, c); s.bez(x, y, pos, seite, 2.6, 1.7)
@@ -63,7 +65,7 @@ def anlage_z(b, kuehl=False):
     S.ger(292, 300, 338, 400, ["T01", "VIH RW 300/3 BR", "281 l", "WT 3,12 m²"]); b.p.linie([(292, 380), (322, 380), (300, 372), (322, 364), (300, 356), (322, 348), (300, 340), (322, 332), (292, 320)], "L-HV", .35, S.c("HV")); S.arm("M03:TF", 338, 365, True, "r"); S.bez(343, 365, "M03", "r", 2)
     R([(292, 320), (270, 320), (270, 285)], "HR", V("H-SPR"), 1, -1); S.arm("H29", 281, 320, True, "u")
     S.grau = False
-    R([(315, 300), (315, 252)], "PWC", "C10 25 x 2,7", 0, 1); S.arm("T23", 315, 262, False, "r"); b.p.text(315, 247, "von T-201", 1.8, "m"); S.arm("T42", 315, 280, False, "r"); b.p.linie([(313, 280), (306, 280)], "L-PWC", .35); b.p.kreis(301, 280, 5, "T-GERAET", .35); b.p.text(301, 279, "T02", 1.8, "m")
+    R([(315, 300), (315, 252)], "PWC", "C10 25 x 2,7", 0, 1); S.arm("T23", 315, 262, False, "r"); b.p.text(315, 247, "von T-201", 1.8, "m"); S.arm("T42", 315, 280, False, "l"); b.p.linie([(311.6, 280), (306, 280)], "L-PWC", .35); b.p.kreis(301, 280, 5, "T-GERAET", .35); b.p.text(301, 279, "T02", 1.8, "m")
     R([(315, 400), (315, 505)], "PWH", "W1 25 x 2,7", 0, 1); S.arm("T31", 315, 480, False, "l"); S.arm("T32", 315, 490, False, "r"); b.p.text(315, 508, "PWH zu T-201", 1.8, "m")
     R([(355, 505), (355, 385), (338, 385)], "PWH-C", "Z-C1 16 x 2,2", 0, 1); S.arm("T41", 355, 440, False, "r"); S.arm("T40", 355, 433.5, False, "r"); S.arm("T39", 355, 427, False, "r"); S.pumpe(355, 416, False, "T05"); S.rvab("T38", 355, 404); S.arm("T43", 355, 394, False, "r"); b.p.text(355, 508, "PWH-C", 1.8, "m")
     # Erzeugerkreis
@@ -153,7 +155,7 @@ def t201():
     for k, x in xs.items(): S.kn(x, yk, "PWC")
     S.arm("T24", 238, yk, True, "u"); S.arm("T44", 172, yk, True, "u")
     # Speicher
-    S.ger(180, 285, 212, 345, ["T01", "VIH RW 300/3", "281 l"]); R([(215, yk), (215, 300), (212, 300)], "PWC", T("C10"), 0, 1); S.arm("T23", 215, 338, False, "r"); S.arm("T42", 215, 316, False, "r"); b.p.linie([(217, 316), (224, 316)], "L-PWC", .35); b.p.kreis(229, 316, 5, "T-GERAET", .35); b.p.text(229, 315, "T02", 1.8, "m"); b.p.text(229, 307, "18 l, p0 3,3 bar, durchströmt", 1.7, "l")
+    S.ger(180, 285, 212, 345, ["T01", "VIH RW 300/3", "281 l"]); R([(215, yk), (215, 300), (212, 300)], "PWC", T("C10"), 0, 1); S.arm("T23", 215, 338, False, "r"); S.arm("T42", 215, 316, False, "r"); b.p.linie([(218.4, 316), (224, 316)], "L-PWC", .35); b.p.kreis(229, 316, 5, "T-GERAET", .35); b.p.text(229, 315, "T02", 1.8, "m"); b.p.text(229, 307, "18 l, p0 3,3 bar, durchströmt", 1.7, "l")
     xw = {"TW1": 150, "TW2": 285, "TW3": 385, "TW4": 500}
     R([(196, 345), (196, yw)], "PWH", None); S.kn(196, yw, "PWH"); S.arm("T31", 196, 352, False, "l"); S.arm("T32", 196, 360, False, "r"); b.p.text(194, 374, "W1  25 x 2,7", 1.8, "r", farbe=S.c("PWH"), pruef=False)
     R([(196, yw), (150, yw)], "PWH"); 
@@ -172,14 +174,14 @@ def t201():
     obj(370, 311, ["K04.1", "WC", "0,13"]); obj(397, 311, ["K04.2", "WT", "0,07"]); obj(422, 311, ["K04.3", "Dusche", "0,15"])
     R([(480, yk), (480, 322)], "PWC", T("C13"), 0, -1, an=.75); S.arm("T27", 480, 396, False, "l"); R([(480, 332), (508, 332), (508, 322)], "PWC", ["C17"], 0, 1); S.kn(480, 332, "PWC"); R([(500, yw), (515, yw), (515, 322)], "PWH", T("W13")[:1], 1, 1); S.arm("T35", 515, 376, False, "r"); obj(480, 311, ["K03.1", "WM", "0,15"]); obj(511, 311, ["K03.2", "Ausguss", "0,15"])
     # Küche
-    R([(480, yk), (560, yk), (560, 500)], "PWC", T("C6"), 1, -1, an=.6); S.arm("T28", 492, yk, True, "u"); R([(500, yw), (575, yw), (575, 500)], "PWH", None); b.p.text(577, 400, "W5  16 x 2,2", 1.8, "l", farbe=S.c("PWH"), pruef=False); S.arm("T36", 508, yw, True, "o"); R([(575, 490), (590, 490), (590, yz), (170, yz), (170, 320), (180, 320)], "PWH-C", None); S.kn(575, 490, "PWH"); b.p.text(330, yz+1.2, f"Z-C1  16 x 2,2 · L {z_(LTG['Z-C1'].L, 1)} m · {z_(ZIRK['V']*1000, 0)} l/h · {z_(ZIRK['w'])} m/s", 1.8, "m", farbe=S.c("PWH-C"), pruef=False)
+    R([(480, yk), (560, yk), (560, 500)], "PWC", T("C6"), 1, -1, an=.6); S.arm("T28", 492, yk, True, "u"); R([(500, yw), (575, yw), (575, 500)], "PWH", None); b.p.text(577, 400, "W5  16 x 2,2", 1.8, "l", farbe=S.c("PWH"), pruef=False); S.arm("T36", 540, yw, True, "o"); R([(575, 490), (590, 490), (590, yz), (170, yz), (170, 320), (180, 320)], "PWH-C", None); S.kn(575, 490, "PWH"); b.p.text(330, yz+1.2, f"Z-C1  16 x 2,2 · L {z_(LTG['Z-C1'].L, 1)} m · {z_(ZIRK['V']*1000, 0)} l/h · {z_(ZIRK['w'])} m/s", 1.8, "m", farbe=S.c("PWH-C"), pruef=False)
     S.arm("T41", 170, 361, False, "l"); S.arm("T40", 170, 355.5, False, "l"); S.arm("T39", 170, 350, False, "l"); S.pumpe(170, 341, False, "T05", "l"); S.rvab("T38", 170, 332.5, "l"); S.arm("T43", 170, 326, False, "l")
     obj(568, 500, ["E02.1", "Spüle", "0,07"]); obj(540, 500, ["E02.2", "GSP kalt", "0,07"]); R([(560, 488), (540, 488), (540, 500)], "PWC"); S.kn(560, 488, "PWC"); R([(560, 478), (612, 478)], "PWC", ["C7  20 x 2,8"], 0, 1); S.kn(560, 478, "PWC"); S.ger(612, 472, 632, 484, ["Außenzapf-", "stelle frostsicher"], 1.6); S.arm("T30", 604, 478, True, "u")
     t = [["Fließweg", "Entnahmestelle", "Leitungen", "Δp Rohr bar", "Δp geod. bar", "WZ + HWS bar", "Fließdruck bar", "Mindest bar", "Reserve bar"]]+[[n["art"], n["e"], "-".join(n["weg"]), z_(n["rohr"]), z_(n["geo"]), z_(n["wz"]+n["hws"]), z_(n["pf"]), z_(n["pmin"], 1), z_(n["res"])] for n in TN[:12]]; y = b.p.tabelle(28, 238, [14, 40, 78, 18, 18, 20, 20, 16, 16], t, 1.7, "Druckbilanz (12 ungünstigste Entnahmestellen, Versorgungsdruck 4,0 bar)")
     t = [["Hygiene / Betrieb", "Festlegung"], ["PWC", "≤ 25 °C, nach 30 s Ablauf; Trennung von Heizungsleitungen, Dämmung 13 mm"], ["PWH", "Speicher 50 bis 55 °C, Zirkulation ΔT ≤ 5 K; Zapftemperatur ≥ 50 °C bei Speicher 55 °C; Probenahme T21, T32, T40"], ["Wasserwechsel", "vollständig spätestens nach 72 h, Endstränge durchgeschleift (WC/Dusche); Betriebsunterbrechung > 7 d: Spülplan"], ["Außenzapfstelle", "T30 absperren und entleeren im Winter; Inhalt C7 < 0,1 l"], ["Verbrühschutz", SOLL["verbrueh"]], ["Zirkulation", SOLL["zirk"]], ["Desinfektion", SOLL["desinf"]]]; b.p.tabelle(290, 238, [28, 150], t, 1.7, "Hygiene DVGW W 551 / DIN 1988-200, VDI 6023")
     return fertig(b, ["Berechnung differenziert nach DIN 1988-300, siehe Bericht und XLSX Trinkwasser.", "Zahl im Objektfeld = Berechnungsdurchfluss VR in l/s je Seite (KW/WW).", "Rohrsystem Viega Raxofix; Anbindungen WT/WC über Doppelwandscheiben durchgeschleift."], lg("PWC", "PWH", "PWH-C")+leg_arm()[:2]+[("S", "PN", "Probenahmeventil")])
 def s201():
-    GZ = OKRD["KG"]-GRUBE["t"]
+    GZ = GRUBE_OK
     b = Blatt("S-201", "Strangschema Entwässerung", "A1", "1:50 (Höhen)", "Entwässerung"); f = b.feld(28, 255, 600, 300, 50, 0, -3.75); S = Sch(f); LN_ = "A-WAND"; P0, X0 = f.P, f.X; tr = lambda p: (5+(p[0]-5)*1.45 if p[0] > 5 else p[0], p[1]); f.P = lambda p: P0(tr(p)); f.X = lambda p: X0(tr(p))
     f.fuell(box(4.2, -4, 30, GOK), (.955, .93, .89)) if False else None
     for z0, z1 in ((OKRD["KG"]-.25, OKRD["KG"]), (UKD["KG"], OKRD["EG"])): f.fuell(box(5, z0, 22, z1), (.88, .88, .88)); f.umriss(box(5, z0, 22, z1), LN_, .25)
@@ -209,7 +211,7 @@ def s201():
     R([(5.75, -3.119), (9.15, -3.147), (9.15, hz)], "SW", dn("G2"), 0, (-.2, .04)); R([(7.75, -2.745), (9.35, -2.769), (9.35, hz)], "SW", dn("G1"), 0, (-.25, .06)); R([(6.75, -2.5), (6.75, -2.70), (7.75, -2.725)], "SW", dn("G6"), 1, (-.3, -.17))
     O(5.75, -2.95, "Dusche", "K04.3"); O(6.75, -2.48, "WT", "K04.2"); O(7.75, -2.70, "WC", "K04.1"); f.rechteck(8.55, -2.82, 8.75, -2.70, "T-GERAET", .25); f.notiz([(8.65, -2.70)], "A22 Schieber", 1.8)
     R([(15.2, -3.114), (11.0, -3.147), (11.0, -3.565), (10.4, -3.575)], "SW", dn("G7"), 1, (.07, -.02))
-    for n, x, zt, nm, t in (("G4", 12.3, -2.45, "K03.1", "WM"), ("G3", 13.75, -2.45, "K03.2", "Ausguss"), ("G5", 15.2, -2.95, "BA1", "Bodenabl.")): R([(x, zt), (x, -3.114-(15.2-x)*.0079)], "SW", dn(n) if n != "G5" else None, 0, (.07, .05)); O(x, zt+.02, t, nm)
+    for n, x, zt, nm, t in (("G4", 12.3, -2.45, "K03.1", "WM"), ("G3", 13.75, -2.695, "K03.2", "Ausguss"), ("G5", 15.2, -2.95, "BA1", "Bodenabl.")): R([(x, zt), (x, -3.114-(15.2-x)*.0079)], "SW", dn(n) if n != "G5" else None, 0, (.07, .05)); O(x, zt+.02, t, nm)
     f.text(14.55, -3.08, dn("G5"), 1.8, "m", farbe=LY["L-SW"][0], pruef=False)
     R([(17.0, -1.83), (17.0, -2.89), (15.62, -2.925)], "KON", dn("N1"), 0, (.07, 0)); R([(18.7, -1.95), (18.7, -2.2), (17.9, -2.222), (17.9, -2.94), (15.62, -2.95)], "KON", dn("N2"), 2, (.07, 0)); R([(20.4, -1.03), (20.4, -2.19), (18.7, -2.21)], "KON", dn("N3"), 0, (.07, 0))
     O(17.0, -1.81, "Kondensat", "L01"); O(18.7, -1.93, "Trichter SV", "H02"); O(20.4, -1.01, "Trichter SV", "T23")
@@ -217,7 +219,7 @@ def s201():
     f.P, f.X = P0, X0
     for L in f.lab: L["a"] = [tr(q) for q in L["a"]]
     t = [["Leitung", "Objekte", "ΣDU l/s", "Qww l/s", "Dim.", "J %", "h/d", "v m/s"]]+[[i, ", ".join(x["l"]), z_(x["du"], 1), z_(x["q"]), x["dim"], z_(x["J"]*100, 1) if x["J"] else "–", z_(x["hd"]) if "hd" in x else "–", z_(x["v"]) if "v" in x else "–"] for i, x in TA.items()]; b.p.tabelle(28, 245, [14, 104, 16, 16, 16, 12, 12, 14], t, 1.8, "Bemessung DIN EN 12056-2 / DIN 1986-100 (K = 0,5)")
-    t = [["Regenwasser", "Wert"], ["Dachfläche / Abflussbeiwert", f"{z_(RW['A'], 0)} m² / {z_(RW['C'], 1)}"], ["Bemessung r(5,5) 370 l/(s·ha)", f"{z_(RW['q5'])} l/s → 2 Attikaabläufe DN 100 je 4,5 l/s"], ["Notentwässerung r(5,100)", f"{z_(RW['not'])} l/s → 3 Notabläufe je 2,5 l/s"], ["Ableitung", "2 Fallrohre DN 100 außen → RW1/RW2 DN 125 → Filterschacht → Rigole (S-103)"]]; b.p.tabelle(290, 245, [60, 110], t, 1.8, "Regenwasser (außenliegend, getrennt)")
+    t = [["Regenwasser", "Wert"], ["Dachfläche / Abflussbeiwert", f"{z_(RW['A'], 0)} m² / {z_(RW['C'], 1)}"], ["Bemessung r(5,5) 370 l/(s·ha)", f"{z_(RW['q5'])} l/s → 2 Attikaabläufe DN 100 je 4,5 l/s"], ["Notentwässerung r(5,100)", f"{z_(RW['not'])} l/s → 4 Notabläufe je 2,5 l/s, 2 je Dachhälfte"], ["Ableitung", "2 Fallrohre DN 100 außen → RW1/RW2 DN 125 → Filterschacht → Rigole (S-103)"]]; b.p.tabelle(290, 245, [60, 110], t, 1.8, "Regenwasser (außenliegend, getrennt)")
     t = [["Leitung KG", "von", "nach", "Dim.", "Achse Anfang ±0,00", "Achse Ende ±0,00", "Ende ü. OKFF KG", "L m"]]+[[l.id, l.von, l.nach, DIM[l.dim][2], kote(l.pts[0][2]), kote(l.pts[-1][2]), z_(l.pts[-1][2]-OKFF["KG"], 3).replace("-", "−"), z_(l.L, 1)] for l in LEITUNGEN if l.id in ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "D1", "D2", "N1", "N2", "N3")]; b.p.tabelle(290, 198, [18, 40, 36, 26, 24, 24, 22, 12], t, 1.8, "Höhen der Leitungen im Kellergeschoss (Bemessung siehe links, Stutzenplan A-408)")
     return fertig(b, ["Höhen maßstäblich 1:50, waagerecht unmaßstäblich. OKFF KG −2,975, OK Rohdecke −3,205, Grubensohle "+kote(GZ)+".", "Kondensat und Abblaseleitungen enden mit freiem Auslauf ≥ 20 mm in Trichter bzw. seitlich im Aufsatz von BA1; keine starre Verbindung.", "Entlüftung über Dach ohne Reduzierung; Belüftung der Hebeanlage über D2 in S7.", "Geruchsverschlüsse ≥ 50 mm Sperrwasserhöhe; Bodenablauf BA1 monatlich nachfüllen."], lg("SW", "SWD", "ENT", "KON")+[("L", "L-RW", "Rückstauebene / Regenwasser")])
 def l201():

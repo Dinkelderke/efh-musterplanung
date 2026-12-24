@@ -44,7 +44,7 @@ def heb():
     return dict(q=q, sdu=s, hg=hg, hv=hv(m), H=hg+hv(m), Q=m, w=w, L=d.L, inh=math.pi*d.di**2/4*d.L*1000, bog=d.boegen, zmax=zmax, sohle=zmax-d.di/2)
 from .hydraulik_basis import lam_col
 def _l(w, d): return lam_col(w, d, .1e-3, 1.31e-6)
-GRUBE_Z = OKRD["KG"]-GRUBE["t"]
+GRUBE_Z = GRUBE_OK
 # Unbelüftete Anschlussleitungen DIN EN 12056-2 Tab. 4/5, System I (Sekundärquelle, am Original zu prüfen): Nennweite → max. Q_ww l/s; L ≤ 4 m, Höhenunterschied ≤ 1 m, höchstens 3 Bögen 90°, J ≥ 1 %
 QUNB = {"DN 50": .80, "DN 70": 1.50, "DN 90": 2.25, "DN 100": 2.50}; UNB = ("S2", "S3", "S4", "S5", "S10", "S11", "S12", "S6", "G2", "G3", "G4", "G5", "G6", "G7")
 def unbelueftet(i):
@@ -61,13 +61,13 @@ qs, ds = qww(ALLE_S1); QT = qs; Js = gefaelle(LTG["S1"])
 TA["S1"] = dict(id="S1", l=ALLE_S1, du=ds, q=QT, dim="DN 100", di=LTG["S1"].di, J=Js, L=LTG["S1"].L, von="Entlüftung", nach="Grundleitung")
 TA["S1"]["hd"], TA["S1"]["v"] = teil(QT, LTG["S1"].di, Js)
 # --- Außenanlagen (Koordinaten Haus-System)
-SW_SCHACHT = dict(x=9.47, y=14.80, ds=-.65+.05, sohle=-1.45, dn=800)   # Kontrollschacht DN 800 vor der Grenze
+SW_SCHACHT = dict(x=9.47, y=14.80, ds=round(gelaende(14.80), 2), sohle=-1.57, dn=800)   # Kontrollschacht DN 800 vor der Grenze
 GL = dict(J=.02, dn="DN 150 PVC-U KG 2000 (160 x 4,9)", di=.1502)
 _a = ALLE_S1+["Spüle", "Geschirrspüler"]; QGL = qww(_a)[0]+HEB["Q"]/3.6; GL["hd"], GL["v"] = teil(QGL, GL["di"], GL["J"]); GL["q"] = QGL
 RW = dict(A=(W+2*(.20)-.6)*(D+2*.20-.6), C=1.0, hoch=165.1)
 RW["A"] = 166.0
 RW["q5"] = R55*RW["C"]*RW["A"]/1e4; RW["q100"] = R5100*RW["A"]/1e4; RW["not"] = (R5100-R55*RW["C"])*RW["A"]/1e4
-RW["ab"] = 2*4.5; RW["nab"] = 3*2.5
+RW["ab"] = 2*4.5; RW["nab"] = len(NOTAB)*2.5
 FALL = [("RR1", -.32, .60), ("RR2", W+.32, .60)]             # Außenliegende Fallrohre DN 100 Südwest/Südost
 RIG = dict(b=1.6, h=.60, l=None, s=.95, x0=5.0, y0=-11.6, ok=-1.45, kf=KF_BODEN, fz=1.2)
 def rigole():
@@ -88,8 +88,8 @@ def rigole():
     return dict(L=L, V=RIG["b"]*L*RIG["h"]*RIG["s"], Verf=v, D=d, tab=list(zip(D_, [float(x) for x in hN])), t_leer=v*1000/((RIG["b"]*L+(RIG["b"]+L)*RIG["h"])*RIG["kf"]*.5*1000)/3600)
 RIG.update(rigole()); RIG["l"] = RIG["L"]
 # Erdleitungen außen (Bezeichnung, System, Punkte (x,y,z Sohle), Dimension)
-ERDLTG = [("GL1", "SW", [(9.47, 10.25, -.75), (9.47, 10.65, -1.30), (9.47, 14.40, -1.375)], "DN 150 PVC-U"), ("GL2", "SW", [(3.30, 10.25, -.75), (3.30, 10.65, -1.30), (3.30, 14.80, -1.385), (9.07, 14.80, -1.44)], "DN 100 PVC-U"),
-    ("GLD", "SWD", [(12.20, 10.25, -1.36), (12.20, 13.60, -1.37), (9.80, 14.60, -1.38)], "DN 80 PE 100 90 x 5,4"), ("AK", "SW", [(9.47, 15.20, -1.45), (9.47, 16.50, -1.476), (9.47, 19.0, -1.526)], "DN 150 PVC-U"),
+ERDLTG = [("GL1", "SW", [(9.47, 10.25, -.75), (9.47, 10.85, -1.35), (9.47, 14.40, -1.48)], "DN 150 PVC-U"), ("GL2", "SW", [(3.30, 10.25, -.75), (3.30, 10.85, -1.35), (3.30, 14.80, -1.45), (9.07, 14.80, -1.52)], "DN 100 PVC-U"),
+    ("GLD", "SWD", [(12.20, 10.25, -1.36), (12.20, 13.60, -1.37), (9.80, 14.60, -1.43)], "DN 80 PE 100 90 x 5,4"), ("AK", "SW", [(9.47, 15.20, -1.57), (9.47, 16.50, -1.596), (9.47, 19.0, -1.646)], "DN 150 PVC-U"),
     ("RW1", "RW", [(-.32, .42, -.90), (-.32, -9.0, -1.03), (4.2, -10.8, -1.08), (5.0, -10.8, -1.09)], "DN 125 PVC-U"), ("RW2", "RW", [(W+.32, .42, -.90), (W+.32, -9.0, -1.03), (12.4, -10.8, -1.08), (11.6, -10.8, -1.09)], "DN 125 PVC-U")]
 if __name__ == "__main__":
     for t in TA.values(): print(t["id"], t["dim"], "DU %.1f q %.2f J %s hd %s v %s" % (t["du"], t["q"], round(t["J"]*100, 2) if t["J"] else "-", round(t.get("hd", 0), 2), round(t.get("v", 0), 2)))

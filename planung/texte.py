@@ -30,6 +30,7 @@ def annahmen():
       ("Bauweise", "Kalksandstein 17,5 cm + WDVS Mineralwolle 18 cm, Keller Stahlbeton 25 cm, Stahlbetondecken, Flachdach begrünt", "Schallschutz, Speichermasse, Mineralwolle nichtbrennbar; Flachdach gibt PV-Fläche ohne Traufhöhe", "Tragwerksplanung"),
       ("Hobbyraum K05", "kein Aufenthaltsraum im Sinne der BauO NRW", "Fensterfläche unter 1/8 der Grundfläche", "Bauvorlageberechtigte Person"),
       ("Küche", "zweiter Rettungsweg über Wohnraum E01", "Küche ist mit dem Wohnraum verbunden; das Küchenfenster erreicht die lichte Höhe von 1,20 m nicht", "Bauvorlageberechtigte Person"),
+      ("Türen T08 und T24", "Rohbaubreite 76 cm, lichte Durchgangsbreite nur rund 0,69 m (Schlafzimmer E08, Werkraum K08)", "Türnische zwischen zwei tragenden Wänden; kein barrierefreies Bauen beauftragt. Sollen breite Möbel oder Werkbänke durch, sind andere Türlagen nötig", "Bauherrschaft, vor Beginn Mauerwerk bestätigen"),
       ("Kellerhülle", "Keller vollständig in der thermischen Hülle; Technik, Lager, Vorrat, Werkraum unbeheizt, gerechnet mit 17 °C", "Gleichgewichtstemperatur der Räume liegt nach Rechnung darüber (B-03)", "–"),
       ("Luftdichtheit", "n50 = 1,0 1/h", "Zielwert mit Lüftungsanlage; Messung im LV enthalten", "Blower-Door-Messung"),
       ("Bewehrungsgehalte", "90 kg/m³ Bodenplatte, 85 kg/m³ Kellerwände, 95 kg/m³ Decken, 120 kg/m³ Attika und Stürze (nur Mengen und Kosten)", "übliche Größenordnung", "Tragwerksplanung")]),

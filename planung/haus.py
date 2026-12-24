@@ -101,7 +101,7 @@ OEFFNUNGEN = [
     O("D01", "EG-IW1", 1.05, 2.01, 0, 2.26, "DG", "Durchgang Küche/Wohnen"),
     O("T03", "EG-IW3", 5.25, .885, 0, 2.135, "IT", "Innentür", "L", -1),
     O("T04", "EG-IW5", 8.29, .885, 0, 2.135, "IT", "Innentür", "L", -1),
-    O("T05", "EG-IW6", 8.93, .76, 0, 2.135, "IT", "Innentür WC", "R", -1),
+    O("T05", "EG-IW6", 8.93, .76, 0, 2.135, "IT", "Innentür WC", "R", 1),
     O("T06", "EG-IW5", 11.30, .885, 0, 2.135, "IT", "Innentür Bad", "R", 1),
     O("T07", "EG-IW1", 10.185, .885, 0, 2.135, "IT", "Innentür", "R", -1),
     O("T08", "EG-IW1", 11.405, .76, 0, 2.135, "IT", "Innentür", "L", -1),
@@ -142,6 +142,9 @@ def fluegel(o):
     if o.art == "FT": return [(o.a, m, "DK", "L"), (m, o.a+o.b, "F", "")] if o.anschlag == "L" else [(o.a, m, "F", ""), (m, o.a+o.b, "DK", "R")]
     return [(o.a, o.a+o.b, "DK", o.anschlag)]
 DA_HOCH, DA_TIEF, DA_GEF = .333, .14, .02     # Gefälledämmung Nord/Süd, i. M. 23,5 cm
+OK_ABD_T = round(OK_DD+DA_TIEF+.01, 3); NA_EIN, NA_STAU = .05, .075     # Tiefpunkt Abdichtung an DA1/DA2; Einlauf Notabläufe darüber (ein Niveau), Stauhöhe
+NOTAB = [("NA1", "W", .175, 1.15), ("NA2", "S", .78, .175), ("NA3", "S", W-.78, .175), ("NA4", "O", W-.175, 1.15)]; OK_NA = round(OK_ABD_T+NA_EIN, 3)
+ANSTAU = round(NA_EIN+NA_STAU, 3)     # größte Anstauhöhe am Tiefpunkt
 R = Raum
 _e, _k = .175, .25
 RAEUME = [
@@ -170,7 +173,12 @@ SCHACHT = dict(id="S1", x0=8.15, y0=7.45, x1=9.41, y1=7.80, wand=.075)     # Ins
 TREPPE = dict(x0=3.86, x1=5.96, y0=6.485, lauf_b=.97, auge=.09, fuge=.035, n1=9, n2=8, podest_y=8.725)
 SCHACHT2 = dict(id="S2", x0=6.135, y0=8.42, x1=6.47, y1=8.78, wand=.0125)   # Außenluftschacht Diele
 DECKENLOCH = box(3.86, 6.485, 5.96, D-.25)    # Treppenöffnung in Decke über KG
-GRUBE = dict(x0=10.85, y0=6.53, x1=12.10, y1=7.78, t=0.55)    # Vertiefung Hebeanlage in Bodenplatte
+def gelaende(y):
+    """Geländehöhe ü. ±0,00: am Haus GOK −0,30, geradlinig auf −0,62 (Nordgrenze) und −0,45 (Südgrenze)"""
+    if y > D: return GOK-(min(y, GRUND["y1"])-D)*(.62+GOK)/(GRUND["y1"]-D)
+    return GOK-min(-y, -GRUND["y0"])*(.45+GOK)/(-GRUND["y0"]) if y < 0 else GOK
+GRUBE = dict(x0=10.85, y0=6.53, x1=12.10, y1=7.78, t=0.63, est=0.08)    # Vertiefung Hebeanlage: t bis OK Rohsohle, est = Schutz-/Auflastplatte
+GRUBE_OK = round(OKRD["KG"]-GRUBE["t"]+GRUBE["est"], 3)     # Aufstellfläche Hebeanlage
 VORWAND = [  # Installationsvorwände (Geschoss, x0,y0,x1,y1, Höhe über OKFF)
     ("EG", 9.525, 6.485, 9.725, D-.175, 1.20, "Bad West"), ("EG", 8.15, 7.915, 9.41, 8.115, 1.20, "WC Süd"),
     ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.90, W-.25, 7.10, 1.20, "Duschbad Nord"), ("KG", 12.40, 6.90, 13.20, 7.10, 2.42, "Duschbad Installationsschacht raumhoch"),

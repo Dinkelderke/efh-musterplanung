@@ -28,11 +28,11 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Zuluft: Leitungsvolumenströme IFC = Raumvolumenströme | Σ 170 m³/h | ok |
 | Abluft: Leitungsvolumenströme IFC = Raumvolumenströme | Σ 170 m³/h | ok |
 | Nennlüftung nach DIN 1946-6 gedeckt | 187 ≥ 170 m³/h | ok |
-| Heizkreise EG: Σ Kreise = Verteiler = Pumpe (Toleranz 0,1 %) | 0,5751 / 0,5751 m³/h, Abweichung +0,00 % | ok |
+| Heizkreise EG: Σ Kreise = Verteiler = Pumpe (Toleranz 0,1 %) | 0,5737 / 0,5737 m³/h, Abweichung +0,00 % | ok |
 | Heizkreise KG: Σ Kreise = Verteiler = Pumpe (Toleranz 0,1 %) | 0,2391 / 0,2391 m³/h, Abweichung +0,00 % | ok |
-| Puffer-Verteiler = HK1 + HK2 (Toleranz 0,1 %) | 0,2262 / 0,2262 l/s, Abweichung +0,00 % | ok |
+| Puffer-Verteiler = HK1 + HK2 (Toleranz 0,1 %) | 0,2258 / 0,2258 l/s, Abweichung +0,00 % | ok |
 | Trinkwasser: Σ Berechnungsdurchfluss je Knoten = Σ Abgänge |  | ok |
-| Wärmebilanz Heizkreise: Σ m·c·σ = Σ Abgabe oben + unten (Toleranz 0,5 %) | 5419 / 5419 W, Abweichung +0,00 % | ok |
+| Wärmebilanz Heizkreise: Σ m·c·σ = Σ Abgabe oben + unten (Toleranz 0,5 %) | 5410 / 5410 W, Abweichung +0,00 % | ok |
 | Raumheizlast je beheiztem Raum gedeckt | alle Räume | ok |
 
 ## 3 Übereinstimmung Plan, Berechnung, Stückliste, Modell
@@ -54,15 +54,15 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Alle Positionsnummern in Schemata und Zentralenplänen | 79 Positionen | ok |
 | Alle Stromkreise im Übersichtsschaltplan |  | ok |
 | Alle Datenpunkte im Regelschema | 25 | ok |
-| Mengen Stücklisten = Leistungsverzeichnis | 195 Positionen verglichen, 287 LV-Positionen | ok |
+| Mengen Stücklisten = Leistungsverzeichnis | 200 Positionen verglichen, 295 LV-Positionen | ok |
 | Rohr- und Kanallängen IFC = Stückliste (Zuschlag 5 bis 10 %) | 17 Dimensionen | ok |
-| Fußbodenheizungsrohr IFC + Anschlusslängen, Zuschlag 5 % / Stückliste (Toleranz 0,1 %) | 1172 / 1172 m, Abweichung -0,00 % | ok |
-| Kreislängen Berechnung / IFC (Toleranz 0,1 %) | 1116 / 1116 m, Abweichung +0,00 % | ok |
+| Fußbodenheizungsrohr IFC + Anschlusslängen, Zuschlag 5 % / Stückliste (Toleranz 0,1 %) | 1170 / 1170 m, Abweichung -0,00 % | ok |
+| Kreislängen Berechnung / IFC (Toleranz 0,1 %) | 1115 / 1115 m, Abweichung +0,00 % | ok |
 | PV-Module IFC = Stückliste | 26 | ok |
 | Armaturen IFC = Armaturenliste | 56 | ok |
 | Einstellwerte je Heizkreis = Berechnung B-05 | 17 | ok |
-| Berechnungen B-01 bis B-13: Excel-Formeln = Python, keine Formelfehler | 2052 Formeln, 864 Vergleichswerte | ok |
-| IFC: Schema fehlerfrei, keine leeren Körper | architektur 249 Elemente; tga 998 Elemente | ok |
+| Berechnungen B-01 bis B-13: Excel-Formeln = Python, keine Formelfehler | 2056 Formeln, 864 Vergleichswerte | ok |
+| IFC: Schema fehlerfrei, keine leeren Körper | architektur 249 Elemente; tga 1016 Elemente | ok |
 
 ## 4 Gefälle und Geschwindigkeiten
 
@@ -81,7 +81,7 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Zirkulation 0,2 ≤ w ≤ 0,5 m/s | 0,23 m/s | ok |
 | Lüftung w ≤ 3,0 m/s | max. 2,39 m/s | ok |
 | Trinkwasser: Reserve Fließdruck ≥ 0 | Dusche EG 1,49 bar | ok |
-| Trinkwasser: Wasserinhalt je Stockwerks-/Einzelzuleitung PWH ≤ 3 l | 2,81 l im Zirkulationskreis | ok |
+| Trinkwasser: Wasserinhalt je Stockwerks-/Einzelzuleitung PWH ≤ 3 l | 2,82 l im Zirkulationskreis | ok |
 | Schall Wärmepumpe: Immissionsrichtwerte eingehalten | max. nachts 32,6 dB(A) | ok |
 | Lüftungsschall ≤ Zielwerte |  | ok |
 | Kühlbetrieb: Vorlauf ≥ Taupunkt 26 °C/60 % + Reserve oder Wächter | 18.0 °C ≥ 16,3 °C (26 °C, 55 %); darüber sperrt der Taupunktwächter | ok |
@@ -90,9 +90,9 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 
 | Prüfung | Ergebnis | Status |
 |---|---|---|
-| Kollisionsprüfung Achsmodell (Leitungen mit Dämmung + 10 mm, Geräte, Wände, Öffnungen, Wartungsflächen) | 24179 Prüfungen, 0 ungelöste Kollisionen | ok |
+| Kollisionsprüfung Achsmodell (Leitungen mit Dämmung + 10 mm, Geräte, Wände, Öffnungen, Wartungsflächen) | 24639 Prüfungen, 0 ungelöste Kollisionen | ok |
 | Jede Querung liegt vollständig in einem Durchbruch | 0 ohne Durchbruch | ok |
-| Volumenkörper aus IFC für zweite Kollisionsprüfung | 225 Bau-, 1007 TGA-Körper; 2 Teilkörper nicht geschlossen (nur Achsmodell geprüft) | ok |
+| Volumenkörper aus IFC für zweite Kollisionsprüfung | 226 Bau-, 1025 TGA-Körper; 2 Teilkörper nicht geschlossen (nur Achsmodell geprüft) | ok |
 | IFC-Volumenschnitt TGA gegen Wände, Decken, Bodenplatte, Treppe, Fenster, Türen | keine Durchdringung außerhalb der Aussparungen | ok |
 | IFC-Volumenschnitt TGA gegen TGA (nicht verbundene Teile) | 250 Berührungen, alle planmäßige Anschlüsse | ok |
 
@@ -104,14 +104,14 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Σ Raumheizlasten beheizte Räume (Toleranz 3 %) | 4482 / 4506 W, Abweichung +0,54 % | ok |
 | Raumheizlast je Raum, größte Abweichung ≤ 25 W | E07 489 / 501 W | ok |
 | Ungünstigster Kreis EG gleich | HK04 | ok |
-| Druckverlust ungünstigster Strang EG (Blasius/Colebrook / Churchill) (Toleranz 6 %) | 1,222e+04 / 1,174e+04 Pa, Abweichung -3,93 % | ok |
-| Pumpe EG: Drehzahlverhältnis im Betriebspunkt (Toleranz 4 %) | 0,5163 / 0,5095 , Abweichung -1,32 % | ok |
-| Pumpe EG: Kennlinie bei Auslegungsvolumenstrom über Bedarf | 5,88 m > 1,20 m | ok |
+| Druckverlust ungünstigster Strang EG (Blasius/Colebrook / Churchill) (Toleranz 6 %) | 1,221e+04 / 1,173e+04 Pa, Abweichung -3,93 % | ok |
+| Pumpe EG: Drehzahlverhältnis im Betriebspunkt (Toleranz 4 %) | 0,516 / 0,5092 , Abweichung -1,32 % | ok |
+| Pumpe EG: Kennlinie bei Auslegungsvolumenstrom über Bedarf | 5,89 m > 1,20 m | ok |
 | Ungünstigster Kreis KG gleich | HK24 | ok |
-| Druckverlust ungünstigster Strang KG (Blasius/Colebrook / Churchill) (Toleranz 6 %) | 7698 / 7687 Pa, Abweichung -0,15 % | ok |
-| Pumpe KG: Drehzahlverhältnis im Betriebspunkt (Toleranz 4 %) | 0,372 / 0,3722 , Abweichung +0,07 % | ok |
+| Druckverlust ungünstigster Strang KG (Blasius/Colebrook / Churchill) (Toleranz 6 %) | 7695 / 7684 Pa, Abweichung -0,15 % | ok |
+| Pumpe KG: Drehzahlverhältnis im Betriebspunkt (Toleranz 4 %) | 0,3719 / 0,3722 , Abweichung +0,07 % | ok |
 | Pumpe KG: Kennlinie bei Auslegungsvolumenstrom über Bedarf | 6,90 m > 0,79 m | ok |
-| Trinkwasser ungünstigste Entnahmestelle Dusche EG PWH: Fließdruck (Toleranz 5 %) | 2,489 / 2,467 bar, Abweichung -0,85 % | ok |
+| Trinkwasser ungünstigste Entnahmestelle Dusche EG PWH: Fließdruck (Toleranz 5 %) | 2,49 / 2,468 bar, Abweichung -0,85 % | ok |
 | Trinkwasser: Reserve auch in der Zweitrechnung positiv | 2,47 bar ≥ 1,00 bar | ok |
 | Spitzenvolumenstrom Hausanschluss von Hand (Toleranz 0,1 %) | 0,8524 / 0,8524 l/s, Abweichung +0,00 % | ok |
 | Lüftung ZUL: Gesamtdruckverlust (Toleranz 5 %) | 54,16 / 53,1 Pa, Abweichung -1,97 % | ok |

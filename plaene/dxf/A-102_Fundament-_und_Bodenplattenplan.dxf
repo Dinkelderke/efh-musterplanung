@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.698159722
+2461399.717060185
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.698159722
+2461399.717060185
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{D5672A2A-B309-454D-8D39-58DF967BED52}
+{AC53AB4B-CE44-4C2C-9A73-670210ACB52F}
   9
 $VERSIONGUID
   2
-{C0A12F1A-2D49-4334-AEFC-92623FD80F19}
+{1C5EDE50-F4F7-4AB8-93CA-0CDE658DEDB9}
   9
 $EXTNAMES
 290
@@ -15677,7 +15677,7 @@ AcDbText
  40
 100.0
   1
-Vertiefung 125/125/55 cm, Detail A-408
+Vertiefung 125/125/63 cm, Detail A-408
   7
 EFH
  11
@@ -15711,7 +15711,7 @@ AcDbText
  40
 100.0
   1
-OK Sohle −3,755, UK Platte −4,005
+OK Sohle −3,835, UK Platte −4,085
   7
 EFH
  11
@@ -15745,7 +15745,7 @@ AcDbText
  40
 100.0
   1
-Bodenplatte örtlich abgesenkt, Aushub −4,175
+Bodenplatte örtlich abgesenkt, Aushub −4,255
   7
 EFH
  11
@@ -15779,7 +15779,7 @@ AcDbText
  40
 95.0
   1
-Ringerder V4A 1.4571, Rd 10 mm, ≥ 0,80 m tief
+Ringerder V4A 1.4571, Fl 30 x 3,5 mm, ≥ 0,80 m tief
   7
 EFH
  11
@@ -17379,7 +17379,7 @@ AcDbText
  40
 2.0
   1
-Bodenpressung Vorbemessung: Platte im Mittel 38 kN/m², unter Achse B 149 kN/m²;
+Bodenpressung Vorbemessung: Platte im Mittel 38 kN/m², unter Achse B 153 kN/m²;
   7
 EFH
  11
@@ -22311,7 +22311,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:45:21.304962+00:00
+1.4.5 @ 2026-12-24T17:12:34.489871+00:00
   0
 VISUALSTYLE
   5
@@ -28873,7 +28873,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:45:21.474345+00:00
+1.4.5 @ 2026-12-24T17:12:34.668499+00:00
   0
 ENDSEC
   0

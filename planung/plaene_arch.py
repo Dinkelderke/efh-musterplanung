@@ -22,11 +22,11 @@ def plan_lage():
     for n, sy, p, dm in ERDLTG:
         f.linie(p, "L-"+sy); m = [((q[0]+r[0])/2, (q[1]+r[1])/2) for q, r in zip(p, p[1:])]; J = abs(p[-2][2]-p[-1][2])/math.dist(p[-2][:2], p[-1][:2])*100
         f.notiz(m, [f"{n} {dm}", f"Sohle {kote(p[0][2])} … {kote(p[-1][2])}", f"J ≥ {z_(J if n != 'GLD' else J, 1)} %" if n != "GLD" else "Druckleitung, gedämmt"], 1.8, LY["L-"+sy][0])
-    s = SW_SCHACHT; f.kreis(s["x"], s["y"], .4, "L-SW"); f.notiz([(s["x"], s["y"])], ["Kontrollschacht DN 800", f"OK {kote(-.62)}, Sohle {kote(s['sohle'])}"], 1.9)
+    s = SW_SCHACHT; f.kreis(s["x"], s["y"], .4, "L-SW"); f.notiz([(s["x"], s["y"])], ["Kontrollschacht DN 800", f"OK {kote(s['ds'])}, Sohle {kote(s['sohle'])}"], 1.9)
     r = RIG; f.rechteck(r["x0"], r["y0"], r["x0"]+r["L"], r["y0"]+r["b"], "L-RW"); f.linie([(r["x0"], r["y0"]), (r["x0"]+r["L"], r["y0"]+r["b"])], "L-RW"); f.notiz([(r["x0"]+3, r["y0"])], [f"Kunststoffkörperrigole {z_(r['L'], 1)} x {z_(r['b'], 1)} x {z_(r['h'], 1)} m", f"OK {kote(r['ok'])}, Sohle {kote(r['ok']-r['h'])}, V = {z_(r['V'], 1)} m³"], 2.0)
     f.kreis(r["x0"]-.6, r["y0"]+.8, .2, "L-RW"); f.kreis(r["x0"]+r["L"]+.6, r["y0"]+.8, .2, "L-RW"); f.notiz([(r["x0"]-.6, r["y0"]+.8)], "Filterschacht 1", 1.8); f.notiz([(r["x0"]+r["L"]+.6, r["y0"]+.8)], "Filterschacht 2", 1.8)
     p = [(13.0, 10.05), (13.0, 19.0)]; f.linie(p, "L-PWC"); f.linie([(13.12, 10.05), (13.12, 19.4)], "E-INST"); f.linie([(13.24, 10.05), (13.24, 19.8)], "A-GRAU-F"); f.notiz([(13.1, 15.6)], ["Mehrsparten-Hausanschluss:", "Wasser DN 32, Strom 5x16, Telekom/LWL", "Überdeckung Wasser ≥ 1,10 m"], 1.8)
-    for x, y, h in ((G["x0"], G["y0"], -.45), (G["x1"], G["y0"], -.45), (G["x0"], G["y1"], -.62), (G["x1"], G["y1"], -.62), (-1.5, -1.5, -.30), (W+1.5, 11, -.32)): f.linie([(x-.15, y), (x+.15, y)], "A-GELAENDE"); f.linie([(x, y-.15), (x, y+.15)], "A-GELAENDE"); f.notiz([(x, y)], f"{kote(h)} ({z_(NN+h)})", 1.8, (90, 60, 20))
+    for x, y, h in ((G["x0"], G["y0"], -.45), (G["x1"], G["y0"], -.45), (G["x0"], G["y1"], -.62), (G["x1"], G["y1"], -.62), (-1.5, -1.5, gelaende(-1.5)), (W+1.5, 11, gelaende(11))): f.linie([(x-.15, y), (x+.15, y)], "A-GELAENDE"); f.linie([(x, y-.15), (x, y+.15)], "A-GELAENDE"); f.notiz([(x, y)], f"{kote(h)} ({z_(NN+h)})", 1.8, (90, 60, 20))
     e = 1/f.k; ab = a.bounds
     f.mass((G["x0"], 0), (G["x1"], 0), ("x", G["y0"]-9*e)); f.mass((0, G["y0"]), (0, G["y1"]), ("y", G["x0"]-10*e)); f.mass((G["x0"], 0), (ab[0], 0), ("x", 2.2)); f.mass((ab[2], 0), (G["x1"], 0), ("x", 2.2)); f.mass((0, G["y0"]), (0, ab[1]), ("y", 12.2)); f.mass((0, ab[3]), (0, G["y1"]), ("y", 4.8)); f.mass((0, r["y0"]+r["b"]), (0, ab[1]), ("y", 9.4))
     ga = (G["x1"]-G["x0"])*(G["y1"]-G["y0"]); grz = BGF["EG"]/ga
@@ -66,10 +66,10 @@ SCHN = [((9.75, -2.35), (9.75, 12.3), "A"), ((-2.2, 7.35), (16.9, 7.35), "B"), (
 def bodenplatte():
     b = Blatt("A-102", "Fundament- und Bodenplattenplan", "A1", "1:50"); f = b.feld(24, 110, 420, 380, 50, -3.7, -3.9)
     e = .134; f.rechteck(-.30, -.30, W+.30, D+.30, "A-VERDECKT"); f.notiz([(-.30, 6.0)], "Sauberkeitsschicht, Überstand 30 cm", 1.8); f.schraffur(box(-e, -e, W+e, D+e).difference(box(0, 0, W, D)), "XPS"); f.rechteck(-e, -e, W+e, D+e, "A-DAEMM"); f.rechteck(0, 0, W, D, "A-WAND-F"); f.umriss(wandpoly("KG", -3), "A-VERDECKT")
-    q = GRUBE; f.rechteck(q["x0"], q["y0"], q["x1"], q["y1"], "A-WAND"); f.rechteck(q["x0"]-.25, q["y0"]-.25, q["x1"]+.25, q["y1"]+.25, "A-VERDECKT"); f.notiz([(q["x0"]+.5, q["y0"]+.5)], ["Vertiefung 125/125/55 cm, Detail A-408", f"OK Sohle {kote(OKRD['KG']-GRUBE['t'])}, UK Platte {kote(UK_BP-GRUBE['t'])}", f"Bodenplatte örtlich abgesenkt, Aushub {kote(UK_AUSH-GRUBE['t'])}"], 2.0)
+    q = GRUBE; f.rechteck(q["x0"], q["y0"], q["x1"], q["y1"], "A-WAND"); f.rechteck(q["x0"]-.25, q["y0"]-.25, q["x1"]+.25, q["y1"]+.25, "A-VERDECKT"); f.notiz([(q["x0"]+.5, q["y0"]+.5)], ["Vertiefung 125/125/63 cm, Detail A-408", f"OK Sohle {kote(OKRD['KG']-GRUBE['t'])}, UK Platte {kote(UK_BP-GRUBE['t'])}", f"Bodenplatte örtlich abgesenkt, Aushub {kote(UK_AUSH-GRUBE['t'])}"], 2.0)
     f.rechteck(.05, .05, W-.05, D-.05, "E-INST", .5); f.rechteck(-.95, -.95, W+.95, D+.95, "E-INST", .7, (0, 130, 60))
     for x, y in ((-.95, -.95), (W+.95, -.95), (W+.95, D+.95), (-.95, D+.95)): f.linie([(max(min(x, W-.05), .05), max(min(y, D-.05), .05)), (x, y)], "E-INST", .5, (0, 130, 60))
-    f.notiz([(4, -.95)], ["Ringerder V4A 1.4571, Rd 10 mm, ≥ 0,80 m tief", "(DIN 18014, Perimeterdämmung → Erder außen)"], 1.9, (0, 110, 50)); f.notiz([(6, .05)], ["Funktionspotentialausgleichsleiter in der Bodenplatte, Fl 30x3,5", "alle 2 m mit Bewehrung verbunden"], 1.9, (0, 60, 160)); f.notiz([(14.95, 8.9)], ["Anschlussfahne HES im HAR K07"], 1.9, (0, 110, 50)); f.linie([(W-.05, 9.2), (14.9, 9.2), (14.9, 8.9)], "E-INST", .5, (0, 130, 60))
+    f.notiz([(4, -.95)], ["Ringerder V4A 1.4571, Fl 30 x 3,5 mm, ≥ 0,80 m tief", "(DIN 18014, Perimeterdämmung → Erder außen)"], 1.9, (0, 110, 50)); f.notiz([(6, .05)], ["Funktionspotentialausgleichsleiter in der Bodenplatte, Fl 30x3,5", "alle 2 m mit Bewehrung verbunden"], 1.9, (0, 60, 160)); f.notiz([(14.95, 8.9)], ["Anschlussfahne HES im HAR K07"], 1.9, (0, 110, 50)); f.linie([(W-.05, 9.2), (14.9, 9.2), (14.9, 8.9)], "E-INST", .5, (0, 130, 60))
     w = WAND["KG-IW1"]; f.rechteck(.25, w.y0-.36, W-.25, w.y1+.36, "A-GRAU-F"); f.notiz([(3, w.y0-.36)], ["Zulagebewehrung unter tragender Wand Achse B, Breite 90 cm (Statik)", "darunter XPS 500 kPa statt 300 kPa, Streifen 1,50 m breit"], 1.9)
     achsen(f, "KG", 2.75); s = 1/f.k
     f.kette([-e, 0, W, W+e], "x", -1.6); f.kette([0, W], "x", -2.0-.05); f.kette([0, q["x0"], q["x1"], W], "x", D+1.5); f.kette([-e, 0, D, D+e], "y", -1.6); f.kette([0, q["y0"], q["y1"], D], "y", W+1.6); f.kette([a[1] for a in ACHSEN_X], "x", D+1.9); f.kette([a[1] for a in ACHSEN_Y], "y", W+2.0)
@@ -86,15 +86,18 @@ def bodenplatte():
 def dach_basis(f, pv=True):
     a = .20; f.umriss(aussen("EG"), "A-WAND-F"); i = box(.175, .175, W-.175, D-.175); f.umriss(i, "A-WAND"); f.rechteck(.675, .675, W-.675, D-.675, "A-GRAU-F")
     f.fuell(i.difference(box(.675, .675, W-.675, D-.675)), (.90, .88, .84)); f.linie([(.175, 5.0), (W-.175, 5.0)], "A-VERDECKT") if False else None
-DA_AUF = [("AUL", 6.30, 8.60, "Dachhaube AUL DN 160, OK +4,15"), ("FOL", 8.42, 7.625, "Dachhaube FOL DN 160, OK +4,35"), ("ENT", 9.29, 7.71, "Entlüftung SW DN 100, OK +3,75"), ("ENT", 3.30, 9.665, "Entlüftung Küche DN 70, OK +3,75")]
+DA_AUF = [("AUL", 6.30, 8.60, "Dachhaube AUL DN 160, OK +4,15"), ("FOL", 8.42, 7.625, "Dachhaube FOL DN 160, OK +4,35"), ("ENT", 9.29, 7.71, "Entlüftung SW DN 100, OK +3,75"), ("ENT", 3.30, 9.24, "Entlüftung Küche DN 70, OK +3,75")]
 def dachplan(pv=False):
     b = Blatt("A-105", "Dachaufsicht", "A1", "1:50"); f = b.feld(24, 110, 420, 380, 50, -3.7, -3.9); dach_basis(f)
     for x in (4.0, 11.5): f.linie([(x, 8.9), (x, 1.2)], "A-HOEHE"); f.linie([(x-.12, 1.5), (x, 1.2), (x+.12, 1.5)], "A-HOEHE"); f.notiz([(x, 7.9)], "Gefälle 2 % (Gefälledämmung)", 2.0)
     f.linie([(1.0, .475), (W/2, .60), (W-1.0, .475)], "A-HOEHE"); f.linie([(W/2, .60), (W/2, 1.2)], "A-HOEHE")
     for s_ in (-1, 1): x = W/2+s_*3.2; f.linie([(x-s_*.6, .56), (x+s_*.6, .52)], "A-HOEHE"); f.linie([(x+s_*.45, .62), (x+s_*.6, .52), (x+s_*.45, .42)], "A-HOEHE")
-    f.notiz([(W/2-2.2, .54)], ["Gegengefällekeil: Hochpunkt Mitte +7 cm,", "Quergefälle ≥ 1 % zu DA1 und DA2"], 1.9)
+    f.notiz([(W/2-2.2, .54)], ["Gegengefällekeil: Hochpunkt Mitte +8 cm,", "Quergefälle ≥ 1 % zu DA1 und DA2"], 1.9)
     for x, n in ((.55, "DA1"), (W-.55, "DA2")): f.kreis(x, .42, .10, "L-RW"); f.notiz([(x, .42)], [n, "Attikaablauf DN 100, 4,5 l/s", "LORO-X mit Heizband"], 1.9, LY["L-RW"][0])
-    for i, x in enumerate((4.2, 7.75, 11.3)): f.rechteck(x-.15, -.21, x+.15, .35, "L-RW", lt=""); f.notiz([(x, -.2)], [f"NA{i+1} Notablauf", "2,5 l/s, Einlauf 4 cm über Abdichtung"], 1.9, LY["L-RW"][0])
+    for n, s_, x, y in NOTAB:
+        if s_ == "S": f.rechteck(x-.15, -.21, x+.15, .35, "L-RW", lt="")
+        else: v = -1 if s_ == "W" else 1; f.rechteck(x-.175 if v > 0 else -.21, y-.15, W+.21 if v > 0 else .35, y+.15, "L-RW", lt="")
+        f.notiz([(x, -.2) if s_ == "S" else (x, y)], [f"{n} Notablauf 2,5 l/s", f"Einlauf {kote(OK_NA)}"], 1.9, LY["L-RW"][0])
     for s, x, y, t in DA_AUF: f.kreis(x, y, .16 if s != "ENT" else .06, "L-"+s); f.kreis(x, y, .25 if s != "ENT" else .15, "A-GRAU"); f.notiz([(x, y)], [t, *achsbezug(x, y)], 1.8, LY["L-"+s][0])
     f.linie([(.675, 9.0), (W-.675, 9.0)], "A-GRAU") if False else None
     for x, y, w_, h_, s in PVM: f.fuell(box(x, y, x+w_, y+h_), (.80, .84, .92)); f.rechteck(x, y, x+w_, y+h_, "E-INST")
@@ -102,11 +105,11 @@ def dachplan(pv=False):
     f.rechteck(13.6, 8.3, 14.4, 9.1, "A-WAND"); f.notiz([(14, 8.7)], ["Dachausstieg über Anlegeleiter,", "Sicherheitstrittfläche 80/80 (Sekurant ASP 1)"], 1.8)
     for x, y in ((2.7, 8.6), (7.4, 8.9), (12.4, 8.6), (2.7, .8), (7.3, .75), (12.7, .8)): f.kreis(x, y, .07, "A-WAND", fill=(255, 140, 0))
     f.notiz([(12.4, 8.6)], "Einzelanschlagpunkt (6 Stück)", 1.8)
-    achsen(f, "EG", 2.75); f.kette([-.2, 0, .175, W-.175, W, W+.2], "x", -1.3); f.kette([-.2, 0, .175, D-.175, D, D+.2], "y", -1.3); f.kette([.175, .675, W-.675, W-.175], "x", D+1.2); f.kette([.175, .675, D-.675, D-.175], "y", W+1.2); f.kette([0, .55, 4.2, 7.75, 11.3, W-.55, W], "x", -1.75, bez="Abläufe"); f.kette([0, 2.7, 7.3, 12.7, W], "x", -2.15, bez="Anschlagpunkte Süd"); f.kette([0, 2.7, 7.4, 12.4, 13.6, 14.4, W], "x", D+1.65, bez="Anschlagpunkte Nord, Trittfläche"); f.kette([0, .8, 8.6, D], "y", W+1.65); f.kette([0, 3.30, 6.30, 8.42, 9.29, W], "x", D+2.05, bez="Durchdringungen"); _px = sorted({round(m[0], 3) for m in PVM}|{round(m[0]+m[2], 3) for m in PVM}); _py = sorted({round(m[1], 3) for m in PVM}|{round(m[1]+m[3], 3) for m in PVM}); f.kette([0, _px[0], _px[-1], W], "x", -2.5, bez="PV-Feld"); f.kette([0]+_py+[D], "y", -1.75, bez="PV-Reihen")
-    for x, y, z, t in ((2.1, 9.3, 3.20, "OK Kies Hochpunkt (Abdichtung +3,15)"), (9.9, .9, 2.96, "OK Abdichtung Tiefpunkt")): f.notiz([(x, y)], f"{t} {kote(z)}", 2.0)
-    y = b.p.tabelle(455, b.h-22, [80, 60], [["Bemessung Dachentwässerung DIN 1986-100", "Wert"], ["Wirksame Dachfläche A (Grundrissprojektion)", f"{z_(RW['A'], 0)} m²"], ["Abflussbeiwert Cs (auf der sicheren Seite)", "1,0"], ["r(5,5) / r(5,100)", f"{z_(R55, 0)} / {z_(R5100, 1)} l/(s·ha)"], ["Qr = r(5,5) · C · A / 10 000", f"{z_(RW['q5'])} l/s"], ["Leistung 2 Abläufe", f"{z_(RW['ab'], 1)} l/s ≥ {z_(RW['q5'])} l/s"], ["QNot = (r(5,100) − r(5,5) · C) · A / 10 000", f"{z_(RW['not'])} l/s"], ["Leistung 3 Notabläufe", f"{z_(RW['nab'], 1)} l/s ≥ {z_(RW['not'])} l/s"], ["OK Attika", "+3,35"], ["Anschlusshöhe Abdichtung über OK Belag", "≥ 10 cm (Dachneigung < 5°)"]], 2.0)
+    achsen(f, "EG", 2.75); f.kette([-.2, 0, .175, W-.175, W, W+.2], "x", -1.3); f.kette([-.2, 0, .175, D-.175, D, D+.2], "y", -1.3); f.kette([.175, .675, W-.675, W-.175], "x", D+1.2); f.kette([.175, .675, D-.675, D-.175], "y", W+1.2); f.kette([0, .55, .78, W-.78, W-.55, W], "x", -1.75, bez="Abläufe Süd"); f.kette([0, .42, 1.15, D], "y", -2.15, bez="DA/NA West, Ost"); f.kette([0, 2.7, 7.3, 12.7, W], "x", -2.15, bez="Anschlagpunkte Süd"); f.kette([0, 2.7, 7.4, 12.4, 13.6, 14.4, W], "x", D+1.65, bez="Anschlagpunkte Nord, Trittfläche"); f.kette([0, .8, 8.6, D], "y", W+1.65); f.kette([0, 3.30, 6.30, 8.42, 9.29, W], "x", D+2.05, bez="Durchdringungen"); _px = sorted({round(m[0], 3) for m in PVM}|{round(m[0]+m[2], 3) for m in PVM}); _py = sorted({round(m[1], 3) for m in PVM}|{round(m[1]+m[3], 3) for m in PVM}); f.kette([0, _px[0], _px[-1], W], "x", -2.5, bez="PV-Feld"); f.kette([0]+_py+[D], "y", -1.75, bez="PV-Reihen")
+    for x, y, z, t in ((2.1, 9.3, 3.20, "OK Kies Hochpunkt (Abdichtung +3,15)"), (9.9, .9, OK_ABD_T, "OK Abdichtung Tiefpunkt")): f.notiz([(x, y)], f"{t} {kote(z)}", 2.0)
+    y = b.p.tabelle(455, b.h-22, [80, 60], [["Bemessung Dachentwässerung DIN 1986-100", "Wert"], ["Wirksame Dachfläche A (Grundrissprojektion)", f"{z_(RW['A'], 0)} m²"], ["Abflussbeiwert Cs (auf der sicheren Seite)", "1,0"], ["r(5,5) / r(5,100)", f"{z_(R55, 0)} / {z_(R5100, 1)} l/(s·ha)"], ["Qr = r(5,5) · C · A / 10 000", f"{z_(RW['q5'])} l/s"], ["Leistung 2 Abläufe", f"{z_(RW['ab'], 1)} l/s ≥ {z_(RW['q5'])} l/s"], ["QNot = (r(5,100) − r(5,5) · C) · A / 10 000", f"{z_(RW['not'])} l/s"], ["Leistung 4 Notabläufe, je Dachhälfte 2", f"{z_(RW['nab'], 1)} l/s ≥ {z_(RW['not'])} l/s; je Hälfte {z_(RW['nab']/2, 1)} ≥ {z_(RW['not']/2)} l/s"], ["Einlaufhöhe aller Notabläufe", f"{kote(OK_NA)} = 5 cm über Tiefpunkt der Abdichtung {kote(OK_ABD_T)}"], ["Größter Anstau am Tiefpunkt", f"5 + 7,5 = {z_(ANSTAU*100, 1)} cm"], ["OK Attika", "+3,35"], ["Anschlusshöhe Abdichtung über OK Belag", "≥ 10 cm (Dachneigung < 5°)"]], 2.0)
     y = b.p.tabelle(455, y-6, [12, 128], [["Nr.", "Dachaufbau von oben"], ["1", "Extensivbegrünung Sedum, Substrat 8 cm, Filtervlies, Dränage 4 cm (1,5 kN/m² wassergesättigt, Annahme)"], ["2", "Randstreifen Kies 16/32, 50 cm, d ≥ 5 cm; Module mit Gründach-Auflast nach Windlastnachweis des Systemherstellers"], ["3", "Abdichtung Bitumen 2-lagig, Oberlage wurzelfest, Anwendungsklasse K2 (DIN 18531)"], ["4", "PIR-Gefälledämmung 023, i. M. 23,5 cm (14 cm Süd, 33 cm Nord), 2 %"], ["5", "Bitumen-Dampfsperre mit Aluminiumeinlage, Voranstrich"], ["6", "Stahlbetondecke 20 cm, OK +2,80"]], 2.0)
-    yy = b.kopf(ALLG[:1]+["Abstand AUL–FOL ≥ 2,0 m (vorh. 2,33 m), AUL-Ansaugung ≥ 0,70 m über Dachbelag (Haube OK +4,15).", "Notabläufe frei auf das Grundstück (Südseite) entwässern, sichtbar. Bemessungsanstau 75 mm (0,75 kN/m²) in der Statik ansetzen.", "Arbeiten auf dem Dach nur mit Absturzsicherung DGUV Regel 112-198."]); b.legende(yy+2, [("L", "L-RW", "Dachentwässerung"), ("L", "L-AUL", "Außenluft"), ("L", "L-FOL", "Fortluft"), ("L", "L-ENT", "SW-Entlüftung"), ("L", "E-INST", "PV-Modul"), ("F", (.90, .88, .84), "Kiesstreifen 50 cm")]); std(b, 0); return b.speichern()
+    yy = b.kopf(ALLG[:1]+["Abstand AUL–FOL ≥ 2,0 m (vorh. 2,33 m), AUL-Ansaugung ≥ 0,70 m über Dachbelag (Haube OK +4,15).", f"Notabläufe sichtbar und frei auf das Grundstück entwässern, alle Einläufe auf gleicher Höhe {kote(OK_NA)} einmessen. Bemessungsanstau {z_(ANSTAU*1000, 0)} mm ({z_(ANSTAU*10)} kN/m²) in der Statik ansetzen.", "Arbeiten auf dem Dach nur mit Absturzsicherung DGUV Regel 112-198."]); b.legende(yy+2, [("L", "L-RW", "Dachentwässerung"), ("L", "L-AUL", "Außenluft"), ("L", "L-FOL", "Fortluft"), ("L", "L-ENT", "SW-Entlüftung"), ("L", "E-INST", "PV-Modul"), ("F", (.90, .88, .84), "Kiesstreifen 50 cm")]); std(b, 0); return b.speichern()
 def schnitt(f, r, s, tga=False):
     """r='x': Schnittebene x=s (Blick nach Westen gespiegelt: u=y); r='y': Ebene y=s (u=x, Blick nach Norden)"""
     U_ = D if r == "x" else W; sch = lambda z0, z1, u0, u1: box(u0, z0, u1, z1)
@@ -129,7 +132,7 @@ def schnitt(f, r, s, tga=False):
     # Aufbauten, Dämmungen
     x = sch(UK_BP-.12, UK_BP, -.12, U_+.12); f.schraffur(x, "XPS"); f.umriss(x, "A-DAEMM"); f.umriss(sch(UK_AUSH, UK_BP-.12, -.2, U_+.2), "A-DAEMM")
     for u0, u1, a0, a1 in ((-.14, 0, -.20, 0), (U_, U_+.14, U_, U_+.20)):
-        k = sch(UK_BP, GOK+.0, u0, u1); e = sch(-.30, OK_ATT-.03, a0, a1); so = [o for o in OEFFNUNGEN if o.w.typ == "AW" and ((o.rect[0] <= s <= o.rect[2]) if r == "x" else (o.rect[1] <= s <= o.rect[3])) and ((o.wand[-1] in ("SW")) == (u0 < 0)) and o.wand[-1] in ("SN" if r == "x" else "WO")]
+        k = sch(UK_BP, 0, u0, u1); e = sch(0, OK_ATT-.03, a0, a1); so = [o for o in OEFFNUNGEN if o.w.typ == "AW" and ((o.rect[0] <= s <= o.rect[2]) if r == "x" else (o.rect[1] <= s <= o.rect[3])) and ((o.wand[-1] in ("SW")) == (u0 < 0)) and o.wand[-1] in ("SN" if r == "x" else "WO")]
         for o in so: k = k.difference(sch(o.z0, o.z1, -1, U_+1)); e = e.difference(sch(o.z0, o.z1, -1, U_+1))
         f.schraffur(k, "XPS"); f.umriss(k, "A-DAEMM"); f.schraffur(e, "DAEMM"); f.umriss(e, "A-DAEMM")
         for o in so:
@@ -143,16 +146,16 @@ def schnitt(f, r, s, tga=False):
     f.schraffur(da, "DAEMM"); f.umriss(da, "A-WAND"); f.linie([(0, OK_ATT), (-.24, OK_ATT-.02)], "A-WAND-F"); f.linie([(-.24, OK_ATT-.01), (.20, OK_ATT)], "A-WAND-F"); f.linie([(U_+.24, OK_ATT-.01), (U_-.20, OK_ATT)], "A-WAND-F")
 def treppe_schnitt(f, vers=False):
     """Schnitt durch Lauf 1 (KG → Podest), Blick nach Westen; Lauf 2 liegt hinter der Schnittebene (Richtung Betrachter) und ist nur gestrichelt eingetragen"""
-    t = TREPPE; z0 = OKFF["KG"]; L = "A-TREPPE"; y0, yp, ye = t["y0"], t["podest_y"], D-.25-t["fuge"]; n = t["n1"]; zp = z0+n*STEIG; v = .19; k = STEIG/AUFTR
-    p = [(y0, z0)]
+    t = TREPPE; z0 = OKFF["KG"]; L = "A-TREPPE"; y0, yp, ye = t["y0"], t["podest_y"], D-.25-t["fuge"]; n = t["n1"]; zp = z0+n*STEIG; v = .19; k = STEIG/AUFTR; zr = OKRD["KG"]+.02
+    p = [(y0+.25, zr), (y0, zr), (y0, z0)]
     for i in range(n): p.append((y0+AUFTR*i, z0+STEIG*(i+1))); p.append((y0+AUFTR*(i+1), z0+STEIG*(i+1))) if i < n-1 else None
-    p += [(ye, zp), (ye, zp-.20), (yp+(n*STEIG-.20-(yp-y0)*k+v)/k if False else yp-.05, zp-.20), (yp-.05, z0+(yp-.05-y0)*k-v), (y0+v/k, z0)]
+    p += [(ye, zp), (ye, zp-.20), (yp+(n*STEIG-.20-(yp-y0)*k+v)/k if False else yp-.05, zp-.20), (yp-.05, z0+(yp-.05-y0)*k-v), (y0+v/k, z0), (y0+.25, z0)]
     q = Polygon(p).buffer(0); f.fuell(q, (.84, .84, .84)); f.schraffur(q, "STB"); f.umriss(q, "A-WAND-F")
     z = zp; y = yp; r = [(y, z)]
     for i in range(t["n2"]): z += STEIG; r.append((y, z)); y -= AUFTR if i < t["n2"]-1 else 0; r.append((y, z))
     f.linie(r, "A-VERDECKT"); f.linie([(yp, zp-.20), (y0+.05, -.38)], "A-VERDECKT")
     f.linie([(y0+.14, z0+STEIG+.90), (yp, zp+.90), (ye, zp+.90)], L, .35); f.linie([(y0-.02, -.16), (y0-.02, .90)], L, .5); f.linie([(y0-.06, .90), (y0+.02, .90)], L, .5)
-    f.notiz([(y0-.02, .6)], "Umwehrung h = 0,90 m, A-409", 1.9); f.notiz([(y0+1.4, z0+1.4*k-.08)], "Laufplatte d = 16 cm", 1.9); f.notiz([(y0+1.0, zp+.9)], "Lauf 2 (gestrichelt) liegt vor der Schnittebene", 1.9, linie=False)
+    f.notiz([(y0-.02, .6)], "Umwehrung h = 0,90 m, A-409", 1.9); f.notiz([(y0+.12, OKRD["KG"]+.1)], ["Antrittssockel auf Rohplatte,", "schallentkoppelt, A-409"], 1.9); f.notiz([(y0+.05, -.27)], "Auflager Lauf 2, A-409", 1.9); f.notiz([(y0+1.4, z0+1.4*k-.08)], "Laufplatte d = 16 cm", 1.9); f.notiz([(y0+1.0, zp+.9)], "Lauf 2 (gestrichelt) liegt vor der Schnittebene", 1.9, linie=False)
 def schnitte():
     b = Blatt("A-201", "Schnitte A-A, B-B (Technikzentrale und Treppe) und C-C (Treppe)", "A1", "1:50"); 
     fa = b.feld(24, 330, 300, 220, 50, -2.5, -4.6, "Schnitt A-A  Achse 4 + 1,98 m, Blick nach Westen"); schnitt(fa, "x", 9.75); fc = b.feld(330, 330, 300, 220, 50, -2.5, -4.6, "Schnitt C-C  Achse 2 + 59 cm durch die Treppe, Blick nach Westen"); schnitt(fc, "x", 4.36); treppe_schnitt(fc)
@@ -195,9 +198,10 @@ def ansicht(f, s):
         f.notiz([((x0+x1)/2, (y0+y1)/2)], [o.id, f"{cm(o.b)}/{cm(o.hoehe)}"], 2.0, prio=2)
     if s == "S":
         for x in (-.32, U_+.32): f.rechteck(x-.055, GOK, x+.055, 2.75, "L-RW", lt=""); f.rechteck(x-.12, 2.75, x+.12, 3.0, "L-RW", lt="")
-        for x in (4.2, 7.75, 11.3): f.rechteck(x-.15, 2.98, x+.15, 3.05, "L-RW", lt="")
-        f.notiz([(U_+.32, 1.6)], ["Fallrohr DN 100,", "Standrohr mit", "Reinigungsöffnung"], 1.9); f.notiz([(7.75, 3.0)], "Notablauf NA2", 1.9)
-    if s in "WO": x = m(.42); f.rechteck(x-.055, GOK, x+.055, 2.75, "L-RW", lt=""); f.rechteck(x-.12, 2.75, x+.12, 3.0, "L-RW", lt=""); f.notiz([(x, 1.2)], ["Fallrohr DN 100 mit", "Reinigungsöffnung"], 1.9)
+        for n, s_, x, _y in NOTAB:
+            if s_ == "S": f.rechteck(x-.15, OK_NA, x+.15, OK_NA+.10, "L-RW", lt=""); f.notiz([(x, OK_NA+.05)], n, 1.9, prio=1)
+        f.notiz([(U_+.32, 1.6)], ["Fallrohr DN 100,", "Standrohr mit", "Reinigungsöffnung"], 1.9)
+    if s in "WO": x = m(.42); f.rechteck(x-.055, GOK, x+.055, 2.75, "L-RW", lt=""); f.rechteck(x-.12, 2.75, x+.12, 3.0, "L-RW", lt=""); f.notiz([(x, 1.2)], ["Fallrohr DN 100 mit", "Reinigungsöffnung"], 1.9); x = m(1.15); f.rechteck(x-.15, OK_NA, x+.15, OK_NA+.10, "L-RW", lt=""); f.notiz([(x, OK_NA+.05)], "NA1" if s == "W" else "NA4", 1.9, prio=1)
     if s == "N":
         w = WPA; q = bo(w["x0"], w["x0"]+w["b"], w["z0"], w["z0"]+w["h"]); f.fuell(q, (.93, .93, .93)); f.umriss(q, "A-WAND"); c = q.centroid; f.kreis(c.x-.2, c.y, .28, "A-FENSTER"); f.notiz([(c.x, c.y)], ["WP-Außeneinheit", "Streifenfundamente, UK Gerät ≥ 25 cm über GOK"], 1.9); q = bo(3.02, 3.22, .25, .45); f.umriss(q, "L-PWC"); f.notiz([(q.centroid.x, .35)], "Außenzapfstelle frostsicher +0,35", 1.9)
         q = bo(6.0, 7.8, GOK, -.02); f.fuell(q, (.7, .7, .7)); f.umriss(q, "A-WAND"); q2 = bo(6.0, 7.8, GOK, -.16); f.umriss(q2, "A-WAND"); f.notiz([(q.centroid.x, -.15)], ["Eingangspodest 1,80 x 1,50, OK −0,02", "2 Stufen 14/35"], 1.9)

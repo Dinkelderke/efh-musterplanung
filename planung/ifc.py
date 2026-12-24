@@ -104,13 +104,13 @@ def architektur():
     at = a0.difference(box(.175, .175, W-.175, D-.175)); m.el("IfcWall", "Attika", m.prisma(at, OK_DD, OK_ATT-OK_DD-.03, OK_DD), "DA", typ="PARAPET", rgb=GR, mat="Stahlbeton C25/30")
     CV = lambda n, P, z0, h, st, typ, mt, c: m.el("IfcCovering", n, m.prisma(P, z0, h, ST[st]), st, typ=typ, rgb=c, mat=mt)
     oe = lambda g, ein=0: unary_union([box(o.rect[0]-.5, o.rect[1]-.5, o.rect[2]+.5, o.rect[3]+.5).intersection(box(-9, o.rect[1], 99, o.rect[3]) if o.w.richtung == "y" else box(o.rect[0], -9, o.rect[2], 99)) for o in oeff(g) if o.w.typ == "AW"])
-    zz = sorted({GOK, OK_ATT-.03}|{z for o in oeff("EG") if o.w.typ == "AW" for z in (max(o.z0, GOK), o.z1)})
+    zz = sorted({0., OK_ATT-.03}|{z for o in oeff("EG") if o.w.typ == "AW" for z in (max(o.z0, 0.), o.z1)})
     for i, (u, v) in enumerate(zip(zz, zz[1:])):
         P = aussen("EG").difference(a0)
         for o in oeff("EG"):
             if o.w.typ == "AW" and o.z0 <= u+1e-6 and o.z1 >= v-1e-6: q = o.rect; P = P.difference(box(q[0]-(.5 if o.w.richtung == "y" else 0), q[1]-(.5 if o.w.richtung == "x" else 0), q[2]+(.5 if o.w.richtung == "y" else 0), q[3]+(.5 if o.w.richtung == "x" else 0)))
         CV(f"WDVS Zone {i+1}", P, u, v-u, "EG", "INSULATION", "Mineralwolle WLS 035, 18 cm, mit Putz", (240, 235, 215))
-    ls = [o for o in oeff("KG") if o.w.typ == "AW"]; P0 = aussen("KG").difference(a0); zz = sorted({UK_BP, GOK}|{min(z, GOK) for o in ls for z in (o.z0, o.z1)})
+    ls = [o for o in oeff("KG") if o.w.typ == "AW"]; P0 = aussen("KG").difference(a0); zz = sorted({UK_BP, 0.}|{z for o in ls for z in (o.z0, o.z1)})
     for i, (u, v) in enumerate(zip(zz, zz[1:])):
         P = P0
         for o in ls:
@@ -124,9 +124,11 @@ def architektur():
         for n, z, h, mt in (("Dämmung", 0, AUFBAU[r.g]-.08, "EPS DEO/DES 035"), ("Estrich", AUFBAU[r.g]-.08, .066, "Zementestrich CT-F4"), ("Belag", AUFBAU[r.g]-.014, .014, r.belag)): CV(f"{n} {r.nr}", P, OKRD[r.g]+z, h, r.g, "FLOORING", mt, (210, 200, 190))
         e = m.el("IfcSpace", r.nr, m.prisma(r.fertig, OKFF[r.g], r.lh, ST[r.g]), r.g, typ="INTERNAL", LongName=r.name, rgb=(200, 220, 255), trans=.8, ps={"Pset_SpaceCommon": {"Reference": r.nr, "IsExternal": False}, "EFH_Raum": {"DIN277": r.nutz, "Norm_Innentemperatur_C": r.ti, "Belag": r.belag, "Zuluft_m3h": r.zul, "Abluft_m3h": r.abl}})
         m.menge(e, "Qto_SpaceBaseQuantities", {"NetFloorArea": ("Area", r.nrf), "NetVolume": ("Volume", r.vol), "Height": ("Length", r.lh)}); m.f.createIfcRelAggregates(m.g(("SP", r.nr)), m.oh, None, None, m.st[r.g], [e])
+    CV("Schutz- und Auflastplatte Grube Hebeanlage", gr.buffer(-.01, join_style=2), OKRD["KG"]-GRUBE["t"]+.01, GRUBE["est"]-.01, "KG", "FLOORING", "Beton C25/30 bewehrt, 8 cm", (190, 190, 185))
     # Treppe
     t = TREPPE; g = []
     for i in range(1, t["n1"]): y = t["y0"]+(i-1)*AUFTR; g += m.prisma(box(t["x0"]+t["fuge"], y, t["x0"]+t["fuge"]+t["lauf_b"], y+AUFTR), OKFF["KG"]+max(0, i*STEIG-.35), min(i*STEIG, .35), ST["KG"])
+    g += m.prisma(box(t["x0"]+t["fuge"], t["y0"], t["x0"]+t["fuge"]+t["lauf_b"], t["y0"]+.25), OKRD["KG"]+.02, OKFF["KG"]-OKRD["KG"]-.02, ST["KG"])
     g += m.prisma(box(t["x0"], t["podest_y"], t["x1"], D-.25), OKFF["KG"]+9*STEIG-.20, .20, ST["KG"])
     for i in range(1, t["n2"]): y = t["podest_y"]-i*AUFTR; g += m.prisma(box(t["x1"]-t["fuge"]-t["lauf_b"], y, t["x1"]-t["fuge"], y+AUFTR), OKFF["KG"]+(9+i)*STEIG-.35, .35, ST["KG"])
     m.el("IfcStair", "Treppe KG–EG", g, "KG", typ="HALF_TURN_STAIR", rgb=(190, 190, 185), mat="Stahlbeton-Fertigteil", ps={"Pset_StairCommon": {"NumberOfRiser": STUFEN, "NumberOfTreads": STUFEN-2, "RiserHeight": STEIG, "TreadLength": AUFTR}})
