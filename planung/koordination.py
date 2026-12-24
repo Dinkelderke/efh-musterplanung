@@ -106,13 +106,13 @@ def durchbrueche():
                     if not (w.z0 < z < w.z1): continue
                     a = c.x if w.richtung == "x" else c.y
                     R.append(dict(wo="W", bt=w.id, g=w.g, a=a, z=z, r=l.r, l=l.id, x=c.x, y=c.y))
-            if abs(q[2]-p[2]) > 1e-6:
+            if abs(q[2]-p[2]) > 1e-6 and 0 < p[1] < D:
                 for k, (nm, z0, z1) in DECKEN.items():
                     lo, hi = min(p[2], q[2]), max(p[2], q[2])
                     if lo < z1-.02 and hi > z0+.02 and lo <= z0+.09 and hi >= z1-.02:
                         R.append(dict(wo="D", bt=k, g="EG" if k == "DA" else "KG", x=p[0], y=p[1], r=l.r, l=l.id))
     # Gruppieren: Öffnungen mit lichtem Zwischenraum < 10 cm zusammenfassen
-    D = []
+    DL = []
     for wo in "WD":
         for bt in dict.fromkeys(r["bt"] for r in R if r["wo"] == wo):
             G = [[r] for r in R if r["wo"] == wo and r["bt"] == bt]
@@ -128,14 +128,15 @@ def durchbrueche():
                         a.extend(b); G.remove(b); ch = True; break
             for gr in G:
                 x0, y0, x1, y1 = bb(gr); lt = sorted({r["l"] for r in gr})
-                D.append(dict(wo=wo, bt=bt, g=gr[0]["g"], bb=(x0, y0, x1, y1), l=lt, gr=gr))
+                DL.append(dict(wo=wo, bt=bt, g=gr[0]["g"], bb=(x0, y0, x1, y1), l=lt, gr=gr))
     # FBH-Schlitze im Wandfuß
-    D.append(dict(wo="W", bt="EG-IW5", g="EG", bb=(8.20, -.155, 9.36, -.07), l=["FBH H01–H11"], gr=[], fest=(8.19, 1.18, -.16, .11)))
-    D.append(dict(wo="W", bt="KG-IW5", g="KG", bb=(8.10, FK-.155, 8.70, FK-.07), l=["FBH H21–H26"], gr=[], fest=(8.10, .60, OKRD["KG"], .11)))
-    D.append(dict(wo="W", bt="KG-AW-N", g="KG", bb=(12.93, 0, 13.27, 0), l=["Mehrsparteneinführung (PWC, Strom, Telekom)"], gr=[], kern=(13.00, -1.45, .20)))
+    DL.append(dict(wo="W", bt="EG-IW5", g="EG", bb=(8.20, -.155, 9.36, -.07), l=["FBH H01–H11"], gr=[], fest=(8.19, 1.18, -.16, .11)))
+    DL.append(dict(wo="W", bt="KG-IW5", g="KG", bb=(8.10, FK-.155, 8.70, FK-.07), l=["FBH H21–H26"], gr=[], fest=(8.10, .60, OKRD["KG"], .11)))
+    DL.append(dict(wo="W", bt="KG-AW-N", g="KG", bb=(12.93, 0, 13.27, 0), l=["Mehrsparteneinführung (PWC, Strom, Telekom)"], gr=[], kern=(13.00, -1.45, .20)))
+    DL.append(dict(wo="W", bt="KG-IW9", g="KG", bb=(8.55, 0, 8.75, 0), l=["Kabelrinne R1"], gr=[], fest=(8.55, .20, -.84, .14)))
     aus = []; zl = {"W": 0, "D": 0}
-    for d in sorted(D, key=lambda d: (d["wo"] != "W", d["g"] != "KG", d["bt"], d["bb"][0])):
-        x0, y0, x1, y1 = d["bb"]; gws = sorted({LTG[i].gw for i in d["l"] if i in LTG}) or (["H"] if "FBH" in d["l"][0] else ["T", "E"])
+    for d in sorted(DL, key=lambda d: (d["wo"] != "W", d["g"] != "KG", d["bt"], d["bb"][0])):
+        x0, y0, x1, y1 = d["bb"]; gws = sorted({LTG[i].gw for i in d["l"] if i in LTG}) or (["H"] if "FBH" in d["l"][0] else ["E"] if "rinne" in d["l"][0] else ["T", "E"])
         einzel = len(d["gr"]) == 1; aw = d["bt"].startswith("KG-AW"); art = "eckig"
         if d["bt"] == "KG-AW-N" and any(LTG[i].id == "C1" for i in d["l"] if i in LTG): continue
         if "kern" in d: a, z, dm = d["kern"]; art = "Kernbohrung"; b = h = dm; ma, mz = a, z
@@ -160,6 +161,8 @@ def durchbrueche():
         aus.append(e)
     return aus
 DB = durchbrueche()
+DBL = {l: [d for d in DB if l in d['ltg']] for l in LTG}
+def dbnr(l, wo, bt=None): return next(d['nr'] for d in DB if l in d['ltg'] and d['wo'] == wo and (bt is None or d['bt'] == bt))
 def quert_ohne_db():
     """Prüfung: jede Leitungsquerung muss vollständig in einem Durchbruch liegen"""
     f = []
@@ -176,13 +179,20 @@ def quert_ohne_db():
                 if any(o.wand == w.id and o.a <= a-l.r and o.a+o.b >= a+l.r and o.z0 <= z-l.r and o.z1 >= z+l.r for o in OEFFNUNGEN): continue
                 ok = any(d["wo"] == "W" and d["bt"] == w.id and abs(d["a"]-a) <= d["b"]/2-l.r+1e-3 and abs(d["z"]-z) <= d["h"]/2-l.r+1e-3 or (d["art"] == "Kernbohrung" and d["wo"] == "W" and d["bt"] == w.id and math.hypot(d["a"]-a, d["z"]-z) <= d["b"]/2-min(l.r, d["b"]/2)+1e-3 and l.id == "C1") for d in DB)
                 if not ok: f.append((l.id, w.id, round(a, 3), round(z, 3)))
-            if abs(q[2]-p[2]) > 1e-6 and s.length < 1e-6:
+            if abs(q[2]-p[2]) > 1e-6 and s.length < 1e-6 and 0 < p[1] < D:
                 for k, (nm, z0, z1) in DECKEN.items():
                     lo, hi = min(p[2], q[2]), max(p[2], q[2])
                     if lo < z1-.02 and hi > z0+.02 and lo <= z0+.09:
                         ok = any(d["wo"] == "D" and d["bt"] == k and abs(d["x"]-p[0]) <= d["b"]/2-l.r+1e-3 and abs(d["y"]-p[1]) <= d["h"]/2-l.r+1e-3 for d in DB)
                         if not ok and not (k == "BP"): f.append((l.id, k, round(p[0], 3), round(p[1], 3)))
     return f
+def engstellen(n=15):
+    """kleinste lichte Abstände nicht verbundener Leitungen (inkl. Dämmung)"""
+    R = []
+    for a, b in itertools.combinations(LEITUNGEN, 2):
+        if verbunden(a, b): continue
+        d, x = min((_segseg(p, q, u, v) for (p, q), (u, v) in itertools.product(segs(a), segs(b))), key=lambda t: t[0]); R.append((d-a.r-b.r, a.id, b.id, tuple(float(v) for v in x)))
+    return sorted(R)[:n]
 if __name__ == "__main__":
     K, n = kollisionen(); print(n, "Prüfungen,", len(K), "Kollisionen")
     for k in K: print(k["art"], k["a"], k["b"], round(k["frei"], 3), [round(float(x), 2) for x in k["ort"]])

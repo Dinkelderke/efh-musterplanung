@@ -11,6 +11,7 @@ DIM = {
  "R25": (.025, .0196, "25 x 2,7", "PE-Xc/Al/PE-Xc, Viega Raxofix"), "R32": (.032, .0256, "32 x 3,2", "PE-Xc/Al/PE-Xc, Viega Raxofix"),
  "DN40": (.040, .0364, "DN 40", "PP, Wavin SiTech+"), "DN50": (.050, .0464, "DN 50", "PP, Wavin SiTech+"), "DN70": (.075, .0712, "DN 70", "PP, Wavin SiTech+"), "DN90": (.090, .0846, "DN 90", "PP, Wavin SiTech+"),
  "DN100": (.110, .1036, "DN 100", "PP, Wavin SiTech+"), "PE90": (.090, .0792, "DN 80 (90 x 5,4)", "PE 100 SDR 17"),
+ "LR80": (.080, .075, "Bündel d 80", "Leerrohre FFKuS-EM-F 25/32, gebündelt"), "LR50": (.050, .042, "DN 50", "Kabelschutzrohr PE, druckwasserdicht eingeführt"),
  "CT90": (.090, .077, "DN 90", "Zehnder ComfoTube Flow 90"), "WF160": (.160, .160, "DN 160", "Wickelfalzrohr verzinkt"), "CP160": (.246, .160, "DN 160 (EPP 43 mm)", "Zehnder ComfoPipe Plus 160"),
 }
 SYS = {  # System: (Gewerk, Name, Farbe RGB)
@@ -18,7 +19,7 @@ SYS = {  # System: (Gewerk, Name, Farbe RGB)
  "PWC": ("T", "Trinkwasser kalt PWC", (0, 130, 60)), "PWH": ("T", "Trinkwasser warm PWH", (220, 60, 0)), "PWH-C": ("T", "Zirkulation PWH-C", (170, 0, 160)),
  "SW": ("A", "Schmutzwasser", (120, 70, 20)), "SWD": ("A", "Schmutzwasser-Druckleitung", (90, 40, 0)), "ENT": ("A", "Entlüftungsleitung", (150, 130, 90)),
  "ZUL": ("L", "Zuluft", (210, 40, 40)), "ABL": ("L", "Abluft", (190, 140, 0)), "AUL": ("L", "Außenluft", (0, 140, 80)), "FOL": ("L", "Fortluft", (130, 80, 30)),
- "ELT": ("E", "Kabelrinne", (90, 90, 90))}
+ "ELT": ("E", "Elektrotrasse (Leerrohrbündel)", (90, 90, 90))}
 @dataclass
 class Leitung:
     id: str; sys: str; dim: str; pts: list; iso: float = 0.0; v: float = 0.0   # v: Volumenstrom l/s bzw. m³/h (Luft)
@@ -166,6 +167,9 @@ def _abwasser():
     return s
 WPA = dict(x0=14.00, y0=10.60, b=1.10, t=.45, h=.765, z0=GOK+.25)   # Außeneinheit
 RINNE = [  # Kabelrinnen 100x60, (Punkte Achse)
- ("R1", [(13.6, 8.65, -.77), (12.06, 8.65, -.77), (12.06, 7.95, -.77), (7.60, 7.95, -.77)])]
-LEITUNGEN = _lueftung()+_heizung()+_trinkwasser()+_abwasser()
+ ("R1", [(15.10, 8.65, -.77), (12.06, 8.65, -.77), (12.06, 7.95, -.77), (7.60, 7.95, -.77)])]
+def _elektro():
+    return [L("E-ST", "ELT", "LR80", [(8.22, 7.85, -.77), (8.22, 7.63, -.77), (8.22, 7.63, 3.45)], 0, 0, "Rinne R1", "EG / Dach (PV-DC)", "Steigtrasse im Schacht S1"),
+            L("E-WP", "ELT", "LR50", [(15.00, 9.55, -.95), (15.00, 10.82, -.97), (15.00, 10.82, -.05)], 0, 0, "Zählerschrank", "WP Außeneinheit", "Zuleitung F1 und eBUS (getrennte Rohre)")]
+LEITUNGEN = _lueftung()+_heizung()+_trinkwasser()+_abwasser()+_elektro()
 LTG = {l.id: l for l in LEITUNGEN}
