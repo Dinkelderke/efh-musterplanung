@@ -13,8 +13,8 @@ def platte(name, l, h, g, q, feld=1/11., stuetz=1/9.):
     asmin = .26*2.6/FYK*1.0*d*1e4; ved = .6*ed*l; k = min(1+math.sqrt(.2/d), 2); rho = min(ass/1e4/d, .02)
     vrd = max(.15/1.5*k*(100*rho*FCK)**(1/3)*d*1000, .0525/1.5*k**1.5*math.sqrt(FCK)*d*1000)
     return dict(name=name, l=l, h=h, d=d, g=g, q=q, ed=ed, mf=mf, ms=ms, asf=max(asf, asmin), ass=max(ass, asmin), asmin=asmin, xd=xd, ved=ved, vrd=vrd, ld=l/d, ldzul=min(35*1.3, 1.3*150/l))
-G_FB = .070*22+.08*.3+.02*22; G_DACH = 1.5+.05+.22*.3+.15     # Gründach extensiv wassergesättigt 1,5 kN/m² (Annahme)
-PL = [platte("Decke über KG, h = 22 cm, Süd (l = 4,87 m)", 4.873, .22, .22*25+G_FB+.23+.8, 1.5), platte("Decke über KG, h = 22 cm, Nord (l = 4,82 m)", 4.82, .22, .22*25+G_FB+.23+.8, 1.5), platte("Dachdecke, h = 20 cm (l = 4,87 m)", 4.873, .20, .20*25+G_DACH+.23+.25, SCHNEE)]
+G_FB = .070*22+.08*.3+.02*22; NOTSTAU = .075*10; G_DACH = 1.5+.05+.235*.3+.15     # Gründach extensiv wassergesättigt 1,5 kN/m² (Annahme)
+PL = [platte("Decke über KG, h = 22 cm, Süd (l = 4,87 m)", 4.873, .22, .22*25+G_FB+.23+.8, 1.5), platte("Decke über KG, h = 22 cm, Nord (l = 4,82 m)", 4.82, .22, .22*25+G_FB+.23+.8, 1.5), platte("Dachdecke, h = 20 cm (l = 4,87 m)", 4.873, .20, .20*25+G_DACH+.23+.25, SCHNEE+NOTSTAU)]
 def wand():
     ew, eg = PL[2], PL[0]; o = []
     b = (4.873+4.82)/2
@@ -28,7 +28,7 @@ def wand():
     return r
 WD = wand()
 def gruendung():
-    gk = (PL[0]["g"]+PL[2]["g"]+.25*25+1.5+.3)*1.0; q = 1.5+SCHNEE
+    gk = (PL[0]["g"]+PL[2]["g"]+.25*25+1.5+.3)*1.0; q = 1.5+SCHNEE+NOTSTAU
     fl = gk + (2*(W+D)*(.25*25*H_KG_+.175*20*2.76)+W*(.175*20*5.5))/(W*D)+q
     # Streifen unter IW1: Lastausbreitung 45° über Platte
     n = WD[1]["N"]/1.38; b = .175+2*.25+2*.12; return dict(flaechig=fl, n=n, b=b, sigma=n/b+.25*25, aushub=(GOK-UK_AUSH)*18, sigma_zul=220)

@@ -132,7 +132,13 @@ def rechne():
         tu = 20 if g == "EG" else TME
         qeff = KH*dH(sig); k["qeff"] = qeff; k["qu"] = (Ro*qeff + t-tu)/Ru
         k["phi"] = qeff*k["a"]; k["m"] = k["a"]*(qeff+k["qu"])/(sig*CP)*3600       # kg/h
-        if k["m"]/RHO*1000/60 < LMIN: k["m"] = LMIN*60*RHO/1000; k["sig"] = k["a"]*(qeff+k["qu"])/(k["m"]*CP)*3600; k["mind"] = True
+        if k["m"]/RHO*1000/60 < LMIN:                       # Mindestdurchfluss: Spreizung, bei der Massenstrom und Leistung zusammenpassen
+            mm_ = LMIN*60*RHO/1000; lo, hi = .2, sig
+            for _ in range(60):
+                s_ = (lo+hi)/2; qe = KH*dH(s_); mi = k["a"]*(qe+(Ro*qe+t-tu)/Ru)/(s_*CP)*3600
+                if mi > mm_: lo = s_
+                else: hi = s_
+            qeff = qe; k.update(sig=s_, qeff=qe, qu=(Ro*qe+t-tu)/Ru, phi=qe*k["a"], m=mm_, mind=True)
         k["v"] = k["m"]/RHO*1000/3600                                              # l/s
         k["tfm"] = t+(qeff/8.92)**(1/1.1); k["tfmax"] = t + ((KH*(TV-t))/8.92)**(1/1.1)
         k["dpr"], k["w"], k["Re"], k["Rl"] = druck_rohr(k["v"], k["L"])

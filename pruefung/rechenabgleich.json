@@ -42,7 +42,7 @@
 {
 "nr": "B-06",
 "datei": "B-06_Waermeerzeuger",
-"formeln": 45,
+"formeln": 47,
 "fehler": [],
 "vergleich": 26,
 "abw": []
@@ -50,17 +50,17 @@
 {
 "nr": "B-07",
 "datei": "B-07_Trinkwasser",
-"formeln": 265,
+"formeln": 293,
 "fehler": [],
-"vergleich": 109,
+"vergleich": 120,
 "abw": []
 },
 {
 "nr": "B-08",
 "datei": "B-08_Entwaesserung",
-"formeln": 84,
+"formeln": 93,
 "fehler": [],
-"vergleich": 24,
+"vergleich": 27,
 "abw": []
 },
 {
@@ -74,9 +74,9 @@
 {
 "nr": "B-10",
 "datei": "B-10_Elektro_PV",
-"formeln": 90,
+"formeln": 93,
 "fehler": [],
-"vergleich": 60,
+"vergleich": 62,
 "abw": []
 },
 {
@@ -90,9 +90,9 @@
 {
 "nr": "B-12",
 "datei": "B-12_Tragwerk_Vorbemessung",
-"formeln": 44,
+"formeln": 50,
 "fehler": [],
-"vergleich": 26,
+"vergleich": 32,
 "abw": []
 },
 {

@@ -116,7 +116,7 @@ class Buch:
         for b, a, k, v, tol in s.soll:
             x = wv[b][a].value
             if x is None or isinstance(x, str) or abs(float(x)-float(v)) > max(tol*abs(float(v)), 1e-6): abw.append((k, x, float(v)))
-        shutil.rmtree(d); s._pdf(ergebnis); s.res = dict(nr=s.nr, datei=s.datei, formeln=nf, fehler=fehler, vergleich=len(s.soll), abw=abw)
+        shutil.rmtree(d); s._pdf(ergebnis); s.res = dict(nr=s.nr, datei=s.datei, formeln=nf, fehler=fehler, vergleich=len(s.soll), abw=abw, erg={i[1]: s.wert(i[1]) for i in s.it if i[0] == "f"})
         print(s.nr, "Formeln", nf, "Vergleiche", len(s.soll), "Abweichungen", len(abw), abw[:6], "Fehler", fehler[:4]); return s.res
     def wert(s, key): b, a, _ = s.k[key]; return s.wv[b][a.replace("$", "")].value
     def _pdf(s, ergebnis):

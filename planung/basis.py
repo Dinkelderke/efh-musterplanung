@@ -38,7 +38,7 @@ H100_60 = 45.0; H100_1440 = 101.0  # mm, T=100 a [K4]
 KF_BODEN = 2e-4    # m/s Bemessungswert, Annahme (Kiessand, Baugrundgutachten nötig)
 
 # ---- Sollwerte (einzige Quelle; Schema, Listen, Protokolle und Datenpunkte lesen von hier)
-SOLL = dict(tww_ein=50, tww_aus=55, tww_des=60, zapf_min=50, p_dm=3.5, p0_refix=3.3, p_hzg_alarm=1.0, p_hzg_aus=0.5, stab_frei=-7, stab_kw=2,
+SOLL = dict(p14a="Steuerbare Verbrauchseinrichtungen nach § 14a EnWG: Wärmepumpe mit E-Heizung, Batteriespeicher (nur bei Laden aus dem Netz) und vorgerüstete Wallbox, soweit über 4,2 kW Netzanschlussleistung.", tww_ein=50, tww_aus=55, tww_des=60, zapf_min=50, p_dm=3.5, p0_refix=3.3, p_hzg_alarm=1.0, p_hzg_aus=0.5, stab_frei=-7, stab_kw=2,
             tww="Ein 50 °C / Aus 55 °C", aufheiz="1 x wöchentlich auf 60 °C (Wärmepumpe/Heizstab, nachts)",
             desinf="thermische Desinfektion nur bei Befund durch Fachbetrieb: ≥ 70 °C, je Entnahmestelle ≥ 3 min, Verbrühschutz organisieren",
             verbrueh="Dusche und Wanne: Thermostat mit Sperre 38 °C; übrige Entnahmestellen Einhebelmischer mit begrenztem Warmanschlag",

@@ -24,8 +24,8 @@ def rettung():
     for r in RAEUME:
         if not (r.nutz.startswith("NUF 1")): continue
         F_ = [x for x in fenster(r) if x.art in ("F", "FT", "LS")]; best = max(F_, key=lambda x: min(x.b-.16, 9)*(x.hoehe-.16) if x.br <= 1.2 else 0); fl = 1
-        # lichtes Maß: Rohbau minus Rahmen/Fuge je 7 cm beidseitig, bei zweiflügeligem Stulpfenster volle Breite
-        o.append(dict(nr=r.nr, name=r.name, id=best.id, b=best.b-.14, h=best.hoehe-.14, br=best.br, ges=sum(x.b*x.hoehe for x in F_), a=r.nrf))
+        # lichtes Maß: Breite des öffenbaren Flügels minus Rahmen/Fuge je 7 cm beidseitig
+        o.append(dict(nr=r.nr, name=r.name, id=best.id, b=min(q[1]-q[0] for q in fluegel(best) if q[2] != "F")-.14, h=best.hoehe-.14, br=best.br, ges=sum(x.b*x.hoehe for x in F_), a=r.nrf))
     return o
 def b13():
     b = Buch("B-13", "Brandschutz, Rettungswege, Treppe, Belichtung", "B-13_Brandschutz_Rettungswege", ["BauO NRW 2018 (Stand 2024)", "LAR NRW / MLAR", "DIN 4102-4", "DIN 18065:2020-08", "DIN 14676-1:2018-12"], ["Freistehendes Wohngebäude, OKFF des höchsten Aufenthaltsraums ≤ 7 m, eine Nutzungseinheit ≤ 400 m²: Gebäudeklasse 1a. Die Einstufung und die Nachweise sind durch eine bauvorlageberechtigte Person zu bestätigen."])

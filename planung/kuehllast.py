@@ -29,7 +29,7 @@ def raumkuehl(r, kuehlen=True, nacht=False):
     pers, std, gt, gn = NUTZ[r.nr]; C = cm_raum(r); Hv = Hv0 = .34*(max(r.zul, 0) + .1*r.vol)
     G_ = []
     for h in range(24):
-        sol = sum(b["a"]*.7*G*(FC if S[b["ori"]][h] > 150 else 1)*S[b["ori"]][h] for b in fe)      # Rahmenanteil 0,3
+        sol = sum(b["a"]*.7*G*(FC if S[b["ori"]][h] > 150 and b["ori"] != "N" else 1)*S[b["ori"]][h] for b in fe)      # Rahmenanteil 0,3
         opak = sum(b["a"]*b["u"]*.04*.6*S[b["ori"]][h] for b in op)
         inn = (70*pers if h in std else 0) + r.nrf*(gt if 7 <= h < 23 else gn)
         G_.append((sol, opak, inn))

@@ -47,9 +47,9 @@ def sommer():
     """Vereinfachter Nachweis: S_vorh je Raum; S_zul-Kennwerte am Original zu prüfen."""
     out = []
     for nr in ("E01", "E08", "E09", "E10", "E02"):
-        r = RAUM[nr]; aw = [(o.b*o.hoehe, o.w.id[-1]) for o in OEFFNUNGEN if o.w.typ == "AW" and o.art in ("F", "FT") and r.poly.buffer(.2).contains(box(*o.rect).centroid)]
-        A = sum(a for a, _ in aw); s = A*.50*.25/r.nrf
-        out.append(dict(nr=nr, name=r.name, aw=A, ag=r.nrf, fwg=A/r.nrf, svorh=s))
+        r = RAUM[nr]; aw = [(o.b*o.hoehe, o.id in RAFF) for o in OEFFNUNGEN if o.w.typ == "AW" and o.art in ("F", "FT") and r.poly.buffer(.2).contains(box(*o.rect).centroid)]
+        A = sum(a for a, _ in aw); A0 = sum(a for a, m in aw if not m); s = ((A-A0)*.25+A0)*.50/r.nrf
+        out.append(dict(nr=nr, name=r.name, aw=A, aw0=A0, ag=r.nrf, fwg=A/r.nrf, svorh=s))
     return out
 if __name__ == "__main__":
     for k in BT: print(k, round(U[k], 3), "Tauwasser", round(glaser(k)[0], 3), glaser(k)[2])

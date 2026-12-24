@@ -133,6 +133,7 @@ def din(o):
     if o.art == "DG" or "Festverglasung" in o.bez: return "–"
     l = o.anschlag == "L"; return "links" if (l == (o.auf < 0) if o.w.richtung == "x" else l == (o.auf > 0)) else "rechts"
 
+RAFF = ("F01", "F02", "F03", "F04", "F05", "F06", "F11", "F12")     # Fenster mit Raffstore (Süd, West, Ost)
 def fluegel(o):
     """Flügelteilung: (von, bis, Art 'HS'|'DK'|'F', Bandseite 'L'|'R') entlang der Wandkoordinate; L = kleinere Koordinate"""
     m = o.a+o.b/2

@@ -138,7 +138,7 @@ def fbh(g):
     for o in oeff(g):
         if o.art in ("IT", "DG") and any(LineString(k["geo"]).intersects(box(*o.rect)) for k in ks):
             r = o.rect; h = o.w.richtung == "x"; m = (r[1]+r[3])/2 if h else (r[0]+r[2])/2; f.linie([(r[0], m), (r[2], m)] if h else [(m, r[1]), (m, r[3])], "T-DB", .5)
-    t = [["Kreis", "Raum", "VA mm", "A m²", "L ges. m", "Zul. m", "q W/m²", "θF,m °C", "θF,max °C", "σ K", "m kg/h", "l/min", "Δp Rohr mbar", "Δp Ventil mbar", "kv einst."]]
+    t = [["Kreis", "Raum", "VA mm", "A m²", "L ges. m", "Zul. m", "q W/m²", "θF,m °C", "θF,max °C", "σ K", "m kg/h", "l/min", "Δp Rohr mbar", "Δp Regulierv. mbar", "kv einst."]]
     for k in ks: t.append([k["id"], f"{k['r'].nr} {k['r'].name}", f"{k['T']*1000:.0f}", z_(k["a"], 1), z_(k["L"], 1), z_(k["Lz"], 1), z_(k["qeff"], 0), z_(k["tfm"], 1), z_(k["tfmax"], 1), z_(k["sig"], 1), z_(k["m"], 0), z_(k["lmin"]), z_(k["dpk"]/100, 0), z_(k["dpdros"]/100, 0), z_(k["kv"])])
     y = b.p.tabelle(X, b.h-45, [11, 32, 10, 11, 13, 11, 12, 12, 13, 9, 12, 12, 15, 15, 13], t, 1.7, "Heizkreise: Auslegung DIN EN 1264 und Einstellwerte (hydraulischer Abgleich)")
     if g == "EG":
