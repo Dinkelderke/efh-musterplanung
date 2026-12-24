@@ -39,8 +39,8 @@ pos("02", "320", "Bodenplatte C25/30, 25 cm", "Stahlbeton-Bodenplatte C25/30 XC2
 kw = [w for w in WAENDE if w.g == "KG" and w.typ == "AW"]; kf = [o for o in OEFFNUNGEN if o.art == "LS"]
 pos("02", "330", "Kelleraußenwände C25/30, 25 cm", "Stahlbetonwände C25/30 XC2, d = 25 cm, glatt geschalt, einschließlich Aussparungen; Einbau von Abdichtungsflanschen und Futterrohren nach Durchbruchsliste.", "m³", 395, [("Wände", f"(2*{r3(W)}+2*({r3(D)}-0.5))*0.25*2.755")]+[(o.id, f"-{o.b}*{o.hoehe}*0.25") for o in kf])
 loch = DECKENLOCH.area
-pos("02", "350", "Decke über KG C25/30, 22 cm", "Stahlbetondecke C25/30 XC1, d = 22 cm, einschließlich Schalung, Aussparungen nach Plan D-101; Unterseite oberflächenfertig.", "m³", 285, [("", f"{r3(W)}*{r3(D)}*0.22"), ("Treppenöffnung", f"-{r3(loch)}*0.22")])
-pos("02", "360", "Dachdecke C25/30, 20 cm", "Stahlbeton-Dachdecke C25/30 XC1, d = 20 cm, einschließlich Schalung und Aussparungen nach Plan D-103.", "m³", 290, [("", f"{r3(W)}*{r3(D)}*0.20")])
+pos("02", "350", "Decke über KG C25/30, 22 cm", "Stahlbetondecke C25/30 XC1, d = 22 cm, einschließlich Schalung, Aussparungen nach Plan D-103; Unterseite oberflächenfertig.", "m³", 285, [("", f"{r3(W)}*{r3(D)}*0.22"), ("Treppenöffnung", f"-{r3(loch)}*0.22")])
+pos("02", "360", "Dachdecke C25/30, 20 cm", "Stahlbeton-Dachdecke C25/30 XC1, d = 20 cm, einschließlich Schalung und Aussparungen nach Plan D-102.", "m³", 290, [("", f"{r3(W)}*{r3(D)}*0.20")])
 pos("02", "360", "Attika Stahlbeton 17,5 cm", "Attika-Aufkantung C25/30, d = 17,5 cm, h = 49 cm, mit Aussparungen für Notabläufe.", "m³", 520, [("", f"(2*{r3(W)}+2*({r3(D)}-0.35))*0.175*0.49")])
 pos("02", "330", "Stürze und Ringbalken", "Stahlbetonstürze 17,5 cm breit in Außen- und Innenwänden, h = 34 cm, Bewehrung nach Statik.", "m", 88, [(o.id, f"{o.b}+0.4") for o in OEFFNUNGEN if o.wand.startswith("EG-AW")])
 _v = {p.kurz: p for p in POS}
