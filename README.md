@@ -36,6 +36,26 @@ python3 pruefung/pruefskript.py
 
 Maße ändert man nur in `planung/basis.py`, `planung/haus.py` und `planung/netz.py`; danach beide Befehle ausführen.
 
+## Aufwand
+
+Erstellt am 24.12.2026 in einer Sitzung, ohne fachliche Rückfragen und ohne menschliche Eingriffe in die Planung.
+
+| Kennzahl | Wert |
+|---|---|
+| Zeitraum vom Auftrag bis zur Abnahme | knapp 8 Stunden |
+| Davon Arbeitszeit der KI | knapp 4 Stunden, der Rest war Pause |
+| Beteiligte KI-Agenten | 5: einer für Planung und Korrektur, drei Prüfer (Architekt, TGA-Fachplaner, Obermonteur), ein Helfer für eine Recherche ohne Ergebnis |
+| Prüfdurchgänge der drei Prüfer | 14 in 5 Runden |
+| Schwere / mittlere Mängel nach der ersten Prüfrunde | 19 / 70 |
+| Schwere / mittlere Mängel nach der letzten Prüfrunde | 0 / 0 |
+| Erzeugte Token | rund 2,05 Mio. |
+| Neu eingelesene Token | rund 15,9 Mio. |
+| Wiederholt gelesene Token (Cache) | rund 137,7 Mio. |
+| Token gesamt | rund 156 Mio. |
+| Rechnerischer Wert laut Sitzungszähler | rund 155 US-Dollar |
+
+Die Tokenzahlen und der Betrag sind kurz nach der Abnahme abgelesen und gerundet. Der Betrag ist ein Rechenwert, keine Rechnung.
+
 ## Hinweise zur Nutzung
 
 - **Entstehung:** Ein Technischer Systemplaner hat den Auftrag formuliert ([AUFTRAG.md](AUFTRAG.md)), um zu sehen, wie weit eine KI ohne Hilfe kommt. Pläne, Berechnungen, Texte und Programm hat die KI (Claude) erstellt. Auch die unabhängige Prüfung haben KI-Agenten gemacht, keine Fachpersonen.
@@ -43,4 +63,4 @@ Maße ändert man nur in `planung/basis.py`, `planung/haus.py` und `planung/netz
 - **Keine Gewähr:** Die Unterlagen dienen nur zur Anschauung. Für Richtigkeit, Vollständigkeit und Eignung wird keine Gewähr übernommen. Sie ersetzen keine Fachplanung und dürfen nicht als Grundlage für Bauantrag, Bestellung oder Ausführung dienen.
 - **Normen und Produktdaten:** Viele Werte stammen aus Sekundärquellen und Suchauszügen, nicht aus den Originalen, siehe [quellen.md](quellen.md). Normtexte und Herstellerunterlagen sind nicht enthalten.
 - **Hersteller und Marken:** Fabrikate sind Planungsbeispiele. Es besteht keine Verbindung zu den genannten Firmen, die Nennung ist keine Empfehlung. Marken gehören ihren Inhabern.
-- **Lizenz:** Es ist keine Lizenz vergeben.
+- **Nutzung:** Ansehen und Herunterladen zum eigenen Gebrauch ist erlaubt. Weitergabe, Veränderung und gewerbliche Nutzung sind nicht gestattet. Eine Open-Source-Lizenz ist bewusst nicht vergeben. Rechte aus den Nutzungsbedingungen von GitHub und aus dem Gesetz bleiben unberührt.
