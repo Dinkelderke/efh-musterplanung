@@ -184,8 +184,8 @@ def ansicht(f, s):
     if s == "S":
         for x in (-.32, U_+.32): f.rechteck(x-.055, GOK, x+.055, 2.75, "L-RW", lt=""); f.rechteck(x-.12, 2.75, x+.12, 3.0, "L-RW", lt="")
         for x in (4.2, 7.75, 11.3): f.rechteck(x-.15, 2.98, x+.15, 3.05, "L-RW", lt="")
-        f.notiz([(-.32, 1.8)], "Fallrohr DN 100, Standrohr mit Reinigungsöffnung", 1.9); f.notiz([(7.75, 3.0)], "Notablauf NA2", 1.9)
-    if s in "WO": x = m(.42); f.rechteck(x-.055, GOK, x+.055, 2.75, "L-RW", lt=""); f.rechteck(x-.12, 2.75, x+.12, 3.0, "L-RW", lt=""); f.notiz([(x, 1.8)], "Fallrohr DN 100 mit Reinigungsöffnung", 1.9)
+        f.notiz([(U_+.32, 1.6)], ["Fallrohr DN 100,", "Standrohr mit", "Reinigungsöffnung"], 1.9); f.notiz([(7.75, 3.0)], "Notablauf NA2", 1.9)
+    if s in "WO": x = m(.42); f.rechteck(x-.055, GOK, x+.055, 2.75, "L-RW", lt=""); f.rechteck(x-.12, 2.75, x+.12, 3.0, "L-RW", lt=""); f.notiz([(x, 1.2)], ["Fallrohr DN 100 mit", "Reinigungsöffnung"], 1.9)
     if s == "N":
         w = WPA; q = bo(w["x0"], w["x0"]+w["b"], w["z0"], w["z0"]+w["h"]); f.fuell(q, (.93, .93, .93)); f.umriss(q, "A-WAND"); c = q.centroid; f.kreis(c.x-.2, c.y, .28, "A-FENSTER"); f.notiz([(c.x, c.y)], ["WP-Außeneinheit", "Streifenfundamente, UK Gerät ≥ 25 cm über GOK"], 1.9); q = bo(3.02, 3.22, .25, .45); f.umriss(q, "L-PWC"); f.notiz([(q.centroid.x, .35)], "Außenzapfstelle frostsicher +0,35", 1.9)
         q = bo(6.2, 8.0, GOK, -.02); f.fuell(q, (.7, .7, .7)); f.umriss(q, "A-WAND"); f.notiz([(q.centroid.x, -.15)], "Podest barrierearm, Rampe ≤ 6 %", 1.9)
@@ -193,6 +193,8 @@ def ansicht(f, s):
         u = m(x if s in "SN" else y); z1 = 3.95 if sy == "FOL" else 3.75; r_ = .12 if sy != "ENT" else .055; f.rechteck(u-r_, OK_ATT, u+r_, z1, "A-FENSTER")
     if s in "SN":
         for x, y, a, c, _ in PVM[::3]: q = bo(x, x+a, OK_ATT, OK_ATT+.12); f.umriss(q, "E-INST")
+    else:
+        for y in sorted({(round(y, 3), c) for x, y, a, c, _ in PVM}): q = bo(y[0], y[0]+y[1], OK_ATT, OK_ATT+.12); f.umriss(q, "E-INST")
     for o in oeff("KG"):
         if o.art == "LS" and o.wand[-1] == s: q = lichtschacht(o).bounds; i = 0 if s in "SN" else 1; a, c = sorted((m(q[i]), m(q[i+2]))); f.linie([(a, GOK), (a, o.z0-.15), (c, o.z0-.15), (c, GOK)], "A-VERDECKT")
     x = U_+.9; f.kote(x, 0, text="OKFF EG"); f.kote(x, GOK, text="GOK", oben=False); f.kote(x, OK_ATT, text="OK Attika"); f.kette([GOK, 0, OK_ATT], "y", -.85); 

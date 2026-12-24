@@ -7,6 +7,7 @@ from .trinkwasser import TT, ZIRK
 from .abwasser import TA, HEB
 from .lueftung import LT, LN, LS, UEB, spalt
 from .elektro import SK, DP, PVM, PV
+from .ausstattung import achsbezug
 from .koordination import rinnen_boxen
 X = 432
 GN = {"H": "Heizung", "T": "Trinkwasser", "A": "Entwässerung", "L": "Lüftung", "E": "Elektro/MSR", "K": "Kälte"}
@@ -168,7 +169,7 @@ def kaelte(g):
     ls = [l for l in LEITUNGEN if l.id in akt and any(clip(l, g))]; y = tab_leitung(b, X, b.h-45, ls, g, "V; w")
     from .hydraulik import KB, KL, KUEHL_P, WP
     t = [["Raum", "Kühllast W", "Flächenkühlung W", "Deckung %", "θi,max Auslegungstag °C"]]+[[f"{n} {KL[n]['r'].name}", z_(KL[n]["phi"], 0), z_(sum(c["phi"] for c in KK if c["k"]["r"].nr == n), 0), z_(100*sum(c["phi"] for c in KK if c["k"]["r"].nr == n)/KL[n]["phi"], 0), z_(KB[n]["tmax"], 1)] for n in KL]+[["Summe", "", z_(KUEHL_P, 0), "", f"WP A35/W18: {z_(WP['k35'], 2)} kW"]]; y = b.p.tabelle(X, y-6, [40, 24, 32, 22, 44], t, 1.8, "Stützkühlung (Näherungsverfahren, gekennzeichnet)")
-    t = [["Taupunktregelung", "Wert"], ["Raumluft 26 °C / 50 %", f"θτ = {z_(TAU(26, .5), 1)} °C"], ["Raumluft 26 °C / 60 %", f"θτ = {z_(TAU(26, .6), 1)} °C"], ["Sollwert Vorlauf", "max(18 °C; θτ,max + 2 K)"], ["Abschaltung Kühlen", "θτ,max > 19 °C oder M08 ausgelöst"], ["Umschaltung", "Kühlen ab Außentemperatur 22 °C und Raum > 25 °C; Sperrzeit 6 h nach Heizen"]]; b.p.tabelle(X, y-6, [60, 102], t, 1.8, "Taupunktüberwachung")
+    t = [["Taupunktregelung", "Wert"], ["Raumluft 26 °C / 50 %", f"θτ = {z_(TAU(26, .5), 1)} °C"], ["Raumluft 26 °C / 60 %", f"θτ = {z_(TAU(26, .6), 1)} °C"], ["Sollwert Vorlauf", "max(18 °C; θτ,max + 2 K)"], ["Abschaltung Kühlen", "θτ,max > 19 °C oder M08 ausgelöst"], ["Umschaltung", "Kühlen ab Außentemperatur 22 °C und Raum > 24,5 °C; Sperrzeit 6 h nach Heizen"]]; b.p.tabelle(X, y-6, [60, 102], t, 1.8, "Taupunktüberwachung")
     return ende(b, ["Aktive Teile des Heizungsnetzes im Kühlbetrieb; grau = im Kühlbetrieb außer Betrieb (HK2 KG gesperrt).", "Alle kaltgehenden Leitungen, Armaturen, Puffer und Verteiler lückenlos diffusionsdicht dämmen und verkleben.", "Die Flächenkühlung ist Stützkühlung und deckt die Kühllast nicht vollständig."], [("L", "L-HV", "Kaltwasser Vorlauf 18 °C"), ("L", "L-HR", "Kaltwasser Rücklauf ca. 21 °C"), ("L", "A-GRAU-F", "im Kühlbetrieb inaktiv"), ("F", (.88, .94, 1.0), "aktive Kühlfläche"), ("L", "T-DB", "Fühler / Wächter")])
 def objekte(f, g, feld):
     for s in SAN:
@@ -206,20 +207,20 @@ def lueftung(g):
         geraete(q, g, ("L",))
         for l in ls: leitung(q, l, g)
     zoom(b, f, g, inhalt, (5.9, 4.7, 12.7, 9.95), 172)
-    for l in ls:
+    for l in LEITUNGEN:
         if l.dim != "CT90": continue
         e = l.pts[-1]; q = l.v; c = LY["L-"+l.sys][0]; ziel = l.nach if l.sys == "ZUL" else l.von
         if RAUM[ziel].g != g: continue
-        t = next(k for k in LN[l.sys]["k"] if k["id"] == l.id); f.kreis(e[0], e[1], .10, "L-"+l.sys, .35); art = "Bodenauslass" if (l.sys == "ZUL" and g == "EG") else ("Tellerventil Zuluft" if l.sys == "ZUL" else "Tellerventil Abluft"); f.notiz([(e[0], e[1])], [f"{'ZU' if l.sys == 'ZUL' else 'AB'} {ziel}: {q:.0f} m³/h", f"{art}, Δp {z_(t['dpaus'], 0)} Pa"], 1.8, c, prio=3, fett=False)
+        t = next(k for k in LN[l.sys]["k"] if k["id"] == l.id); f.kreis(e[0], e[1], .10, "L-"+l.sys, .35); art = "Bodenauslass" if (l.sys == "ZUL" and g == "EG") else ("Tellerventil Zuluft" if l.sys == "ZUL" else "Tellerventil Abluft"); f.notiz([(e[0], e[1])], [f"{'ZU' if l.sys == 'ZUL' else 'AB'} {ziel}: {q:.0f} m³/h", f"{art}, Δp {z_(t['dpaus'], 0)} Pa"]+(list(achsbezug(e[0], e[1])) if art == "Bodenauslass" else []), 1.8, c, prio=3, fett=False)
     if g == "EG":
         for r, q, t in UEB:
             if RAUM[r].g != g: continue
     for r, q, t in UEB:
         if RAUM[r].g != g or t[:1] != "T": continue
         o = OEF[t]; c = box(*o.rect).centroid; h = o.w.richtung == "x"; rc = RAUM[r].poly.centroid; auf = r in ("E01", "E08", "E09", "E10", "K05", "K08"); d = ((0, 1) if h else (1, 0)); s = (1 if (rc.y > c.y if h else rc.x > c.x) else -1)*(-1 if auf else 1); a = (c.x-d[0]*s*.25, c.y-d[1]*s*.25); e = (c.x+d[0]*s*.25, c.y+d[1]*s*.25); f.linie([a, e], "T-DB", .35); k = .07; f.linie([(e[0]-d[0]*s*k-d[1]*k, e[1]-d[1]*s*k-d[0]*k), e, (e[0]-d[0]*s*k+d[1]*k, e[1]-d[1]*s*k+d[0]*k)], "T-DB", .35); f.notiz([(c.x, c.y)], f"ÜS {q} m³/h, Spalt {spalt(q):.0f} mm", 1.6, (200, 0, 160))
-    y = tab_leitung(b, X, b.h-45, ls, g, "q; w")
+    y = tab_leitung(b, X, b.h-45, ls+[l for l in LEITUNGEN if g == "EG" and l.sys == "ZUL" and l not in ls and l.nach in RAUM and RAUM[l.nach].g == "EG"], g, "q; w")
     t = [["Raum", "ZUL m³/h", "ABL m³/h", "n 1/h", "Schall Lp dB(A)"]]
-    for r in raeume(g): t.append([f"{r.nr} {r.name}", z_(r.zul, 0) if r.zul else "–", z_(r.abl, 0) if r.abl else "–", z_(max(r.zul, r.abl)/r.vol) if r.zul+r.abl else "–", z_(max(x["lp"] for x in LS if x["raum"] == r.nr), 0) if any(x["raum"] == r.nr for x in LS) else "–"])
+    for r in raeume(g): t.append([f"{r.nr} {r.name}", z_(r.zul, 0) if r.zul else "–", z_(r.abl, 0) if r.abl else "–", z_(max(r.zul, r.abl)/r.vol) if r.zul+r.abl else "–", (lambda v: z_(v, 0) if v >= 10 else "< 10")(max(x["lp"] for x in LS if x["raum"] == r.nr)) if any(x["raum"] == r.nr for x in LS) else "–"])
     t.append(["Summe "+g, z_(sum(r.zul for r in raeume(g)), 0), z_(sum(r.abl for r in raeume(g)), 0), "", ""]); t.append(["Summe Gebäude", z_(sum(r.zul for r in RAEUME), 0), z_(sum(r.abl for r in RAEUME), 0), "", ""]); b.p.tabelle(26, 165, [44, 22, 22, 18, 26], t, 1.8, "Luftmengen (Nennlüftung)")
     t = [["Kanal", "Raum", "q m³/h", "L m", "Δp Kanal Pa", "Δp Ventil/Drossel Pa"]]+[[k["id"], (LTG[k["id"]].nach if s == "ZUL" else LTG[k["id"]].von), z_(k["v"], 0), z_(k["L"], 1), z_(k["dp"], 1), z_(k["dpaus"], 1)] for s in ("ZUL", "ABL") for k in LN[s]["k"]]; b.p.tabelle(175, 165, [16, 16, 18, 14, 24, 34], t, 1.7, "Einregulierung")
     return ende(b, ["Rundrohr Zehnder ComfoTube Flow 90, zugfest und dicht (Klasse D) verlegt, Biegeradius ≥ 2 d; je Leitung ein Raumventil.", "Außen-/Fortluft in EPP-Rohr 43 mm (diffusionsdicht), Zu-/Abluft im beheizten Bereich ungedämmt.", "Drosselung am Verteiler, Einregulierung nach Protokoll P-06, zulässige Abweichung ±10 %.", "Türspalt ≥ angegebenem Maß (Überströmung Δp ≤ 1,5 Pa)."], lg("ZUL", "ABL", "AUL", "FOL")+[("L", "T-DB", "Überströmung"), ("L", "T-WARTUNG", "Wartungsfläche")])

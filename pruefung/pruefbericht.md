@@ -126,8 +126,8 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 
 | Prüfung | Ergebnis | Status |
 |---|---|---|
-| Alle geforderten Dateien vorhanden | selbsteinschaetzung.md, erlaeuterungsbericht.pdf, pruefung/abnahme.md | FEHLER |
+| Alle geforderten Dateien vorhanden | selbsteinschaetzung.md, pruefung/abnahme.md | FEHLER |
 | Berechnungen je 13 XLSX und PDF |  | ok |
-| Interne Verweise gültig | [('README.md', 'selbsteinschaetzung.md'), ('README.md', 'erlaeuterungsbericht.pdf'), ('README.md', 'pruefung/abnahme.md')] | FEHLER |
+| Interne Verweise gültig | [('README.md', 'selbsteinschaetzung.md'), ('README.md', 'pruefung/abnahme.md')] | FEHLER |
 | Planliste enthält alle Pläne | 53 | ok |
 | Planindex einheitlich A |  | ok |

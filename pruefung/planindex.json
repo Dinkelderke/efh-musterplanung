@@ -79,7 +79,7 @@
 "gewerk": "Architektur",
 "datei": "A-301_Ansicht_Sued_und_Ansicht_Nord",
 "koll": 0,
-"ntext": 104,
+"ntext": 106,
 "ausser": 0,
 "warn": []
 },
@@ -91,7 +91,7 @@
 "gewerk": "Architektur",
 "datei": "A-302_Ansicht_Ost_und_Ansicht_West",
 "koll": 0,
-"ntext": 80,
+"ntext": 82,
 "ausser": 0,
 "warn": []
 },
@@ -307,7 +307,7 @@
 "gewerk": "Lüftung",
 "datei": "L-102_Lueftung_Erdgeschoss",
 "koll": 0,
-"ntext": 301,
+"ntext": 361,
 "ausser": 0,
 "warn": []
 },
@@ -451,7 +451,7 @@
 "gewerk": "TGA gesamt",
 "datei": "M-102_Befestigungsplan_Entwaesserung_Lueftung_Elektrotrassen_Kellergeschoss",
 "koll": 0,
-"ntext": 410,
+"ntext": 420,
 "ausser": 0,
 "warn": []
 },
@@ -499,7 +499,7 @@
 "gewerk": "TGA-Koordination",
 "datei": "X-101_Koordinationsplan_alle_Gewerke_Kellergeschoss",
 "koll": 0,
-"ntext": 316,
+"ntext": 317,
 "ausser": 0,
 "warn": []
 },
@@ -511,7 +511,7 @@
 "gewerk": "TGA-Koordination",
 "datei": "X-102_Koordinationsplan_alle_Gewerke_Erdgeschoss",
 "koll": 0,
-"ntext": 115,
+"ntext": 116,
 "ausser": 0,
 "warn": []
 },

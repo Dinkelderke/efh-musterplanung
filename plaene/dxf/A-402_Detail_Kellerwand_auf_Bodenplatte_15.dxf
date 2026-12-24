@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.6567245373
+2461399.6603356483
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.6567245373
+2461399.6603356483
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{542C29D1-7857-40F0-A1F1-89310ECC03B9}
+{4E31F57B-CEFF-46F6-891B-477A130D2DF1}
   9
 $VERSIONGUID
   2
-{C82E283D-B9FB-4DEA-82D7-BB8AC171145A}
+{4012353A-7A9F-4E49-98EE-6C63092F4103}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -14253,7 +14253,7 @@ AcDbText
  40
 1.9
   1
-Einwirkung W1.1-E: Bodenfeuchte und nicht drückendes Wasser; kf > 1·10⁻⁴ m/s der Verfüllung nachweisen.
+Einwirkung W1.1-E: Bodenfeuchte und nicht drückendes Wasser; kf > 0,0001 m/s der Verfüllung nachweisen.
   7
 EFH
  11
@@ -17565,7 +17565,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T15:45:41.256570+00:00
+1.4.5 @ 2026-12-24T15:50:53.353783+00:00
   0
 VISUALSTYLE
   5
@@ -24127,7 +24127,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T15:45:41.399010+00:00
+1.4.5 @ 2026-12-24T15:50:53.493617+00:00
   0
 ENDSEC
   0

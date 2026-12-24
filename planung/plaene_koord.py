@@ -126,6 +126,7 @@ def halter(l):
     """Halterungen: (Punkt, 'F'|'G') auf waagerechten und senkrechten Strecken, Dehnung längste Gerade"""
     R = []; a = AB.get(l.dim, 1.5)
     for p, q in zip(l.pts, l.pts[1:]):
+        if q[1] > D-.25 > p[1]: t_ = (D-.25-p[1])/(q[1]-p[1]); q = tuple(p[k]+(q[k]-p[k])*t_ for k in range(3))
         d = math.dist(p, q)
         if d < .30: continue
         ho = math.dist(p[:2], q[:2]) > .02
@@ -238,7 +239,7 @@ def koord(g):
         y = b.p.tabelle(X, y-6, [18, 18, 28, 40, 66], E, 1.8, "Engste Stellen (inkl. Dämmung, Sollabstand ≥ 10 mm)")
     K, n = kollisionen(); t = [["Kollisionsprüfung am 3D-Modell", "Ergebnis"], ["Prüfpaare Leitung/Leitung/Gerät/Wand/Öffnung/Wartungsfläche", f"{n}"], ["Ungelöste Kollisionen", f"{len(K)}"], ["Mindestabstand", "10 mm zwischen Außenflächen einschließlich Dämmung"]]; b.p.tabelle(26, 165, [90, 60], t, 1.9)
     M_ = [["Montagereihenfolge", "Schritt"], ["1", "Schmutzwasser unter Decke (Gefälle zwingend)"], ["2", "Luftleitungen Lage A und B, Verteiler, Außen-/Fortluft"], ["3", "Heizung und Trinkwasser auf gemeinsamer Schiene"], ["4", "Kabelrinne, danach Dämmung und Kennzeichnung"]]; b.p.tabelle(200, 165, [30, 100], M_, 1.9)
-    return ende(b, ["Farben je System wie Gewerkepläne; Höhen und Dimensionen dort.", "Schnittlagen HS1 bis HS6 siehe X-103."], [("L", "L-"+k, SYS[k][1]) for k in ("HV", "HR", "PWC", "PWH", "PWH-C", "SW", "SWD", "ENT", "ZUL", "ABL", "AUL", "FOL")])
+    return ende(b, ["Farben je System wie Gewerkepläne; Höhen und Dimensionen dort. Heizkreise im Estrich siehe H-111/H-112, Elektroinstallation siehe E-101/E-102.", "Schnittlagen HS1 bis HS6 siehe X-103."], [("L", "L-"+k, SYS[k][1]) for k in ("HV", "HR", "PWC", "PWH", "PWH-C", "SW", "SWD", "ENT", "ZUL", "ABL", "AUL", "FOL")])
 HS = {"HS1": ("W", 7.18, 4.85, 6.75), "HS2": ("W", 10.40, 4.85, 6.95), "HS3": ("N", 7.10, 6.3, 8.6), "HS4": ("N", 8.62, 9.2, 12.35), "HS5": ("W", 3.95, 5.0, 6.6), "HS6": ("O", 12.10, 6.35, 9.0)}
 def hoehenschnitte():
     b = Blatt("X-103", "Koordination Höhenschnitte an den engsten Stellen", "A1", "1:10", "TGA-Koordination")

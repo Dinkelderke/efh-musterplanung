@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('ViewDefinition [ReferenceView_V1.2]'),'2;1');
-FILE_NAME('EFH_TGA.ifc','2026-12-24T15:46:24',('Claude (KI) \X2\2013\X0\ Musterplanung, nicht bauvorlageberechtigt'),(''),'IfcOpenShell 0.9.0post1+b5e509b','planung/ifc.py (IfcOpenShell)','');
+FILE_NAME('EFH_TGA.ifc','2026-12-24T15:51:40',('Claude (KI) \X2\2013\X0\ Musterplanung, nicht bauvorlageberechtigt'),(''),'IfcOpenShell 0.9.0post1+b5e509b','planung/ifc.py (IfcOpenShell)','');
 FILE_SCHEMA(('IFC4'));
 ENDSEC;
 DATA;
@@ -16528,7 +16528,7 @@ DATA;
 #16521=IFCLOCALPLACEMENT(#34,#16520);
 #16522=IFCVALVE('0pPuQpqyrPFekkFZMKLBiK',#5,'T25 Kugelhahn','Strang Bad/WC EG','Kugelhahn',#16521,#16518,'T25',.ISOLATING.);
 #16523=IFCPROPERTYSINGLEVALUE('Position',$,IFCTEXT('T25'),$);
-#16524=IFCPROPERTYSINGLEVALUE('Nennweite',$,IFCTEXT('DN 15'),$);
+#16524=IFCPROPERTYSINGLEVALUE('Nennweite',$,IFCTEXT('DN 20'),$);
 #16525=IFCPROPERTYSINGLEVALUE('Leitung',$,IFCTEXT('C11'),$);
 #16526=IFCPROPERTYSET('39rG$bZQbLaQyCeUdM$gir',#5,'EFH_Armatur',$,(#16523,#16524,#16525));
 #16527=IFCRELDEFINESBYPROPERTIES('3W8Tej0knUu9tgARXXHXEB',#5,$,$,(#16522),#16526);
