@@ -9,7 +9,7 @@ plt.rcParams["font.family"] = "Liberation Sans"; plt.rcParams["font.size"] = 9
 FARBE = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#4a3aa7", "#e87ba4"]
 def fig(n): return pfad("pruefung", "bilder", n)
 def b01():
-    b = Buch("B-01", "Flächen, Rauminhalte und Wohnfläche", "B-01_Flaechen_Rauminhalte", ["DIN 277:2021-08 (Flächen, Rauminhalte)", "WoFlV vom 25.11.2003 (Wohnfläche)"], ["Fertigmaße: Rohbaumaß abzüglich 1,5 cm Putz je Wandseite. Die Raumpolygone stammen aus planung/haus.py und sind identisch mit den Grundrissen A-101 und A-102."])
+    b = Buch("B-01", "Flächen, Rauminhalte und Wohnfläche", "B-01_Flaechen_Rauminhalte", ["DIN 277:2021-08 (Flächen, Rauminhalte)", "WoFlV vom 25.11.2003 (Wohnfläche)"], ["Fertigmaße: Rohbaumaß abzüglich 1,5 cm Putz je Wandseite. Die Raumpolygone stammen aus planung/haus.py und sind identisch mit den Grundrissen A-103 (KG) und A-104 (EG)."])
     b.blatt("Räume"); t = TREPPE; loch = (t["x1"]-t["x0"])*(D-.175-t["y0"]); b.p("A_Treppe", "Treppenraum EG, zählt nicht zur Wohnfläche (> 3 Steigungen)", loch, "m²", 3, "WoFlV § 3 Abs. 3")
     Z = [dict(nr=x["nr"], name=x["name"], g=x["g"], nutz=x["nutz"], a=x["a"], lh=x["lh"], v="=[a]*[lh]", wofl=("=[a]-{A_Treppe}" if x["nr"] == "E03" else "=[a]") if x["g"] == "EG" else 0) for x in flaechen()]
     b.tab("R", [("nr", "Raum", "", None), ("name", "Bezeichnung", "", None), ("g", "Geschoss", "", None), ("nutz", "Nutzungsart DIN 277", "", None), ("a", "NRF", "m²", 2), ("lh", "lichte Höhe", "m", 3), ("v", "NRI", "m³", 2), ("wofl", "Wohnfläche", "m²", 2)], Z, ("a", "v", "wofl"), {"wofl": [x["wofl"] for x in flaechen()], "v": [x["v"] for x in flaechen()]}, br=(6, 18, 8, 14, 9, 9, 9, 9))

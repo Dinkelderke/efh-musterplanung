@@ -82,10 +82,10 @@ def strang(soll):
     """soll: {Kreis: l/min}. Druckverlust je Kreis und je Verteilstrang, ungünstigster Kreis."""
     L = fbh_laengen(); S = segl(); o = {}
     for k, v in soll.items():
-        l, b = L[k]; l += 2.0 if k < "H20" else 2.4; q = v/60000; w = q/(math.pi*.012**2/4); lam = reib(w, .012, 7e-6, .8e-6); V = q*3600
+        l, b = L[k]; l += 2.0 if k < "HK20" else 2.4; q = v/60000; w = q/(math.pi*.012**2/4); lam = reib(w, .012, 7e-6, .8e-6); V = q*3600
         o[k] = lam*l/.012*995*w*w/2+.25*b*995*w*w/2+(V/1.1)**2*1e5+(V/3.1)**2*1e5
     out = {}
-    for hk, ks, rohr in (("EG", [k for k in soll if k < "H20"], ("H1V", "H1R")), ("KG", [k for k in soll if k > "H20"], ("H2V", "H2R"))):
+    for hk, ks, rohr in (("EG", [k for k in soll if k < "HK20"], ("H1V", "H1R")), ("KG", [k for k in soll if k > "HK20"], ("H2V", "H2R"))):
         kr = max(ks, key=lambda k: o[k]); V = sum(soll[k] for k in ks)*.06; dp = o[kr]+2000+1500
         for i, z, vv in ((rohr[0], .6, V), (rohr[1], .6, V), ("H-VBV", 2.8, sum(soll.values())*.06), ("H-VBR", 2.8, sum(soll.values())*.06)):
             s = S[i]; d = s["Innendurchmesser_m"]; w = vv/3600/(math.pi*d*d/4); dp += (reib(w, d, 1.5e-6, .8e-6)*s["L"]/d+z+.7*s["bog"])*995*w*w/2

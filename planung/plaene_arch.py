@@ -61,7 +61,7 @@ def grundriss_arch(g):
     t = [["Nr.", "Bezeichnung", "Rohbau B/H cm", "BRH"]]+[[o.id, o.bez, f"{cm(o.b)}/{cm(o.hoehe)}", cm(o.br) if o.br else "0"] for o in oeff(g)]
     y = ko.tabelle(x, y-6, [12, 84, 28, 14], t, 1.8, "Öffnungen")
     y = ko.tabelle(x, y-6, [18, 120], [["Bauteil", "Aufbau von innen nach außen / oben nach unten"]]+[[k, BT[k]["name"]+": "+" · ".join(f"{s[0]} {z_(s[1]*100, 1)}" for s in BT[k]["s"])+f" cm; U = {z_(U[k], 3)} W/(m²K)"] for k in (("KW", "BP", "IT", "IN") if kg else ("AW", "DK", "DA", "IT", "IN"))], 1.8, "Aufbauten")
-    yy = b.kopf(ALLG+(["Kellerwände Stahlbeton mit Abdichtung PMBC nach DIN 18533-3, W1.1-E; HGW 1,09 m unter Aushubsohle."] if kg else ["Rettungsweg: jedes Schlafzimmerfenster lichte Öffnung ≥ 0,90 x 1,20 m, Brüstung ≤ 1,20 m."])); b.legende(yy+2, LEG); std(b, 0); return b.speichern()
+    yy = b.kopf(ALLG+(["Kellerwände Stahlbeton mit Abdichtung PMBC nach DIN 18533-3, W1.1-E; HGW "+z_(UK_AUSH-HGW)+" m unter Aushubsohle."] if kg else ["Rettungsweg: jedes Schlafzimmerfenster lichte Öffnung ≥ 0,90 x 1,20 m, Brüstung ≤ 1,20 m."])); b.legende(yy+2, LEG); std(b, 0); return b.speichern()
 SCHN = [((9.75, -2.35), (9.75, 12.3), "A"), ((-2.2, 7.35), (16.9, 7.35), "B"), ((4.36, -2.35), (4.36, 12.3), "C")]
 def bodenplatte():
     b = Blatt("A-102", "Fundament- und Bodenplattenplan", "A1", "1:50"); f = b.feld(24, 110, 420, 380, 50, -3.7, -3.9)

@@ -223,9 +223,9 @@ def s201():
 def l201():
     b = Blatt("L-201", "Strangschema Lüftung", "A1", "ohne", "Lüftung"); S = Sch(b.p); R = S.rohr; p = b.p
     S.ger(60, 360, 130, 440, ["L01 ComfoAir Q350", "Zehnder, 170/170 m³/h", "WRG bis 92 %", "Vorheizregister", "Filter ISO ePM1 / Grob", "Sommerbypass", f"Δp ZUL {z_(LN['ZUL']['dp'], 0)} Pa", f"Δp ABL {z_(LN['ABL']['dp'], 0)} Pa"], 2.1)
-    for sy, x, t in (("AUL", 80, "Außenluft Dachhaube"), ("FOL", 112, "Fortluft Dachhaube")): R([(x, 440), (x, 525)], sy, [f"{sy}-1", "DN 160 EPP 43", f"L {z_(LTG[sy+'-1'].L, 1)} m"], 0, 1); p.fuell(Polygon([(x-6, 525), (x+6, 525), (x, 533)]), (.9, .9, .9)); p.umriss(Polygon([(x-6, 525), (x+6, 525), (x, 533)]), "T-GERAET"); p.text(x, 536, t, 1.9, "m")
+    for sy, x, t in (("AUL", 80, "Außenluft, Haube OK +4,15"), ("FOL", 112, "Fortluft, Haube OK +4,35")): R([(x, 440), (x, 525)], sy, [f"{sy}-1", "DN 160 EPP 43", f"L {z_(LTG[sy+'-1'].L, 1)} m"], 0, 1); p.fuell(Polygon([(x-6, 525), (x+6, 525), (x, 533)]), (.9, .9, .9)); p.umriss(Polygon([(x-6, 525), (x+6, 525), (x, 533)]), "T-GERAET"); p.text(x, 536, t, 1.9, "m")
     p.linie([(30, 515), (150, 515)], "A-WAND", .5); p.text(32, 517, "Dach", 2, "l")
-    R([(95, 360), (95, 348)], "SW"); p.text(97, 350, "Kondensat DN 32 → BA1", 1.8, "l")
+    R([(95, 360), (95, 348)], "SW"); p.text(97, 350, "N1 Kondensat DN 32 → BA1", 1.8, "l")
     for s, y, sd, vt in (("ZUL", 420, "L02", "L04"), ("ABL", 340, "L03", "L05")):
         k = LN[s]["k"]; ys = (555, 415) if s == "ZUL" else (375, 262); st = "ZUL-1" if s == "ZUL" else "ABL-1"; ym = sum(ys)/2; pt = [(130, 425), (155, 425), (155, ym), (175, ym)] if s == "ZUL" else [(130, 375), (155, 375), (155, ym), (175, ym)]
         R(pt if s == "ZUL" else pt[::-1], s, [f"{st} DN 160"], 2 if s == "ZUL" else 0, 1); S.ger(175, ym-10, 205, ym+10, [sd, "Schalldämpfer", "ComfoWell"], 1.9); R([(205, ym), (225, ym)], s); S.ger(225, ys[1], 245, ys[0], [vt, "Verteiler" if s == "ZUL" else "Sammler", "8 x DN 90"], 1.9); n = len(k); d = (ys[0]-ys[1])/n

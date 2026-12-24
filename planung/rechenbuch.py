@@ -134,7 +134,7 @@ class Buch:
                 _, k, bes, _, b, a, ein, nk, q = i; zl.append([k, bes, "Eingabe", "", (zahl(s.wv[b][a].value, nk)+" "+ein).strip(), q])
             elif i[0] == "f":
                 _, k, bes, fo, b, a, ein, nk, q, erg = i
-                def w(m): bb, aa, nn = s.k[m.group(1)]; v = s.wv[bb][aa.replace("$", "")].value; return zahl(v, max(nn, 2)) if isinstance(v, (int, float)) else str(v)
+                def w(m): bb, aa, nn = s.k[m.group(1)]; v = s.wv[bb][aa.replace("$", "")].value; return zahl(v, max(nn, 2)).replace(".", "") if isinstance(v, (int, float)) else str(v)
                 ein_ = re.sub(r"\{([^}]+)\}", w, fo); lang = "'!" in fo or "$" in fo or len(fo) > 170
                 zl.append([k, bes, "siehe Tabelle/Excel" if lang else schoen(re.sub(r"[{}]", "", fo)), "" if lang else schoen(ein_), (zahl(s.wv[b][a].value, nk)+" "+ein).strip(), q])
             else:

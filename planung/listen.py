@@ -2,7 +2,7 @@
 from .mengen import *
 from .rechenbuch import *
 from .buch_var import rettung
-from .ausstattung import achsbezug
+from .ausstattung import achsbezug, lage
 from .fbh import KR, KK, raumbilanz
 from .hydraulik import PU
 from . import lueftung as LU, trinkwasser as TW_, hydraulik as HY, elektro as EL

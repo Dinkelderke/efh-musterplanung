@@ -8,7 +8,7 @@ PROJEKT = dict(
     name="Neubau Einfamilienhaus mit Keller", kurz="EFH Kiessandzug",
     ort="48167 Münster (Westf.), fiktives Grundstück", bauherr="Musterbauherrschaft (fiktiv)",
     planer="Claude (KI) – Musterplanung, nicht bauvorlageberechtigt", datum="24.12.2026",
-    bauantrag="01.03.2027 (Annahme)", index="A", indextext="A  Ersterstellung (24.12.2026), unabhängige Prüfung ausstehend", personen=4)
+    bauantrag="01.03.2027 (Annahme)", index="B", indextext="B  Überarbeitung nach unabhängiger Prüfung (24.12.2026)", personen=4)
 
 # ---- Höhen bezogen auf OKFF EG = ±0,00 = 57,15 m ü. NHN
 NN = 57.15

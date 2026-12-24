@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.6872453704
+2461399.69875
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.6872453704
+2461399.69875
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{14975FD9-ED97-4CD0-8D43-F9C28216CB05}
+{CF9CBDE4-A534-4809-B5EB-F61197499B5B}
   9
 $VERSIONGUID
   2
-{3F487FB6-B07D-4596-AD12-8AF39D53F683}
+{DF75A2EE-8DE0-4BA1-BCB4-CD508C9EF59C}
   9
 $EXTNAMES
 290
@@ -7211,7 +7211,7 @@ AcDbText
  40
 1.9
   1
-Außenluft Dachhaube
+Außenluft, Haube OK +4,15
   7
 EFH
  72
@@ -7487,7 +7487,7 @@ AcDbText
  40
 1.9
   1
-Fortluft Dachhaube
+Fortluft, Haube OK +4,35
   7
 EFH
  72
@@ -7613,7 +7613,7 @@ AcDbText
  40
 1.8
   1
-Kondensat DN 32 → BA1
+N1 Kondensat DN 32 → BA1
   7
 EFH
  11
@@ -18029,7 +18029,7 @@ AcDbText
  40
 3.5
   1
-A
+B
   7
 EFHB
  11
@@ -18867,7 +18867,7 @@ AcDbText
  40
 1.9
   1
-A  Ersterstellung (24.12.2026), unabhängige Prüfung ausstehend
+B  Überarbeitung nach unabhängiger Prüfung (24.12.2026)
   7
 EFH
  11
@@ -20647,7 +20647,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:29:38.325527+00:00
+1.4.5 @ 2026-12-24T16:46:12.635170+00:00
   0
 VISUALSTYLE
   5
@@ -27209,7 +27209,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T16:29:38.388838+00:00
+1.4.5 @ 2026-12-24T16:46:12.699450+00:00
   0
 ENDSEC
   0

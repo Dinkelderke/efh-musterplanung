@@ -93,7 +93,7 @@ def grube():
     f.schraffur(box(a, -4.40, e, UK_BP-.17).difference(box(x0-.42, u-.17, x1+.42, 0)), "ERDE")
     abd(f, [(a, k+.004), (x0+.004, k+.004), (x0+.004, s+.004), (x1-.004, s+.004), (x1-.004, k+.004), (12.285, k+.004)]); N(f, x0+.004, s+.25, "Bitumen-Schweißbahn G200 S4 Al durchlaufend in die Grube, Dichtungskehlen", BL)
     for c0, c1 in ((a, x0-.03), (x1+.03, 12.285)): fb(f, c0, c1, OKFF["KG"], rohr=False)
-    S(f, 12.285, k, 12.40, -2.62, "KS", "KS 11,5"); S(f, x0-.03, OKFF["KG"]-.05, x0+.0, k, "HOLZ"); S(f, x1, OKFF["KG"]-.05, x1+.03, k, "HOLZ"); N(f, x0-.015, k+.1, "Randwinkel verzinkt als Estrichabsteller und Auflager"); S(f, x0-.03, OKFF["KG"]-.008, x1+.03, OKFF["KG"], "HOLZ"); N(f, x0+.15, OKFF["KG"]-.004, "Tränenblech 5/6,5 verzinkt, 4-teilig, begehbar, Ausschnitte für Rohre, oberflächenbündig")
+    S(f, 12.285, k, 12.40, -2.62, "KS", "KS 11,5"); S(f, x0-.03, OKFF["KG"]-.05, x0+.0, k, "HOLZ"); S(f, x1, OKFF["KG"]-.05, x1+.03, k, "HOLZ"); N(f, x0-.015, k+.1, "Randwinkel verzinkt als Estrichabsteller und Auflager"); S(f, x0-.03, OKFF["KG"]-.008, x1+.03, OKFF["KG"], "HOLZ"); N(f, x0+.15, OKFF["KG"]-.004, "Alu-Tränenblech 5/6,5, 4-teilig, begehbar, Ausschnitte für Rohre, oberflächenbündig")
     S(f, H[0], H[2], H[3], H[5], None); N(f, (H[0]+H[3])/2, H[2]+.12, ["Hebeanlage A01 compli 300 E", "auf Elastomermatte, gegen Auftrieb verdübelt"])
     for l in LEITUNGEN:
         if l.gw != "A" or l.id not in ("G1", "G2", "G5", "G7", "D1", "D2"): continue

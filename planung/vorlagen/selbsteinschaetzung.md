@@ -33,6 +33,10 @@ Stand Index {INDEX}, {DATUM}. Musterplanung, erstellt von einer KI ohne Ortskenn
 - **Regen und Versickerung.** Regendaten aus Sekundärquellen, Durchlässigkeit des Bodens angenommen.
 - **Schall der Lüftung und Druckverluste der Zubehörteile.** Geschätzt, weil Herstellerwerte im Betriebspunkt fehlen.
 - **Kühlung.** Näherungsverfahren statt vollständiger Rechnung nach VDI 2078. Die Fußbodenkühlung ist nur eine Stützkühlung.
+- **Hebeanlage.** Das Schaltvolumen (30 l) ist kleiner als der Inhalt der Druckleitung (39 l). Der vollständige Austausch je Pumpvorgang ist nur über den eingestellten Nachlauf zu erreichen; das muss der Hersteller bestätigen.
+- **Bäder.** Die Fußbodenheizung allein bringt nur etwa 21 bis 22 °C. Die 24 °C hängen am elektrischen Handtuchheizkörper.
+- **Zuluft-Bodenauslässe im EG.** Die Trittfestigkeit ist nicht belegt und vor Bestellung schriftlich zu klären.
+- **Schutz der Außenleitungen vor Frost.** Für die vorgesehenen Frostschutzventile habe ich keine Freigabe des Wärmepumpenherstellers gefunden.
 - **Bodenpressung.** Unter der Mittelwand liegt sie über dem üblichen Dauerwert der Standarddämmung. Dort ist festeres Material vorgesehen; der Nachweis steht aus.
 
 ## Extern zwingend nötig

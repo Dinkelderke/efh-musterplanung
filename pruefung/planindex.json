@@ -7,7 +7,7 @@
 "gewerk": "Architektur",
 "datei": "A-101_Lageplan_mit_Aussenanlagen_und_Hausanschluessen",
 "koll": 0,
-"ntext": 118,
+"ntext": 128,
 "ausser": 0,
 "warn": []
 },
@@ -19,7 +19,7 @@
 "gewerk": "Architektur",
 "datei": "A-102_Fundament-_und_Bodenplattenplan",
 "koll": 0,
-"ntext": 125,
+"ntext": 126,
 "ausser": 0,
 "warn": []
 },
@@ -31,7 +31,7 @@
 "gewerk": "Architektur",
 "datei": "A-103_Grundriss_Kellergeschoss",
 "koll": 0,
-"ntext": 445,
+"ntext": 490,
 "ausser": 0,
 "warn": []
 },
@@ -43,7 +43,7 @@
 "gewerk": "Architektur",
 "datei": "A-104_Grundriss_Erdgeschoss",
 "koll": 0,
-"ntext": 519,
+"ntext": 542,
 "ausser": 0,
 "warn": []
 },
@@ -55,7 +55,7 @@
 "gewerk": "Architektur",
 "datei": "A-105_Dachaufsicht",
 "koll": 0,
-"ntext": 141,
+"ntext": 183,
 "ausser": 0,
 "warn": []
 },
@@ -67,7 +67,7 @@
 "gewerk": "Architektur",
 "datei": "A-201_Schnitte_A-A_B-B_Technikzentrale_und_Treppe_und_C-C_Treppe",
 "koll": 0,
-"ntext": 201,
+"ntext": 206,
 "ausser": 0,
 "warn": []
 },
@@ -79,7 +79,7 @@
 "gewerk": "Architektur",
 "datei": "A-301_Ansicht_Sued_und_Ansicht_Nord",
 "koll": 0,
-"ntext": 106,
+"ntext": 110,
 "ausser": 0,
 "warn": []
 },
@@ -91,7 +91,7 @@
 "gewerk": "Architektur",
 "datei": "A-302_Ansicht_Ost_und_Ansicht_West",
 "koll": 0,
-"ntext": 82,
+"ntext": 84,
 "ausser": 0,
 "warn": []
 },
@@ -115,7 +115,7 @@
 "gewerk": "Architektur Details",
 "datei": "A-402_Detail_Kellerwand_auf_Bodenplatte_15",
 "koll": 0,
-"ntext": 78,
+"ntext": 80,
 "ausser": 0,
 "warn": []
 },
@@ -127,7 +127,7 @@
 "gewerk": "Architektur Details",
 "datei": "A-403_Detail_Fensteranschluss_F03-F04_15",
 "koll": 0,
-"ntext": 89,
+"ntext": 92,
 "ausser": 0,
 "warn": []
 },
@@ -168,6 +168,54 @@
 "warn": []
 },
 {
+"nr": "A-407",
+"titel": "Detail Schwelle bodentiefe Elemente und Haustür 1:5",
+"fmt": "A2",
+"massstab": "1:5",
+"gewerk": "Architektur Details",
+"datei": "A-407_Detail_Schwelle_bodentiefe_Elemente_und_Haustuer_15",
+"koll": 0,
+"ntext": 100,
+"ausser": 0,
+"warn": []
+},
+{
+"nr": "A-408",
+"titel": "Detail Grube Hebeanlage und Stutzenplan 1:10",
+"fmt": "A2",
+"massstab": "1:10",
+"gewerk": "Architektur Details",
+"datei": "A-408_Detail_Grube_Hebeanlage_und_Stutzenplan_110",
+"koll": 0,
+"ntext": 142,
+"ausser": 0,
+"warn": []
+},
+{
+"nr": "A-409",
+"titel": "Detail Umwehrung Deckenkante und Treppengeländer 1:5",
+"fmt": "A2",
+"massstab": "1:5",
+"gewerk": "Architektur Details",
+"datei": "A-409_Detail_Umwehrung_Deckenkante_und_Treppengelaender_15",
+"koll": 0,
+"ntext": 91,
+"ausser": 0,
+"warn": []
+},
+{
+"nr": "A-410",
+"titel": "Detail Innenwandfuß KG und Rohrverkleidungen",
+"fmt": "A2",
+"massstab": "1:5",
+"gewerk": "Architektur Details",
+"datei": "A-410_Detail_Innenwandfuss_KG_und_Rohrverkleidungen",
+"koll": 0,
+"ntext": 81,
+"ausser": 0,
+"warn": []
+},
+{
 "nr": "H-101",
 "titel": "Heizung Leitungsführung Kellergeschoss",
 "fmt": "A1",
@@ -175,7 +223,7 @@
 "gewerk": "Heizung",
 "datei": "H-101_Heizung_Leitungsfuehrung_Kellergeschoss",
 "koll": 0,
-"ntext": 505,
+"ntext": 533,
 "ausser": 0,
 "warn": []
 },
@@ -187,7 +235,7 @@
 "gewerk": "Heizung",
 "datei": "H-102_Heizung_Leitungsfuehrung_Erdgeschoss",
 "koll": 0,
-"ntext": 175,
+"ntext": 178,
 "ausser": 0,
 "warn": []
 },
@@ -199,7 +247,7 @@
 "gewerk": "Heizung",
 "datei": "H-111_Verlegeplan_Fussbodenheizung_Kellergeschoss",
 "koll": 0,
-"ntext": 223,
+"ntext": 229,
 "ausser": 0,
 "warn": []
 },
@@ -211,7 +259,7 @@
 "gewerk": "Heizung",
 "datei": "H-112_Verlegeplan_Fussbodenheizung--kuehlung_Erdgeschoss",
 "koll": 0,
-"ntext": 364,
+"ntext": 368,
 "ausser": 0,
 "warn": []
 },
@@ -223,7 +271,7 @@
 "gewerk": "Kälte",
 "datei": "K-101_Kuehlung_Kellergeschoss",
 "koll": 0,
-"ntext": 243,
+"ntext": 246,
 "ausser": 0,
 "warn": []
 },
@@ -235,7 +283,7 @@
 "gewerk": "Kälte",
 "datei": "K-102_Kuehlung_Erdgeschoss",
 "koll": 0,
-"ntext": 188,
+"ntext": 191,
 "ausser": 0,
 "warn": []
 },
@@ -247,7 +295,7 @@
 "gewerk": "Trinkwasser",
 "datei": "T-101_Trinkwasser_Kellergeschoss",
 "koll": 0,
-"ntext": 578,
+"ntext": 593,
 "ausser": 0,
 "warn": []
 },
@@ -259,7 +307,7 @@
 "gewerk": "Trinkwasser",
 "datei": "T-102_Trinkwasser_Erdgeschoss",
 "koll": 0,
-"ntext": 314,
+"ntext": 352,
 "ausser": 0,
 "warn": []
 },
@@ -271,7 +319,7 @@
 "gewerk": "Entwässerung",
 "datei": "S-101_Entwaesserung_Kellergeschoss",
 "koll": 0,
-"ntext": 386,
+"ntext": 433,
 "ausser": 0,
 "warn": []
 },
@@ -283,7 +331,7 @@
 "gewerk": "Entwässerung",
 "datei": "S-102_Entwaesserung_Erdgeschoss",
 "koll": 0,
-"ntext": 261,
+"ntext": 287,
 "ausser": 0,
 "warn": []
 },
@@ -295,7 +343,7 @@
 "gewerk": "Lüftung",
 "datei": "L-101_Lueftung_Kellergeschoss",
 "koll": 0,
-"ntext": 463,
+"ntext": 466,
 "ausser": 0,
 "warn": []
 },
@@ -307,7 +355,7 @@
 "gewerk": "Lüftung",
 "datei": "L-102_Lueftung_Erdgeschoss",
 "koll": 0,
-"ntext": 361,
+"ntext": 364,
 "ausser": 0,
 "warn": []
 },
@@ -319,7 +367,7 @@
 "gewerk": "Elektro/MSR",
 "datei": "E-101_Elektroinstallation_Kellergeschoss",
 "koll": 0,
-"ntext": 447,
+"ntext": 462,
 "ausser": 0,
 "warn": []
 },
@@ -331,7 +379,7 @@
 "gewerk": "Elektro/MSR",
 "datei": "E-102_Elektroinstallation_Erdgeschoss",
 "koll": 0,
-"ntext": 475,
+"ntext": 488,
 "ausser": 0,
 "warn": []
 },
@@ -343,7 +391,7 @@
 "gewerk": "Elektro/MSR",
 "datei": "E-103_Elektro-MSR_fuer_TGA_und_Potentialausgleich_Kellergeschoss",
 "koll": 0,
-"ntext": 337,
+"ntext": 343,
 "ausser": 0,
 "warn": []
 },
@@ -355,7 +403,7 @@
 "gewerk": "Architektur",
 "datei": "A-501_Fenster-_und_Tueruebersicht",
 "koll": 0,
-"ntext": 223,
+"ntext": 224,
 "ausser": 0,
 "warn": []
 },
@@ -367,7 +415,7 @@
 "gewerk": "Entwässerung",
 "datei": "S-103_Grundleitungen_und_Regenwasserbewirtschaftung",
 "koll": 0,
-"ntext": 142,
+"ntext": 306,
 "ausser": 0,
 "warn": []
 },
@@ -379,7 +427,7 @@
 "gewerk": "TGA gesamt",
 "datei": "TZ-101_Technikzentrale_und_Hausanschlussraum_Grundriss",
 "koll": 0,
-"ntext": 307,
+"ntext": 313,
 "ausser": 0,
 "warn": []
 },
@@ -391,7 +439,7 @@
 "gewerk": "TGA gesamt",
 "datei": "TZ-102_Technikzentrale_Wandansichten_und_Schnitte",
 "koll": 0,
-"ntext": 493,
+"ntext": 509,
 "ausser": 0,
 "warn": []
 },
@@ -403,7 +451,7 @@
 "gewerk": "Sanitär",
 "datei": "B-101_Bad_und_WC_Erdgeschoss_Grundriss_und_Wandansichten",
 "koll": 0,
-"ntext": 348,
+"ntext": 366,
 "ausser": 0,
 "warn": []
 },
@@ -415,7 +463,7 @@
 "gewerk": "Sanitär",
 "datei": "B-102_Kueche_Erdgeschoss_Grundriss_und_Wandansichten",
 "koll": 0,
-"ntext": 235,
+"ntext": 241,
 "ausser": 0,
 "warn": []
 },
@@ -427,7 +475,7 @@
 "gewerk": "Sanitär",
 "datei": "B-103_Duschbad_und_Waschraum_Kellergeschoss_Grundriss_und_Wandansichten",
 "koll": 0,
-"ntext": 293,
+"ntext": 304,
 "ausser": 0,
 "warn": []
 },
@@ -439,7 +487,7 @@
 "gewerk": "TGA gesamt",
 "datei": "M-101_Befestigungsplan_Heizung_und_Trinkwasser_Kellergeschoss",
 "koll": 0,
-"ntext": 471,
+"ntext": 483,
 "ausser": 0,
 "warn": []
 },
@@ -451,7 +499,7 @@
 "gewerk": "TGA gesamt",
 "datei": "M-102_Befestigungsplan_Entwaesserung_Lueftung_Elektrotrassen_Kellergeschoss",
 "koll": 0,
-"ntext": 420,
+"ntext": 462,
 "ausser": 0,
 "warn": []
 },
@@ -463,7 +511,7 @@
 "gewerk": "Schlitze und Durchbrüche",
 "datei": "D-101_Schlitz-_und_Durchbruchsplan_Waende_Kellergeschoss",
 "koll": 0,
-"ntext": 486,
+"ntext": 489,
 "ausser": 0,
 "warn": []
 },
@@ -475,7 +523,7 @@
 "gewerk": "Schlitze und Durchbrüche",
 "datei": "D-102_Schlitz-_und_Durchbruchsplan_Waende_Erdgeschoss_und_Dachdecke",
 "koll": 0,
-"ntext": 233,
+"ntext": 236,
 "ausser": 0,
 "warn": []
 },
@@ -487,7 +535,7 @@
 "gewerk": "Schlitze und Durchbrüche",
 "datei": "D-103_Durchbruchsplan_Decke_ueber_Kellergeschoss_und_Bodenplatte",
 "koll": 0,
-"ntext": 350,
+"ntext": 372,
 "ausser": 0,
 "warn": []
 },
@@ -495,11 +543,11 @@
 "nr": "X-101",
 "titel": "Koordinationsplan alle Gewerke Kellergeschoss",
 "fmt": "A1",
-"massstab": "1:50",
+"massstab": "1:50/20",
 "gewerk": "TGA-Koordination",
 "datei": "X-101_Koordinationsplan_alle_Gewerke_Kellergeschoss",
 "koll": 0,
-"ntext": 317,
+"ntext": 410,
 "ausser": 0,
 "warn": []
 },
@@ -507,11 +555,11 @@
 "nr": "X-102",
 "titel": "Koordinationsplan alle Gewerke Erdgeschoss",
 "fmt": "A1",
-"massstab": "1:50",
+"massstab": "1:50/20",
 "gewerk": "TGA-Koordination",
 "datei": "X-102_Koordinationsplan_alle_Gewerke_Erdgeschoss",
 "koll": 0,
-"ntext": 116,
+"ntext": 142,
 "ausser": 0,
 "warn": []
 },
@@ -523,7 +571,7 @@
 "gewerk": "TGA-Koordination",
 "datei": "X-103_Koordination_Hoehenschnitte_an_den_engsten_Stellen",
 "koll": 0,
-"ntext": 133,
+"ntext": 135,
 "ausser": 0,
 "warn": []
 },
@@ -535,7 +583,7 @@
 "gewerk": "Heizung",
 "datei": "H-201_Strangschema_Heizung_und_Kuehlung",
 "koll": 0,
-"ntext": 326,
+"ntext": 353,
 "ausser": 0,
 "warn": []
 },
@@ -547,7 +595,7 @@
 "gewerk": "Heizung",
 "datei": "H-301_Anlagenschema_Waermeerzeugung_und_Verteilung",
 "koll": 0,
-"ntext": 347,
+"ntext": 379,
 "ausser": 0,
 "warn": []
 },
@@ -571,7 +619,7 @@
 "gewerk": "Kälte",
 "datei": "K-301_Anlagenschema_Kuehlbetrieb",
 "koll": 0,
-"ntext": 240,
+"ntext": 249,
 "ausser": 0,
 "warn": []
 },
@@ -583,7 +631,7 @@
 "gewerk": "Sanitär",
 "datei": "T-201_Strangschema_Trinkwasser",
 "koll": 0,
-"ntext": 297,
+"ntext": 304,
 "ausser": 0,
 "warn": []
 },
@@ -595,7 +643,7 @@
 "gewerk": "Entwässerung",
 "datei": "S-201_Strangschema_Entwaesserung",
 "koll": 0,
-"ntext": 257,
+"ntext": 398,
 "ausser": 0,
 "warn": []
 },
@@ -607,7 +655,7 @@
 "gewerk": "Lüftung",
 "datei": "L-201_Strangschema_Lueftung",
 "koll": 0,
-"ntext": 198,
+"ntext": 199,
 "ausser": 0,
 "warn": []
 },
@@ -619,7 +667,7 @@
 "gewerk": "Elektro",
 "datei": "E-201_Uebersichtsschaltplan_Zaehler-_und_Verteilerschrank",
 "koll": 0,
-"ntext": 419,
+"ntext": 440,
 "ausser": 0,
 "warn": []
 },

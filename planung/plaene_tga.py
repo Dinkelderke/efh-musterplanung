@@ -185,7 +185,7 @@ def trinkwasser(g):
         if g == "KG": geraete(q, g, ("H", "A", "L"), text=False, wart=False)
         for l in ls: leitung(q, l, g)
         armaturen(q, g, "T")
-    zoom(b, f, g, inhalt, (8.2, 6.45, 14.6, 9.95), 166); y = tab_leitung(b, X, b.h-45, ls, g, "VS; w"); y = tab_arm(b, X, y-5, "T", g); tab_san(b, 26, 165, g)
+    zoom(b, f, g, inhalt, (8.2, 6.45, 14.6, 9.95), 178); y = tab_leitung(b, X, b.h-45, ls, g, "VS; w"); y = tab_arm(b, *((28, b.h-17) if g == "KG" else (X, y-5)), "T", g); tab_san(b, 26, 165, g)
     return ende(b, ["Mehrschichtverbundrohr Viega Raxofix; Dämmung PWC 13 mm (≥ 9 mm), PWH/PWH-C 100 % nach GModG Anlage (λ 0,035).", "Stagnation: WC am Ende der Kaltwasserleitung; Spülung der Außenzapfstelle mindestens alle 7 Tage oder Absperrung/Entleerung.", "PWC möglichst nicht über PWH anordnen (Ausnahme Küchenvorwand C6 über W5, beide gedämmt); parallele Führung mit ≥ 50 mm Abstand Rohr-Rohr, getrennt gedämmt.", "PWH an der Entnahme ≥ 50 °C bei Speicher 55 °C, Regelung 50 bis 55 °C, Aufheizung "+SOLL["aufheiz"]+"."], lg("PWC", "PWH", "PWH-C")+[("L", "T-GERAET", "Gerät"), ("L", "T-WARTUNG", "Wartungsfläche"), ("S", "x", "Kugelhahn (Doppelkeil)")])
 def entwaesserung(g):
     b, f = basis("S-101" if g == "KG" else "S-102", f"Entwässerung {'Kellergeschoss' if g == 'KG' else 'Erdgeschoss'}", g, "A"); ls = [l for l in LEITUNGEN if l.gw == "A" and any(clip(l, g))]; 
@@ -194,7 +194,7 @@ def entwaesserung(g):
         for l in ls: leitung(q, l, g)
         armaturen(q, g, "A")
         if g == "KG": q.kreis(*BA1, .075, "L-SW", lt=""); q.notiz([BA1], ["BA1 Bodenablauf DN 50", "mit Geruchsverschluss, OK −2,975"], 1.8, LY["L-SW"][0])
-    zoom(b, f, g, inhalt, (8.8, 4.6, 15.3, 8.9), 166)
+    zoom(b, f, g, inhalt, (8.8, 4.6, 15.3, 8.9), 178)
     if g == "KG":
         from .abwasser import ERDLTG
         for n, sy, p, dm in ERDLTG[:3]:

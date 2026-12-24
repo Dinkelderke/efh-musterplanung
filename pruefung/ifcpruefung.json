@@ -1,14 +1,14 @@
 {
 "architektur": {
 "schemafehler": 0,
-"geometrien": 265,
+"geometrien": 268,
 "leer": 0,
-"elemente": 246
+"elemente": 249
 },
 "tga": {
 "schemafehler": 0,
-"geometrien": 934,
+"geometrien": 998,
 "leer": 0,
-"elemente": 934
+"elemente": 998
 }
 }
