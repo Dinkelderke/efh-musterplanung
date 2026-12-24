@@ -4,7 +4,7 @@ import numpy as np
 from .netz import *
 DU = {"Dusche EG": .8, "WC Bad": 2.0, "WC EG": 2.0, "Waschtisch EG Süd": .5, "Waschtisch EG Nord": .5, "Handwaschbecken": .5, "Badewanne": .8, "Spüle": .8, "Geschirrspüler": .8,
       "Dusche KG": .8, "WC KG": 2.0, "Waschtisch KG": .5, "Waschmaschine": .8, "Ausguss": .8, "Bodenablauf Technik": .8}
-AN = {"S2": ["Dusche EG"], "S3": ["WC Bad"], "S4": ["WC EG"], "S5": ["Waschtisch EG Süd", "Waschtisch EG Nord", "Handwaschbecken"], "S11": ["Waschtisch EG Süd"], "S12": ["Waschtisch EG Nord"], "S10": ["Handwaschbecken"], "S6": ["Badewanne"], "S8a": ["Spüle", "Geschirrspüler"], "S8": ["Spüle", "Geschirrspüler"],
+AN = {"S2": ["Dusche EG"], "S3": ["WC Bad"], "S4": ["WC EG"], "S5": ["Waschtisch EG Süd", "Waschtisch EG Nord", "Handwaschbecken"], "S11": ["Waschtisch EG Süd"], "S12": ["Waschtisch EG Nord", "Handwaschbecken"], "S10": ["Handwaschbecken"], "S6": ["Badewanne"], "S8a": ["Spüle", "Geschirrspüler"], "S8": ["Spüle", "Geschirrspüler"],
       "G1": ["WC KG", "Waschtisch KG"], "G6": ["Waschtisch KG"], "G2": ["Dusche KG"], "G3": ["Ausguss"], "G4": ["Waschmaschine"], "G5": ["Bodenablauf Technik"], "G7": ["Ausguss", "Waschmaschine", "Bodenablauf Technik"]}
 KB = .5
 def qww(l): 

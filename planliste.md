@@ -1,6 +1,6 @@
 # Planliste
 
-Stand Index B, 24.12.2026. 57 Pläne, je als PDF und DXF. Höhenbezug ±0,00 = OKFF EG = 57,15 m ü. NHN. DXF: Modellbereich in mm, Beschriftung im Planmaßstab.
+Stand Index B, 24.12.2026. 58 Pläne, je als PDF und DXF. Höhenbezug ±0,00 = OKFF EG = 57,15 m ü. NHN. DXF: Modellbereich in mm, Beschriftung im Planmaßstab.
 
 ## Architektur
 
@@ -30,6 +30,7 @@ Stand Index B, 24.12.2026. 57 Pläne, je als PDF und DXF. Höhenbezug ±0,00 = O
 | A-408 | Detail Grube Hebeanlage und Stutzenplan 1:10 | A2 | 1:10 | B | [PDF](plaene/pdf/A-408_Detail_Grube_Hebeanlage_und_Stutzenplan_110.pdf), [DXF](plaene/dxf/A-408_Detail_Grube_Hebeanlage_und_Stutzenplan_110.dxf) |
 | A-409 | Detail Umwehrung, Treppengeländer und Treppenauflager 1:5 | A2 | 1:5 | B | [PDF](plaene/pdf/A-409_Detail_Umwehrung_Treppengelaender_und_Treppenauflager_15.pdf), [DXF](plaene/dxf/A-409_Detail_Umwehrung_Treppengelaender_und_Treppenauflager_15.dxf) |
 | A-410 | Detail Innenwandfuß KG und Rohrverkleidungen | A2 | 1:5 | B | [PDF](plaene/pdf/A-410_Detail_Innenwandfuss_KG_und_Rohrverkleidungen.pdf), [DXF](plaene/dxf/A-410_Detail_Innenwandfuss_KG_und_Rohrverkleidungen.dxf) |
+| A-411 | Detail Attikaablauf und Notablauf 1:5 | A2 | 1:5 | B | [PDF](plaene/pdf/A-411_Detail_Attikaablauf_und_Notablauf_15.pdf), [DXF](plaene/dxf/A-411_Detail_Attikaablauf_und_Notablauf_15.dxf) |
 
 ## Sanitär
 

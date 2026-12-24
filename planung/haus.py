@@ -133,6 +133,8 @@ def din(o):
     if o.art == "DG" or "Festverglasung" in o.bez: return "–"
     l = o.anschlag == "L"; return "links" if (l == (o.auf < 0) if o.w.richtung == "x" else l == (o.auf > 0)) else "rechts"
 
+PODEST_W = dict(x0=-1.30, y0=1.53, x1=-.20, y1=3.84, ok=-.02, stufe=.35)     # Austrittspodest vor F05, 1 Zwischenstufe
+BEL_TR = .015     # Belag Treppe und Podest (Feinsteinzeug 9 mm + Dünnbett), einheitlich
 RAFF = ("F01", "F02", "F03", "F04", "F05", "F06", "F11", "F12")     # Fenster mit Raffstore (Süd, West, Ost)
 def fluegel(o):
     """Flügelteilung: (von, bis, Art 'HS'|'DK'|'F', Bandseite 'L'|'R') entlang der Wandkoordinate; L = kleinere Koordinate"""
@@ -143,7 +145,8 @@ def fluegel(o):
     return [(o.a, o.a+o.b, "DK", o.anschlag)]
 DA_HOCH, DA_TIEF, DA_GEF = .333, .14, .02     # Gefälledämmung Nord/Süd, i. M. 23,5 cm
 OK_ABD_T = round(OK_DD+DA_TIEF+.01, 3); NA_EIN, NA_STAU = .05, .075     # Tiefpunkt Abdichtung an DA1/DA2; Einlauf Notabläufe darüber (ein Niveau), Stauhöhe
-NOTAB = [("NA1", "W", .175, 1.15), ("NA2", "S", .78, .175), ("NA3", "S", W-.78, .175), ("NA4", "O", W-.175, 1.15)]; OK_NA = round(OK_ABD_T+NA_EIN, 3)
+NOTAB = [("NA1", "W", .175, 1.15), ("NA2", "S", 3.935, .175), ("NA3", "S", W-3.935, .175), ("NA4", "O", W-.175, 1.15)]; OK_NA = round(OK_ABD_T+NA_EIN, 3)
+ATT_OEFF = [("AT1", "S", .55, .25, .25, OK_DD, "DA1 Attikaablauf"), ("AT2", "S", W-.55, .25, .25, OK_DD, "DA2 Attikaablauf")]+[(f"AT{i+3}", s, x if s == "S" else y, .25, .25, round(OK_NA-.075, 3), n+" Notablauf") for i, (n, s, x, y) in enumerate(NOTAB)]     # Aussparungen Attika: Nr., Seite, Achse, B, H, UK, Zweck (Planungsmaß)
 ANSTAU = round(NA_EIN+NA_STAU, 3)     # größte Anstauhöhe am Tiefpunkt
 R = Raum
 _e, _k = .175, .25
@@ -181,8 +184,10 @@ GRUBE = dict(x0=10.85, y0=6.53, x1=12.10, y1=7.78, t=0.63, est=0.08)    # Vertie
 GRUBE_OK = round(OKRD["KG"]-GRUBE["t"]+GRUBE["est"], 3)     # Aufstellfläche Hebeanlage
 VORWAND = [  # Installationsvorwände (Geschoss, x0,y0,x1,y1, Höhe über OKFF)
     ("EG", 9.525, 6.485, 9.725, D-.175, 1.20, "Bad West"), ("EG", 8.15, 7.915, 9.41, 8.115, 1.20, "WC Süd"),
-    ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.90, W-.25, 7.10, 1.20, "Duschbad Nord"), ("KG", 12.40, 6.90, 13.20, 7.10, 2.42, "Duschbad Installationsschacht raumhoch"),
-    ("EG", .175, 9.615, 3.485, D-.175, .86, "Küche Nord")]
+    ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.87, W-.25, 7.10, 1.20, "Duschbad Nord"), ("KG", 12.40, 6.87, 13.20, 7.10, 2.42, "Duschbad Installationsschacht raumhoch"),
+    ("EG", .175, 9.615, 3.155, D-.175, .86, "Küche Nord")]
+SCH_K = dict(x0=3.155, y0=9.465, x1=3.685, y1=9.815)     # Eckschacht Küche 53/35 (außen), raumhoch
+ABK_K = dict(x0=3.155, y0=9.125, x1=3.415, y1=9.465, uk=1.90)     # Abkofferung nur um Rohrverzug S9, ab +1,90 bis Decke
 
 def waende(g): return [w for w in WAENDE if w.g == g]
 def raeume(g): return [r for r in RAEUME if r.g == g]

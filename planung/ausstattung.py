@@ -8,16 +8,16 @@ SAN = [
  dict(id="E07.4", raum="E07", art="Wanne", name="Badewanne 180/80", r=(11.485, 8.00, 12.285, 9.80), ok=.58, kw="C9", ww="W9", sw="S6", el="UP-Wannenarmatur, UK Körper +0,60", vr="KW/WW 0,15 l/s"),
  dict(id="E07.5", raum="E07", art="HHK", name="Handtuchheizkörper elektrisch 600 W, 600 x 1200", r=(12.225, 7.36, 12.285, 7.96), ok=1.80, kw=None, ww=None, sw=None, el="UP-Dose +0,60, Schutzbereich beachten", vr="-"),
  dict(id="E06.1", raum="E06", art="WC", name="Wand-WC spülrandlos", r=(8.77, 8.115, 9.13, 8.655), ok=.42, kw="C18", ww=None, sw="S4", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
- dict(id="E06.2", raum="E06", art="WT", name="Handwaschbecken 45/28, nur kalt", r=(9.13, 8.825, 9.41, 9.275), ok=.86, kw="C16", ww=None, sw="S10", el="Eckventil +0,55", vr="KW 0,07 l/s"),
- dict(id="K04.1", raum="K04", art="WC", name="Wand-WC spülrandlos", r=(12.77, 6.36, 13.13, 6.90), ok=.42, kw="C12", ww=None, sw="G1", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
- dict(id="K04.2", raum="K04", art="WT", name="Waschtisch 60", r=(13.45, 6.43, 14.05, 6.90), ok=.86, kw="C12", ww="W12", sw="G6", el="Vorwandelement WT", vr="KW/WW 0,07 l/s"),
- dict(id="K04.3", raum="K04", art="Dusche", name="Dusche bodengleich 90/90, Rinne nordseitig", r=(14.325, 6.00, 15.24, 6.90), ok=0, kw="C12", ww="W12", sw="G2", el="UP-Thermostat +1,10", vr="KW/WW 0,15 l/s"),
+ dict(id="E06.2", raum="E06", art="WT", name="Handwaschbecken 45/28, nur kalt", r=(9.13, 8.975, 9.41, 9.425), ok=.86, kw="C16", ww=None, sw="S10", el="ohne Vorwandelement, mit Stockschrauben an KS-Wand; Eckventil +0,55", vr="KW 0,07 l/s"),
+ dict(id="K04.1", raum="K04", art="WC", name="Wand-WC spülrandlos", r=(12.77, 6.33, 13.13, 6.87), ok=.42, kw="C12", ww=None, sw="G1", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
+ dict(id="K04.2", raum="K04", art="WT", name="Waschtisch 60", r=(13.45, 6.40, 14.05, 6.87), ok=.86, kw="C12", ww="W12", sw="G6", el="Vorwandelement WT", vr="KW/WW 0,07 l/s"),
+ dict(id="K04.3", raum="K04", art="Dusche", name="Dusche bodengleich 90/90, Rinne nordseitig", r=(14.325, 5.97, 15.24, 6.87), ok=0, kw="C12", ww="W12", sw="G2", el="UP-Thermostat +1,10", vr="KW/WW 0,15 l/s"),
  dict(id="K04.4", raum="K04", art="HHK", name="Handtuchheizkörper elektrisch 600 W, 600 x 1200", r=(13.40, 5.11, 14.00, 5.17), ok=1.80, kw=None, ww=None, sw=None, el="UP-Dose +0,60", vr="-"),
  dict(id="K03.1", raum="K03", art="WM", name="Waschmaschine, Trockner im Turm", r=(9.20, 4.335, 9.80, 4.935), ok=1.75, kw="C13", ww=None, sw="G4", el="Geräteventil mit Sicherungseinrichtung +1,03, neben dem Turm (12 cm östlich)", vr="0,15 l/s"),
  dict(id="K03.2", raum="K03", art="Ausguss", name="Ausgussbecken 50/40", r=(10.55, 4.535, 11.05, 4.935), ok=.65, kw="C17", ww="W13", sw="G3", el="Wandbatterie +1,03", vr="KW/WW 0,15 l/s"),
  dict(id="E02.1", raum="E02", art="Spüle", name="Einbauspüle 80", r=(1.45, 9.08, 2.25, 9.55), ok=.91, kw="C6", ww="W5", sw="S8a", el="Eckventile +0,35/+0,25", vr="KW/WW 0,07 l/s"),
  dict(id="E02.2", raum="E02", art="GSP", name="Geschirrspüler 60", r=(2.27, 9.015, 2.87, 9.615), ok=.86, kw="C6", ww=None, sw="S8a", el="Kombi-Eckventil", vr="0,07 l/s")]
-MOEB = [("Arbeitszeile 80 tief", (.175, 9.015, 3.50, 9.815)), ("Arbeitszeile", (.175, 5.60, .775, 8.00)), ("Hochschränke Kühl/Backofen", (.175, 8.00, .775, 9.015)), ("Kochfeld", (.225, 5.90, .725, 6.70)),
+MOEB = [("Arbeitszeile 80 tief", (.175, 9.015, 3.155, 9.815)), ("Arbeitszeile", (.175, 5.60, .775, 8.00)), ("Hochschränke Kühl/Backofen", (.175, 8.00, .775, 9.015)), ("Kochfeld", (.225, 5.90, .725, 6.70)),
  ("Esstisch", (2.0, 3.0, 4.0, 3.95)), ("Sofa", (4.6, .6, 5.5, 3.1)), ("Lowboard", (7.2, .9, 7.66, 2.3)), ("Bett 180", (12.9, .35, 14.8, 2.45)), ("Schrank", (11.32, 2.25, 11.92, 4.08)), ("Bett 90", (7.90, .25, 8.85, 2.3)), ("Schreibtisch", (9.0, .22, 10.4, .87)),
  ("Bett 90", (14.30, 7.7, 15.25, 9.75)), ("Schreibtisch", (14.60, 5.75, 15.28, 6.85)), ("Garderobe", (6.15, 8.86, 6.45, 9.75))]
 MOEB_KG = [("Regal", (.27, 6.0, .75, 9.7)), ("Regal", (5.13, .4, 5.63, 3.95)), ("Werkbank", (13.6, .30, 15.2, 1.0)), ("Sofa", (.35, 1.2, 1.25, 3.4))]

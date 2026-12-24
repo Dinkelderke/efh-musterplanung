@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.717592593
+2461399.730150463
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.717604167
+2461399.730150463
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{9F084FB6-37B2-411C-9765-6C098F97C505}
+{6CA21A16-4066-46BF-A2B7-AEB5B15C914A}
   9
 $VERSIONGUID
   2
-{C6B547F7-BD28-4851-91D1-B40193EBC794}
+{DBE39DDC-24A7-4729-A506-841930BF8038}
   9
 $EXTNAMES
 290
@@ -8063,9 +8063,9 @@ AcDbPolyline
  20
 500.0
  10
-8480.0
+8262.5
  20
-470.0
+480.0
   0
 TEXT
   5
@@ -8229,7 +8229,7 @@ AcDbText
  40
 90.0
   1
-S11/S12 DN 50 je Becken
+S11/S12 DN 50 je Becken, S10 in S12
   7
 EFH
  72
@@ -14101,7 +14101,7 @@ AcDbText
  40
 1.8
   1
-Waschtisch EG Nord
+Waschtisch EG Nord, Handwaschbecken
   7
 EFH
  11
@@ -14135,7 +14135,7 @@ AcDbText
  40
 1.8
   1
-0,5
+1,0
   7
 EFH
  11
@@ -14537,7 +14537,7 @@ AcDbText
  40
 1.8
   1
-4,5
+6,8
   7
 EFH
  11
@@ -14571,7 +14571,7 @@ AcDbText
  40
 1.8
   1
-0,44
+0,40
   7
 EFH
  11
@@ -14605,7 +14605,7 @@ AcDbText
  40
 1.8
   1
-0,70
+0,80
   7
 EFH
  11
@@ -24637,7 +24637,7 @@ AcDbText
  40
 1.9
   1
-Höhen maßstäblich 1:50, waagerecht unmaßstäblich. OKFF KG −2,975, OK Rohdecke −3,205, Grubensohle −3,755.
+Höhen maßstäblich 1:50, waagerecht unmaßstäblich. OKFF KG −2,975, OK Rohdecke −3,205, Aufstellfläche Grube −3,755, Rohsohle −3,835.
   7
 EFH
  11
@@ -26333,7 +26333,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:13:20.901212+00:00
+1.4.5 @ 2026-12-24T17:31:25.012230+00:00
   0
 VISUALSTYLE
   5
@@ -32895,7 +32895,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:13:21.038099+00:00
+1.4.5 @ 2026-12-24T17:31:25.125510+00:00
   0
 ENDSEC
   0

@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.7171064815
+2461399.7296990743
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.7171064815
+2461399.7297106483
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{48919736-C2E3-48BD-90CA-BFA6A97CF291}
+{123F20F1-F36A-4AB7-BFF8-AED74DEAC873}
   9
 $VERSIONGUID
   2
-{C37A483F-B922-4D04-8FB9-46F31D0CCF38}
+{BC9275F5-A583-4993-BDF4-4955E1E1414F}
   9
 $EXTNAMES
 290
@@ -24169,7 +24169,7 @@ AcDbText
  40
 1.9
   1
-Gilt für F01, F02, F05 (Terrasse/Gelände) und T01 (Podest). Die Anschlusshöhe von 15 cm ist hier nicht einhaltbar: niveaugleicher Übergang als
+Gilt für F01, F02 (Terrasse) sowie F05 und T01 (Podest, OK −0,02). Die Anschlusshöhe von 15 cm ist hier nicht einhaltbar: niveaugleicher
   7
 EFH
  11
@@ -24203,7 +24203,7 @@ AcDbText
  40
 1.9
   1
-Sonderlösung mit Rinne, Rost und Abdichtung bis zum Rahmen; mit Bauherrschaft und Fensterbauer vereinbaren (DIN 18533-1,
+Übergang als Sonderlösung mit Rinne, Rost und Abdichtung bis zum Rahmen; mit Bauherrschaft und Fensterbauer vereinbaren (DIN 18533-1,
   7
 EFH
  11
@@ -27651,7 +27651,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:12:38.262557+00:00
+1.4.5 @ 2026-12-24T17:30:46.783717+00:00
   0
 VISUALSTYLE
   5
@@ -34213,7 +34213,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:12:38.506024+00:00
+1.4.5 @ 2026-12-24T17:30:47.116000+00:00
   0
 ENDSEC
   0

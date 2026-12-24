@@ -72,7 +72,7 @@ def grund(f, g, art="arch", stempel=True):
             else: f.umriss(b.difference(b.buffer(-.0125, join_style=2)), "A-GRAU-F" if G else "A-WAND")
             f.linie([(s["x0"], s["y0"]), (s["x1"], s["y1"])], "A-GRAU" if G else "A-VERDECKT", lt="")
             f.linie([(s["x0"], s["y1"]), (s["x1"], s["y0"])], "A-GRAU" if G else "A-VERDECKT", lt="")
-        f.linie([(3.205, 9.815), (3.205, 9.545), (3.685, 9.545)], "A-GRAU-F" if G else "A-WAND"); f.linie([(3.23, 9.815), (3.23, 9.57), (3.685, 9.57)], "A-GRAU" if G else "A-FENSTER")
+        q = SCH_K; f.linie([(q["x0"], q["y1"]), (q["x0"], q["y0"]), (q["x1"], q["y0"])], "A-GRAU-F" if G else "A-WAND"); f.linie([(q["x0"]+.075, q["y1"]), (q["x0"]+.075, q["y0"]+.075), (q["x1"], q["y0"]+.075)], "A-GRAU" if G else "A-FENSTER"); q = ABK_K; f.linie([(q["x0"], q["y1"]), (q["x0"], q["y0"]), (q["x1"], q["y0"]), (q["x1"], q["y1"])], "A-GRAU" if G else "A-VERDECKT")
         f.linie([(3.86, 6.46), (4.91, 6.46), (4.91, 8.725)], "A-GRAU" if G else "A-TREPPE", .5)
     else:
         q = GRUBE; f.rechteck(q["x0"], q["y0"], q["x1"], q["y1"], "A-GRAU" if G else "A-VERDECKT")
@@ -132,7 +132,7 @@ def bemassung(f, g):
     else:
         f.kette([D-.255-.02+.02, D-.175], "y", 3.25, h=1.7) if False else None
         f.kette([6.485, 7.375, 7.45, 7.80, 7.915, 8.115, D-.175], "y", 9.30, h=1.7); f.kette([SCHACHT2["y0"], SCHACHT2["y1"], D-.175], "y", 6.62, h=1.7); f.kette([6.135, SCHACHT2["x1"]], "x", 8.04, h=1.7)
-        f.kette([3.205, 3.685], "x", 9.44, h=1.7); f.kette([9.545, 9.815], "y", 3.10, h=1.7)
+        f.kette([3.155, 3.685], "x", 9.02, h=1.7); f.kette([9.125, 9.465, 9.815], "y", 3.06, h=1.7)
     # Türen in Innenwänden: Lage zu nächster Wandecke
     for o in oeff(g):
         if o.w.typ == "AW": continue

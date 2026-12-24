@@ -101,7 +101,10 @@ def architektur():
     dk = m.el("IfcSlab", "Decke über KG", m.prisma(a0.difference(DECKENLOCH), UKD["KG"], D_KG, ST["KG"]), "KG", typ="FLOOR", rgb=GR, mat="Stahlbeton C25/30", ps={"Pset_SlabCommon": {"LoadBearing": True, "IsExternal": False}}, tag="DK")
     da = m.el("IfcSlab", "Dachdecke", m.prisma(a0, UKD["EG"], D_EG, 0), "EG", typ="ROOF", rgb=GR, mat="Stahlbeton C25/30", ps={"Pset_SlabCommon": {"LoadBearing": True, "IsExternal": True}}, tag="DA")
     m.el("IfcSlab", "Sauberkeitsschicht", m.prisma(a0.buffer(.30, join_style=2).difference(gr.buffer(.25, join_style=2)), UK_AUSH, SAUB, ST["KG"])+m.prisma(gr.buffer(.25, join_style=2), UK_AUSH-GRUBE["t"], SAUB, ST["KG"]), "KG", typ="USERDEFINED", objt="Sauberkeitsschicht", rgb=(180, 170, 160), mat="Beton C8/10")
-    at = a0.difference(box(.175, .175, W-.175, D-.175)); m.el("IfcWall", "Attika", m.prisma(at, OK_DD, OK_ATT-OK_DD-.03, OK_DD), "DA", typ="PARAPET", rgb=GR, mat="Stahlbeton C25/30")
+    at = a0.difference(box(.175, .175, W-.175, D-.175)); at_ = m.el("IfcWall", "Attika", m.prisma(at, OK_DD, OK_ATT-OK_DD-.03, OK_DD), "DA", typ="PARAPET", rgb=GR, mat="Stahlbeton C25/30")
+    for n, s_, a_, b_, h_, uk, zw in ATT_OEFF:
+        r = box(a_-b_/2, -.02, a_+b_/2, .195) if s_ == "S" else box(-.02, a_-b_/2, .195, a_+b_/2) if s_ == "W" else box(W-.195, a_-b_/2, W+.02, a_+b_/2); m.void(at_, m.el("IfcOpeningElement", "Aussparung "+n, m.prisma(r, uk, h_, OK_DD), "DA", desc=zw, typ="OPENING", tag=n))
+    q = PODEST_W; m.el("IfcSlab", "Austrittspodest F05", m.prisma(box(q["x0"], q["y0"], q["x1"], q["y1"]), GOK, q["ok"]-GOK, 0)+m.prisma(box(q["x0"]-q["stufe"], q["y0"], q["x0"], q["y1"]), GOK, .14, 0), "EG", typ="USERDEFINED", objt="Podest", rgb=(190, 185, 175), mat="Betonwerkstein")
     CV = lambda n, P, z0, h, st, typ, mt, c: m.el("IfcCovering", n, m.prisma(P, z0, h, ST[st]), st, typ=typ, rgb=c, mat=mt)
     oe = lambda g, ein=0: unary_union([box(o.rect[0]-.5, o.rect[1]-.5, o.rect[2]+.5, o.rect[3]+.5).intersection(box(-9, o.rect[1], 99, o.rect[3]) if o.w.richtung == "y" else box(o.rect[0], -9, o.rect[2], 99)) for o in oeff(g) if o.w.typ == "AW"])
     zz = sorted({0., OK_ATT-.03}|{z for o in oeff("EG") if o.w.typ == "AW" for z in (max(o.z0, 0.), o.z1)})
