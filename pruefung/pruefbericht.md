@@ -2,7 +2,7 @@
 
 Erzeugt mit `python3 pruefung/pruefskript.py`, Planungsstand Index B (24.12.2026).
 
-**ERGEBNIS: 94 Prüfpunkte, 2 Fehler, 0 ungelöste Kollisionen**
+**ERGEBNIS: 94 Prüfpunkte, 0 Fehler, 0 ungelöste Kollisionen**
 
 Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweitrechnung (`zweitrechnung.py`) nimmt die Geometrie aus den IFC-Dateien und nutzt andere Rechenwege; Eingangsdaten wie Schichtaufbauten, Pumpenkennlinie und Normfaktoren sind gemeinsam. Fehler in diesen Eingangsdaten deckt sie deshalb nicht auf.
 
@@ -128,9 +128,9 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 
 | Prüfung | Ergebnis | Status |
 |---|---|---|
-| Alle geforderten Dateien vorhanden | pruefung/abnahme.md | FEHLER |
+| Alle geforderten Dateien vorhanden | 21 | ok |
 | Berechnungen je 13 XLSX und PDF |  | ok |
-| Interne Verweise gültig | [('README.md', 'pruefung/abnahme.md')] | FEHLER |
+| Interne Verweise gültig |  | ok |
 | Planliste enthält alle Pläne | 58 | ok |
 | Planindex einheitlich B |  | ok |
 | Keine überholten Angaben aus früheren Planungsständen in Plänen, Berichten, Listen, LV, Montageunterlagen | 98 Unterlagen nach 15 Mustern durchsucht | ok |

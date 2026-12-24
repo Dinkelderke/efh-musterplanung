@@ -19,13 +19,15 @@ Stand Index B, 24.12.2026. Musterplanung, erstellt von einer KI ohne Ortskenntni
 | Formteile je Leitung | Bögen, Übergänge und Pressfittings sind als Zuschlag und Stückzahl erfasst, nicht als gefertigte Isometrie mit Einbaumaßen (z-Maßen) |
 | Einstellung am Verteilerventil | Durchfluss und kv-Wert sind berechnet; die Umdrehung liest der Monteur am Herstellerdiagramm oder am Durchflussmesser ab |
 | Architekturdetails | Regeldetails 1:5 liegen vor. Fensterstatik, Raffstoreanschluss, Haustürschwelle und Lichtschachtanschluss brauchen Werkplanung der Hersteller |
-| Bewehrung | nur Mengenannahme, keine Bewehrungspläne |
+| Bewehrung | nur Mengenannahme, keine Bewehrungspläne. Treppenauflager und Attikaaussparungen sind vermaßt, aber nicht nachgewiesen |
+| Pumpengruppe H04 | Leistung ist beschrieben, ein Fabrikat ist nicht belegt |
 | Elektro | Stromkreise und Verteiler sind ausgelegt. Selektivität, Kurzschlussströme und Schaltpläne des Verteilers fehlen |
 | Einheitspreise | Planerannahmen, durch Angebote zu ersetzen |
 | Energienachweis | nur Transmissionswärmeverlust gegen Referenzgebäude, kein Nachweis nach DIN V 18599 |
 
 ## Wo ich unsicher bin
 
+- **Eigene Prüfung.** Skript, Zweitrechnung und Prüfrollen stammen alle von KI. In vier Prüfrunden kamen auch Mängel ans Licht, die von Anfang an im Plan standen und zuvor niemand gemeldet hatte, etwa ein zu kurzer Türpfeiler und ein Treppenauflager ohne Fuge. Weitere solche Stellen sind wahrscheinlich.
 - **GModG.** Die ausgewerteten Quellen widersprechen sich beim zulässigen Primärenergiebedarf für Neubauten ab 2027.
 - **Sommerlicher Wärmeschutz.** Der Wohnraum hält den Grenzwert nur knapp ein, und ein Tabellenwert (S2) ist nicht belegt. Schon eine kleine Korrektur kann den Nachweis kippen.
 - **Wärmepumpe unter −7 °C.** Leistung extrapoliert. Der Heizstab hat ausreichend Reserve, der Stromverbrauch ändert sich aber.

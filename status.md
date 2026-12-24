@@ -1,7 +1,7 @@
 # Status
 
-**Erledigt:** Phasen 1 bis 6 (Grundlagen, Architektur, TGA-Berechnungen, 57 Pläne, IFC-Modelle, Berichte B-01 bis B-13, Listen, LV, Kosten, Montageunterlagen), Prüfskript mit Zweitrechnung, unabhängige Prüfung Runde 1 und 2 mit Nacharbeit, Sichtprüfung aller 57 Pläne.
+**Erledigt:** alle Phasen (Grundlagen, Architektur, TGA-Berechnungen, 58 Pläne, IFC-Modelle, Berichte B-01 bis B-13, Listen, LV, Kosten, Montageunterlagen), Prüfskript mit Zweitrechnung, Sichtprüfung, fünf Runden unabhängige Prüfung mit Nacharbeit, Abnahme, Selbsteinschätzung.
 
-**Offen:** Prüfrunde 3, Zusammenfassung der unabhängigen Prüfung, Selbsteinschätzung, Abnahme.
+**Offen:** nichts aus dem Auftrag. Grenzen und nur teilweise Erreichtes stehen am Ende von [pruefung/abnahme.md](pruefung/abnahme.md).
 
-**Nächster Schritt:** Runde 3 mit denselben drei Fachrollen.
+**Nächster Schritt:** Prüfung durch Fachpersonen je Gewerk und externe Nachweise, siehe [selbsteinschaetzung.md](selbsteinschaetzung.md).
