@@ -109,6 +109,7 @@ def durchbrueche():
             if abs(q[2]-p[2]) > 1e-6 and 0 < p[1] < D:
                 for k, (nm, z0, z1) in DECKEN.items():
                     lo, hi = min(p[2], q[2]), max(p[2], q[2])
+                    if k == "BP" and GRUBE["x0"] < p[0] < GRUBE["x1"] and GRUBE["y0"] < p[1] < GRUBE["y1"]: continue
                     if lo < z1-.02 and hi > z0+.02 and lo <= z0+.09 and hi >= z1-.02:
                         R.append(dict(wo="D", bt=k, g="EG" if k == "DA" else "KG", x=p[0], y=p[1], r=l.r, l=l.id))
     # Gruppieren: Öffnungen mit lichtem Zwischenraum < 10 cm zusammenfassen
@@ -130,8 +131,8 @@ def durchbrueche():
                 x0, y0, x1, y1 = bb(gr); lt = sorted({r["l"] for r in gr})
                 DL.append(dict(wo=wo, bt=bt, g=gr[0]["g"], bb=(x0, y0, x1, y1), l=lt, gr=gr))
     # FBH-Schlitze im Wandfuß
-    DL.append(dict(wo="W", bt="EG-IW5", g="EG", bb=(8.20, -.155, 9.36, -.07), l=["FBH H01–H11"], gr=[], fest=(8.19, 1.18, -.16, .11)))
-    DL.append(dict(wo="W", bt="KG-IW5", g="KG", bb=(8.10, FK-.155, 8.70, FK-.07), l=["FBH H21–H26"], gr=[], fest=(8.10, .60, OKRD["KG"], .11)))
+    DL.append(dict(wo="W", bt="EG-IW5", g="EG", bb=(8.20, -.155, 9.36, -.07), l=["FBH HK01–HK11"], gr=[], fest=(8.19, 1.18, -.16, .11)))
+    DL.append(dict(wo="W", bt="KG-IW5", g="KG", bb=(8.10, FK-.155, 8.70, FK-.07), l=["FBH HK21–HK26"], gr=[], fest=(8.10, .60, FK-.09, .11)))
     DL.append(dict(wo="W", bt="KG-AW-N", g="KG", bb=(12.93, 0, 13.27, 0), l=["Mehrsparteneinführung (PWC, Strom, Telekom)"], gr=[], kern=(13.00, -1.45, .20)))
     DL.append(dict(wo="W", bt="KG-IW9", g="KG", bb=(8.55, 0, 8.75, 0), l=["Kabelrinne R1"], gr=[], fest=(8.55, .20, -.84, .14)))
     aus = []; zl = {"W": 0, "D": 0}
@@ -141,6 +142,8 @@ def durchbrueche():
         if d["bt"] == "KG-AW-N" and any(LTG[i].id == "C1" for i in d["l"] if i in LTG): continue
         if "kern" in d: a, z, dm = d["kern"]; art = "Kernbohrung"; b = h = dm; ma, mz = a, z
         elif "fest" in d: a, b, z, h = d["fest"]; ma, mz = a+b/2, z+h/2
+        elif d["wo"] == "W" and einzel and d["g"] == "KG" and y0 < OKRD["KG"]+.10:            # Wandfuß: Aussparung auf OK Bodenplatte, keine Bohrung in die Platte
+            r = d["gr"][0]; b = _runde(2*r["r"]+.05); h = .13; ma, mz = r["a"], OKRD["KG"]+.065
         elif aw or (einzel and (d["wo"] == "D" or d["gr"][0]["r"] < .13) and d["bt"] != "DA" and not d["bt"].startswith("KG-AW")):
             r = d["gr"][0]; art = "Kernbohrung"
             roh = 2*r["r"]+(.05 if not aw else .04)

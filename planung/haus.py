@@ -91,7 +91,7 @@ OEFFNUNGEN = [
     O("F06", "EG-AW-W", 6.93, 1.01, 1.10, 1.16, "F", "Fenster einflügelig DK", "L", 1),
     O("F07", "EG-AW-N", 1.18, 1.51, 1.10, 1.16, "F", "Küchenfenster einflügelig DK", "L", -1),
     O("F08", "EG-AW-N", 4.40, 1.01, 1.25, 1.01, "F", "Treppenfenster Festverglasung", "L", -1),
-    O("T01", "EG-AW-N", 6.455, 1.26, 0, 2.26, "HT", "Haustür RC 2, UD ≤ 1,0", "R", -1, 1.0, .0, False),
+    O("T01", "EG-AW-N", 6.53, 1.26, 0, 2.26, "HT", "Haustür RC 2, UD ≤ 1,0", "L", -1, 1.0, .0, False),
     O("F09", "EG-AW-N", 8.525, .51, 1.50, .76, "F", "WC-Fenster DK, satiniert", "L", -1),
     O("F10", "EG-AW-N", 10.40, 1.01, 1.25, 1.01, "F", "Badfenster DK, satiniert", "R", -1),
     O("F11", "EG-AW-O", 6.93, 1.51, .85, 1.41, "F", "Fenster einflügelig DK, Rettungsweg", "L", -1),
@@ -104,7 +104,7 @@ OEFFNUNGEN = [
     O("T05", "EG-IW6", 8.93, .76, 0, 2.135, "IT", "Innentür WC", "R", -1),
     O("T06", "EG-IW5", 11.30, .885, 0, 2.135, "IT", "Innentür Bad", "R", 1),
     O("T07", "EG-IW1", 10.185, .885, 0, 2.135, "IT", "Innentür", "R", -1),
-    O("T08", "EG-IW1", 11.385, .885, 0, 2.135, "IT", "Innentür", "L", -1),
+    O("T08", "EG-IW1", 11.405, .76, 0, 2.135, "IT", "Innentür", "L", -1),
     O("T09", "EG-IW9", 5.25, .885, 0, 2.135, "IT", "Innentür", "L", 1),
     # KG Außen: Kellerfenster in Lichtschächten
     O("K01F", "KG-AW-S", 1.87, 1.26, 1.10, 1.385, "LS", "Kellerfenster Notausstieg, licht ≥ 0,90 x 1,20", "L", 1, .9),
@@ -118,7 +118,7 @@ OEFFNUNGEN = [
     O("T21", "KG-IW1", 3.96, .885, 0, 2.135, "IT", "Innentür Hobby", "L", -1),
     O("T22", "KG-IW1", 5.30, .885, 0, 2.135, "IT", "Innentür", "L", -1),
     O("T23", "KG-IW1", 7.96, .885, 0, 2.135, "IT", "Innentür", "L", -1),
-    O("T24", "KG-IW1", 11.385, .885, 0, 2.135, "IT", "Innentür", "L", -1),
+    O("T24", "KG-IW1", 11.405, .76, 0, 2.135, "IT", "Innentür", "L", -1),
     O("T25", "KG-IW3", 5.25, .885, 0, 2.135, "IT", "Innentür", "L", -1),
     O("T26", "KG-IW5", 6.30, 1.01, 0, 2.135, "IT", "Tür Technikzentrale T30-RS (Empfehlung), Schwelle 3 cm", "L", 1),
     O("T27", "KG-IW9", 5.25, .885, 0, 2.135, "IT", "Innentür Duschbad", "L", 1),
@@ -128,6 +128,10 @@ for _o in OEFFNUNGEN:
     if _o.art in ("IT", "DG", "HT"): _o.sonn = False
     if _o.art == "LS": _o.sonn = False
 OEF = {o.id: o for o in OEFFNUNGEN}
+def din(o):
+    """Anschlagrichtung nach DIN 107: Blick auf die Öffnungsseite (Seite, zu der der Flügel aufschlägt), Bänder links oder rechts"""
+    if o.art == "DG" or "Festverglasung" in o.bez: return "–"
+    l = o.anschlag == "L"; return "links" if (l == (o.auf < 0) if o.w.richtung == "x" else l == (o.auf > 0)) else "rechts"
 
 R = Raum
 _e, _k = .175, .25
@@ -154,13 +158,13 @@ RAEUME = [
 ]
 RAUM = {r.nr: r for r in RAEUME}
 SCHACHT = dict(id="S1", x0=8.15, y0=7.45, x1=9.41, y1=7.80, wand=.075)     # Installationsschacht EG
-TREPPE = dict(x0=3.86, x1=5.96, y0=6.485, lauf_b=1.00, auge=.10, n1=9, n2=8, podest_y=8.725)
+TREPPE = dict(x0=3.86, x1=5.96, y0=6.485, lauf_b=.97, auge=.09, fuge=.035, n1=9, n2=8, podest_y=8.725)
 SCHACHT2 = dict(id="S2", x0=6.135, y0=8.42, x1=6.47, y1=8.78, wand=.0125)   # Außenluftschacht Diele
 DECKENLOCH = box(3.86, 6.485, 5.96, D-.25)    # Treppenöffnung in Decke über KG
-GRUBE = dict(x0=11.05, y0=6.60, x1=12.05, y1=7.60, t=0.30)    # Vertiefung Hebeanlage in Bodenplatte
+GRUBE = dict(x0=10.85, y0=6.53, x1=12.10, y1=7.78, t=0.55)    # Vertiefung Hebeanlage in Bodenplatte
 VORWAND = [  # Installationsvorwände (Geschoss, x0,y0,x1,y1, Höhe über OKFF)
     ("EG", 9.525, 6.485, 9.725, D-.175, 1.20, "Bad West"), ("EG", 8.15, 7.915, 9.41, 8.115, 1.20, "WC Süd"),
-    ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.90, W-.25, 7.10, 1.20, "Duschbad Nord"),
+    ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.90, W-.25, 7.10, 1.20, "Duschbad Nord"), ("KG", 12.40, 6.90, 13.20, 7.10, 2.42, "Duschbad Installationsschacht raumhoch"),
     ("EG", .175, 9.615, 3.485, D-.175, .86, "Küche Nord")]
 
 def waende(g): return [w for w in WAENDE if w.g == g]

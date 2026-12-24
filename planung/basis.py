@@ -13,8 +13,8 @@ PROJEKT = dict(
 # ---- Höhen bezogen auf OKFF EG = ±0,00 = 57,15 m ü. NHN
 NN = 57.15
 OKFF = {"EG": 0.0, "KG": -2.975}
-AUFBAU = 0.16                          # Fußbodenaufbau beide Geschosse
-OKRD = {"EG": -0.16, "KG": -3.135}     # Oberkante Rohdecke / Bodenplatte
+AUFBAU = {"EG": .16, "KG": .23}        # Fußbodenaufbau; KG mit 120 mm Installationsebene für Abwasser DN 50/70
+OKRD = {"EG": -0.16, "KG": -3.205}     # Oberkante Rohdecke / Bodenplatte
 UKD = {"EG": 2.60, "KG": -0.38}        # Unterkante Rohdecke über dem Geschoss
 D_KG = 0.22                            # Decke über KG
 D_EG = 0.20                            # Dachdecke
@@ -35,8 +35,14 @@ TME = 11.3         # Jahresmittel [K2]
 TE_KUEHL = 32.0    # Auslegung Kühlfall, Annahme
 R55 = 370.0; R5100 = 696.7   # l/(s·ha) Münster KOSTRA-DWD-2020 [K3]
 H100_60 = 45.0; H100_1440 = 101.0  # mm, T=100 a [K4]
-KF_BODEN = 1e-4    # m/s Bemessungswert, Annahme (Kiessand, Baugrundgutachten nötig)
+KF_BODEN = 2e-4    # m/s Bemessungswert, Annahme (Kiessand, Baugrundgutachten nötig)
 
+# ---- Sollwerte (einzige Quelle; Schema, Listen, Protokolle und Datenpunkte lesen von hier)
+SOLL = dict(tww_ein=50, tww_aus=55, tww_des=60, zapf_min=50, p_dm=3.5, p0_refix=3.3, p_hzg_alarm=1.0, p_hzg_aus=0.5, stab_frei=-7, stab_kw=2,
+            tww="Ein 50 °C / Aus 55 °C", aufheiz="1 x wöchentlich auf 60 °C (Wärmepumpe/Heizstab, nachts)",
+            desinf="thermische Desinfektion nur bei Befund durch Fachbetrieb: ≥ 70 °C, je Entnahmestelle ≥ 3 min, Verbrühschutz organisieren",
+            verbrueh="Dusche und Wanne: Thermostat mit Sperre 38 °C; übrige Entnahmestellen Einhebelmischer mit begrenztem Warmanschlag",
+            zirk="Zeitprogramm mindestens alle 8 h ein voller Umlauf (≥ 10 min), dazu Taster; zusammen höchstens 3 h/d", kuehl="Tagesmittel außen > 22 °C und Raum E01 > 24,5 °C")
 # ---- Grundstück (lokales System: Haus-Ursprung = SW-Ecke Rohbau-Außenwand)
 GRUND = dict(x0=-5.50, y0=-15.20, x1=21.50, y1=16.50)   # 27,00 x 31,70 m = 855,9 m²
 

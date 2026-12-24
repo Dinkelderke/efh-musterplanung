@@ -9,6 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 from planung.bauphysik import BT, TE, TME, UF, UT, UKF, LG       # Eingangsdaten
 A = ifcopenshell.open(os.path.join(ROOT, "modell", "EFH_Architektur.ifc")); T = ifcopenshell.open(os.path.join(ROOT, "modell", "EFH_TGA.ifc"))
 PS = lambda e: ue.get_psets(e)
+HKG = 3.205       # OK Rohboden KG bis ±0,00, aus Schnitt A-201 abgelesen
 def profil(e):
     it = e.Representation.Representations[0].Items[0]; return [p.Coordinates for p in it.SweptArea.OuterCurve.Points], it.Depth
 def abw(a, b): return (b-a)/a*100
@@ -21,8 +22,8 @@ for r in RAUM.values(): r["A"] = flaeche(r["P"]); r["V"] = r["A"]*r["h"]
 def heizlast():
     """Rasterverfahren 2 cm: jede Zelle bis Außenkante Dämmung gehört zum nächstgelegenen Raum; Bauteilflächen durch Auszählen."""
     W, D, h = 15.49, 9.99, .02; dae = {"EG": .20, "KG": .13}; o = {}; LB = {}; F = [(e, PS(e), e.ObjectPlacement) for e in A.by_type("IfcWindow")+A.by_type("IfcDoor")]
-    hoehe = {"EG": 2.80, "KG": 3.135}; Phi = {n: dict(e=0., g=0., i=0., l=0.) for n in RAUM}; g0 = 1.2
-    dw, db = LG*(.13+sum(s[1]/s[2] for s in BT["KW"]["s"])+.04), .25+.12+LG*(.17+sum(s[1]/s[2] for s in BT["BP"]["s"])+.04); z = 3.135-.30; Bs = W*D/(W+D)
+    hoehe = {"EG": 2.80, "KG": HKG}; Phi = {n: dict(e=0., g=0., i=0., l=0.) for n in RAUM}; g0 = 1.2
+    dw, db = LG*(.13+sum(s[1]/s[2] for s in BT["KW"]["s"])+.04), .25+.12+LG*(.17+sum(s[1]/s[2] for s in BT["BP"]["s"])+.04); z = HKG-.30; Bs = W*D/(W+D)
     ug = 2*LG/(math.pi*Bs+db+z/2)*math.log(math.pi*Bs/(db+z/2)+1); uw = 2*LG/(math.pi*z)*(1+.5*db/(db+z))*math.log(z/dw+1)
     U = dict(AW=u("AW", .13, .04), DA=u("DA", .10, .04), IN=u("IN", .13, .13), DK=u("DK", .10, .17), KWo=u("KW", .13, .04))
     for g in ("EG", "KG"):

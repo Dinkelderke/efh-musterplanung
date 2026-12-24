@@ -27,11 +27,18 @@ SK = [
  sk("F20", "Steckdosen Kind 2, Flur, Diele", 1.5, 1, "B 16", "RCD 30 mA Typ A", "NYM-J 3x2,5", 16, .2, "Haus"),
  sk("F21", "Licht Schlafen, Kinder, Bad", .4, 1, "B 10", "RCD 30 mA Typ A", "NYM-J 3x1,5", 18, .6, "Haus"),
  sk("F22", "Steckdosen Bad, WC", 2.0, 1, "B 16", "RCBO 30 mA Typ A", "NYM-J 3x2,5", 16, .2, "Haus"),
- sk("F23", "Steckdosen/Licht Keller", 2.0, 1, "B 16", "RCD 30 mA Typ A", "NYM-J 3x2,5", 24, .3, "Haus"),
+ sk("F23", "Licht Keller", .3, 1, "B 10", "RCD 30 mA Typ A", "NYM-J 3x1,5", 24, .6, "Haus"),
  sk("F24", "Raffstores, Außensteckdosen", 1.5, 1, "B 16", "RCD 30 mA Typ A", "NYM-J 3x2,5", 28, .2, "Haus"),
  sk("F25", "Rauchwarnmelder-Vernetzung/Kommunikation", .1, 1, "B 10", "RCD 30 mA Typ A", "NYM-J 3x1,5", 20, 1, "Haus"),
  sk("F26", "Wallbox (Vorrüstung, Leerrohr und Reserveplatz)", 11.0, 3, "C 20", "RCBO 30 mA Typ A + 6 mA DC", "NYY-J 5x6", 22, 0, "Haus"),
- sk("F27", "PV-Wechselrichter GEN24 10.0 (Einspeisung)", 10.0, 3, "C 20", "RCD 300 mA Typ A/B nach Hersteller", "NYM-J 5x4", 6, 0, "PV")]
+ sk("F27", "PV-Wechselrichter GEN24 10.0 (Einspeisung)", 10.0, 3, "C 20", "RCD 300 mA Typ A/B nach Hersteller", "NYM-J 5x4", 6, 0, "PV"),
+ sk("F28", "Steckdosen Keller", 2.0, 1, "B 16", "RCD 30 mA Typ A", "NYM-J 3x2,5", 24, .3, "Haus")]
+# Aufteilung auf vier RCD 63/0,03 A Typ A (Nennstrom ≥ Vorsicherung SLS 50 A); Heizung und Lüftung bleiben bei einem Fehler im Haushalt in Betrieb
+_n = [x for x in SK if x["rcd"] == "RCD 30 mA Typ A"]; _t = [x for x in _n if x["gw"] == "TGA"]; _h = [x for x in _n if x["gw"] != "TGA"]
+RCDG = [("Q1", "Heizung, Lüftung, TGA", _t), ("Q2", "Küche", [x for x in _h if x["nr"] in ("F10", "F11", "F12", "F13", "F14")]), ("Q3", "Wohnen, Flur, Licht Keller", [x for x in _h if x["nr"] in ("F17", "F18", "F20", "F23", "F25")]), ("Q4", "Schlafen, Bad, Waschen, Keller", [x for x in _h if x["nr"] in ("F15", "F16", "F19", "F21", "F24", "F28")])]
+assert sum(len(g[2]) for g in RCDG) == len(_n)
+for _q, _, _l in RCDG:
+    for x in _l: x["rcd"] = f"{_q}: RCD 63/0,03 A Typ A"
 def q_mm(x): return float(x["ltg"].split("x")[1].replace(",", "."))
 for x in SK:
     x["i"] = x["p"]*1000/(230 if x["ph"] == 1 else math.sqrt(3)*400)/.98
@@ -56,11 +63,11 @@ def pv_module():
     return o[:24]+[o[24], o[27]]                  # 13 x West, 13 x Ost = zwei gleich ausgerichtete Strings
 PVM = pv_module()
 # --- Datenpunktliste
-DP = [("M01", "Außentemperatur", "AI", "NTC, Nordwand", "Systemregler sensoCOMFORT mit Funktionsmodul für 2 Pumpenkreise (Typ mit Hersteller abstimmen)"), ("M02", "Systemtemperatur Puffer oben", "AI", "Tauchfühler PUF", "Vorlauf-Istwert Trennspeicher"), ("M03", "Speichertemperatur TWW", "AI", "Tauchfühler SPW", "Ein 45 °C / Aus 50 °C"),
+DP = [("M01", "Außentemperatur", "AI", "NTC, Nordwand", "Systemregler sensoCOMFORT mit Funktionsmodul für 2 Pumpenkreise (Typ mit Hersteller abstimmen)"), ("M02", "Systemtemperatur Puffer oben", "AI", "Tauchfühler PUF", "Vorlauf-Istwert Trennspeicher"), ("M03", "Speichertemperatur TWW", "AI", "Tauchfühler SPW", SOLL["tww"]),
  ("M04", "Vorlauftemperatur HK1 EG", "AI", "Anlegefühler H1V", "Heizkurve/Kühl-Sollwert"), ("M05", "Vorlauftemperatur HK2 KG", "AI", "Anlegefühler H2V", "Heizkurve"), ("M06", "Raumtemperatur/-feuchte Wohnen", "AI", "Raumgerät E01", "Taupunktberechnung"),
  ("M07", "Raumtemperatur/-feuchte Schlafen", "AI", "Raumgerät E08", "Taupunktberechnung"), ("M08", "Taupunktwächter Verteiler EG", "DI", "Vorlaufbalken HKV-EG", "Kühlsperre hardwareseitig"), ("M09", "Temperaturwächter FBH HK1", "DI", "Anlegethermostat 50 °C", "Pumpe HK1 aus"), ("M10", "Temperaturwächter FBH HK2", "DI", "Anlegethermostat 50 °C", "Pumpe HK2 aus"),
- ("M11", "Pumpe HK1", "DO", "230 V Relais", "Ein/Aus"), ("M12", "Pumpe HK2", "DO", "230 V Relais", "Ein/Aus, im Kühlbetrieb gesperrt"), ("M13", "Zirkulationspumpe", "DO", "230 V Relais", "bedarfsgesteuert Taster/Zeit, max. 3 h/d"), ("M14", "Umschaltventil Heizen/TWW", "DO", "in MEH 97/6", "TWW-Vorrang"),
- ("M15", "Elektro-Heizstab Stufen", "DO", "in MEH 97/6", "unter Bivalenzpunkt, Legionellenschaltung"), ("M16", "Wärmepumpe Kommunikation", "BUS", "eBUS", "Betriebsart, Modulation, Störung"), ("M17", "Steuerbox § 14a EnWG", "DI/BUS", "EEBUS/Relais Zählerschrank", "Leistungsbegrenzung auf ≥ 4,2 kW"), ("M18", "Anlagendruck Heizung", "AI/lokal", "Manometer + Sensor MEH", "Alarm < 1,0 bar"),
+ ("M11", "Pumpe HK1", "DO", "230 V Relais", "Ein/Aus"), ("M12", "Pumpe HK2", "DO", "230 V Relais", "Ein/Aus, im Kühlbetrieb gesperrt"), ("M13", "Zirkulationspumpe", "DO", "230 V Relais", "Zeitprogramm alle 8 h + Taster, max. 3 h/d"), ("M14", "Umschaltventil Heizen/TWW", "DO", "in MEH 97/6", "TWW-Vorrang"),
+ ("M15", "Elektro-Heizstab Stufen", "DO", "in MEH 97/6", "unter −7 °C außen, wöchentliche Aufheizung 60 °C"), ("M16", "Wärmepumpe Kommunikation", "BUS", "eBUS", "Betriebsart, Modulation, Störung"), ("M17", "Steuerbox § 14a EnWG", "DI/BUS", "EEBUS/Relais Zählerschrank", "Leistungsbegrenzung auf ≥ 4,2 kW"), ("M18", "Anlagendruck Heizung", "AI/lokal", "Manometer + Sensor MEH", "Meldung < 1,0 bar, Aus < 0,5 bar"),
  ("M19", "Raumregler EG (7 Zonen)", "AI/DO", "Raumthermostate, Stellantriebe HKV-EG", "Umschaltung Heizen/Kühlen, Bad/WC im Kühlen zu"), ("M20", "Raumregler KG (4 Zonen)", "AI/DO", "Raumthermostate, Stellantriebe HKV-KG", "nur Heizen"), ("M21", "Lüftungsgerät", "BUS", "ComfoControl/0–10 V", "Stufen FL/RL/NL/IL"), ("M22", "Hebeanlage Sammelstörung", "DI", "potentialfreier Kontakt", "Alarm optisch/akustisch Diele"),
  ("M23", "Leckagemelder Technik/HAR", "DI", "Bodensensor", "Alarm"), ("M24", "Wärmemenge/Strom WP", "BUS", "intern WP + Zähler", "Effizienzanzeige"), ("M25", "Raffstores Süd/West", "DO", "Rohrmotoren über Zentrale", "Schließen ab 150 W/m² oder 24 °C Raumtemperatur")]
 if __name__ == "__main__":

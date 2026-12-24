@@ -7,7 +7,8 @@ from .trinkwasser import TT, ZIRK
 from .abwasser import TA, HEB
 from .lueftung import LT, LN, LS, UEB, spalt
 from .elektro import SK, DP, PVM, PV
-from .ausstattung import achsbezug
+from .ausstattung import achsbezug, lage
+from .netz import BA1
 from .koordination import rinnen_boxen
 X = 432
 GN = {"H": "Heizung", "T": "Trinkwasser", "A": "Entwässerung", "L": "Lüftung", "E": "Elektro/MSR", "K": "Kälte"}
@@ -59,12 +60,13 @@ def leitung(f, l, g, grau=False, label=True, fett=False):
         if H:
             a, b = max(H, key=lambda s: math.dist(s[0][:2], s[1][:2])); extra = f"  RA +{hoehe(a[2], g)}" if abs(a[2]-b[2]) < .004 else f"  RA +{hoehe(a[2], g)}→+{hoehe(b[2], g)}"
             if hoehe(a[2], g).startswith("-"): extra = extra.replace("+-", "−")
+            if math.dist(a[:2], b[:2]) > .25: extra += f"  [{lage(x=a[0])}]" if abs(a[0]-b[0]) < .006 else f"  [{lage(y=a[1])}]" if abs(a[1]-b[1]) < .006 else ""
             if l.gw == "A" and l.sys == "SW" and abs(a[2]-b[2]) > .001: extra += f"  J {z_(abs(a[2]-b[2])/math.dist(a[:2], b[:2])*100, 1)} %"
         an = [((a[0]+b[0])/2, (a[1]+b[1])/2) for a, b in H] or [(V[0][0], V[0][1])] if (H or V) else None
         if an: f.notiz(an, t+extra, 1.7, farbe, parallel=[p for p in par if math.dist(*p) > .5], prio=4)
         for x, y, lo, hi, auf in V:
             z = ("↑" if auf else "↓") if False else ""
-            hz = f"{'steigt' if auf else 'fällt'} +{hoehe(lo, g)} … +{hoehe(hi, g)}".replace("+-", "−"); f.notiz([(x, y)], f"{l.id} {hz}", 1.5, farbe, prio=6)
+            hz = f"{'steigt' if auf else 'fällt'} +{hoehe(lo, g)} … +{hoehe(hi, g)}".replace("+-", "−"); f.notiz([(x, y)], f"{l.id} {hz} [{lage(x, y)}]", 1.5, farbe, prio=6)
 def geraete(f, g, gws, text=True, wart=True):
     for G in GERAETE:
         if G.gw not in gws or (G.box[2] < -.2) != (g == "KG"): continue
@@ -96,7 +98,7 @@ for i, t in LT.items(): WERT[i] = f"{z_(t['v'], 0)} m³/h; {z_(t['w'])} m/s"
 def tab_arm(b, x, y, gw, g):
     t = [["Pos.", "Armatur", "DN/Typ", "Leitung", f"Höhe ü. OKFF {g}", "Bemerkung"]]+[[a["pos"], a["name"], a["dn"], a["l"], hoehe(a["p"][2], g), a["bem"]] for a in ARM if a["gw"] == gw and im_geschoss(a["p"][2], g)]
     return b.p.tabelle(x, y, [12, 50, 22, 17, 25, 74], t, 1.7, "Armaturen") if len(t) > 1 else y
-ALLG_T = ["Höhen: RA = Rohrachse in m über OKFF des dargestellten Geschosses (OKFF EG ±0,00; OKFF KG −2,975). UK Rohdecke KG = +2,595 über OKFF KG.", "Steigpunkte: Kreis mit Schrägstrich, Angabe Unter-/Oberkante des Steigabschnitts.", "Durchbrüche siehe D-101 bis D-103, Koordination X-101 bis X-103, Befestigung M-101/M-102."]
+ALLG_T = ["Höhen: RA = Rohrachse in m über OKFF des dargestellten Geschosses (OKFF EG ±0,00; OKFF KG −2,975). UK Rohdecke KG = +2,595 über OKFF KG.", "Lagemaße der Rohrachsen zu den Gebäudeachsen (Rohbau): [B+1,23] = 1,23 m nördlich Achse B, [4−0,35] = 0,35 m westlich Achse 4; alle Knickpunkte in listen/Trassenpunkte.xlsx.", "Steigpunkte: Kreis mit Schrägstrich, Angabe Unter-/Oberkante des Steigabschnitts.", "Durchbrüche siehe D-101 bis D-103, Koordination X-101 bis X-103, Befestigung M-101/M-102."]
 def basis(nr, titel, g, gw, fmt="A1"):
     b = Blatt(nr, titel, fmt, "1:50/1:20" if nr in ("H-101", "T-101", "S-101", "L-101", "D-103") else "1:50", GN[gw]); f = b.feld(24, 175, 400, 330, 50, -2.6, -2.6); grund(f, g, "tga"); stempel(f, g, kurz=True); achsen(f, g, 1.6); f.kette([a[1] for a in ACHSEN_X], "x", D+1.25); f.kette([a[1] for a in ACHSEN_Y], "y", -1.25); return b, f
 def ende(b, hin, leg):
@@ -141,7 +143,7 @@ def fbh(g):
     y = b.p.tabelle(X, b.h-45, [11, 32, 10, 11, 13, 11, 12, 12, 13, 9, 12, 12, 15, 15, 13], t, 1.7, "Heizkreise: Auslegung DIN EN 1264 und Einstellwerte (hydraulischer Abgleich)")
     if g == "EG":
         t = [["Kreis", "Raum", "q Kühlen W/m²", "Φ W", "σ K", "θF °C"]]+[[c["k"]["id"], c["k"]["r"].nr, z_(c["q"], 1), z_(c["phi"], 0), z_(c["sig"], 1), z_(c["tf"], 1)] for c in KK]; y = b.p.tabelle(X, y-6, [14, 14, 28, 16, 14, 16], t, 1.7, "Kühlbetrieb Vorlauf 18 °C, Raum 26 °C")
-    t = [["Schicht (von oben)", "Dicke mm"], ["Bodenbelag (Rλ,B ≤ 0,10 m²K/W Parkett, 0,01 Fliese)", "10 … 14"], ["Zementestrich CT-F4 mit Heizrohr 16x2 PE-Xa, Rohrüberdeckung ≥ 45 mm", "66 … 70"], ["Klettsystemplatte EPS DES 035 sm", "30"], ["EPS DEO 035 (Installationsebene, bündig ausgeglichen)", "50"], ["Rohdecke / Bodenplatte", "220 / 250"]]; b.p.tabelle(26, 165, [120, 26], t, 1.8, "Bodenaufbau 160 mm")
+    t = [["Schicht (von oben)", "Dicke mm"], ["Bodenbelag (Rλ,B ≤ 0,10 m²K/W Parkett, 0,01 Fliese)", "10 … 14"], ["Zementestrich CT-F4 mit Heizrohr 16x2 PE-Xa, Rohrüberdeckung ≥ 45 mm", "66 … 70"], ["Klettsystemplatte EPS DES 035 sm", "30"]]+([["EPS DEO 035 dm (Ausgleich bündig)", "50"], ["Rohdecke", "220"]] if g == "EG" else [["EPS DEO 035 dm, 2 x 60, Installationsebene DN 50/DN 70, hohlraumfrei verfüllt", "120"], ["Abdichtung G200 S4 Al auf Bodenplatte", "4 / 250"], ["K02, K07 ohne Heizkreise: DEO 035 dh 150 statt DEO 120 + DES 30", "150"]]); b.p.tabelle(26, 165, [120, 26], t, 1.8, f"Bodenaufbau {AUFBAU[g]*1000:.0f} mm")
     t = [["Schritt", "Funktionsheizen Zementestrich (DIN EN 1264-4) – Beginn frühestens 21 Tage nach Einbau"], ["1", "Vorlauf 25 °C über 3 Tage halten"], ["2", "Auslegungsvorlauf 32 °C über 4 Tage halten, ohne Nachtabsenkung"], ["3", "Estrichfeuchte vor Belag mit CM-Messung nachweisen (Fliese/Parkett je Belagshersteller)"], ["4", "Protokoll P-04 führen"]]; b.p.tabelle(185, 165, [14, 130], t, 1.8, "Funktionsheizen")
     return ende(b, ["Rohr PE-Xa 16x2 sauerstoffdicht, Uponor Klett; Verlegung schneckenförmig, Mindestbiegeradius 5 da.", "Zuleitungen im Flur gelten als Heizfläche; keine ungekürzten Rohrverbindungen im Estrich.", "Bewegungsfugen (magenta) in Türdurchgängen, Rohre dort mit 30 cm Schutzrohr.", "Druckprobe mit Wasser 6 bar, Protokoll P-02, Druck beim Estricheinbau halten."], [("L", "L-HV", "Vorlauf"), ("L", "L-HR", "Rücklauf (durchgezogen dargestellt)"), ("L", "T-DB", "Bewegungsfuge mit Schutzrohr"), ("S", "- -", "Kreisgrenze (grün gestrichelt)")])
 def laenge_teil(p):
@@ -184,14 +186,14 @@ def trinkwasser(g):
         for l in ls: leitung(q, l, g)
         armaturen(q, g, "T")
     zoom(b, f, g, inhalt, (8.2, 6.45, 14.6, 9.95), 166); y = tab_leitung(b, X, b.h-45, ls, g, "VS; w"); y = tab_arm(b, X, y-5, "T", g); tab_san(b, 26, 165, g)
-    return ende(b, ["Mehrschichtverbundrohr Viega Raxofix; Dämmung PWC 13 mm (≥ 9 mm), PWH/PWH-C 100 % nach GModG Anlage (λ 0,035).", "Stagnation: WC am Ende der Kaltwasserleitung; Spülung der Außenzapfstelle mindestens alle 7 Tage oder Absperrung/Entleerung.", "PWC nicht über PWH anordnen; parallele Führung mit ≥ 50 mm Abstand Rohr-Rohr, getrennt gedämmt.", "Ausstoßzeit PWH ≤ 55 °C nach 30 s; Speicher ≥ 50 °C, wöchentliche Aufheizung ≥ 60 °C."], lg("PWC", "PWH", "PWH-C")+[("L", "T-GERAET", "Gerät"), ("L", "T-WARTUNG", "Wartungsfläche"), ("S", "x", "Kugelhahn (Doppelkeil)")])
+    return ende(b, ["Mehrschichtverbundrohr Viega Raxofix; Dämmung PWC 13 mm (≥ 9 mm), PWH/PWH-C 100 % nach GModG Anlage (λ 0,035).", "Stagnation: WC am Ende der Kaltwasserleitung; Spülung der Außenzapfstelle mindestens alle 7 Tage oder Absperrung/Entleerung.", "PWC möglichst nicht über PWH anordnen (Ausnahme Küchenvorwand C6 über W5, beide gedämmt); parallele Führung mit ≥ 50 mm Abstand Rohr-Rohr, getrennt gedämmt.", "PWH an der Entnahme ≥ 50 °C bei Speicher 55 °C, Regelung 50 bis 55 °C, Aufheizung "+SOLL["aufheiz"]+"."], lg("PWC", "PWH", "PWH-C")+[("L", "T-GERAET", "Gerät"), ("L", "T-WARTUNG", "Wartungsfläche"), ("S", "x", "Kugelhahn (Doppelkeil)")])
 def entwaesserung(g):
     b, f = basis("S-101" if g == "KG" else "S-102", f"Entwässerung {'Kellergeschoss' if g == 'KG' else 'Erdgeschoss'}", g, "A"); ls = [l for l in LEITUNGEN if l.gw == "A" and any(clip(l, g))]; 
     def inhalt(q):
         geraete(q, g, ("A",)); objekte(q, g, "sw")
         for l in ls: leitung(q, l, g)
         armaturen(q, g, "A")
-        if g == "KG": q.kreis(9.20, 7.60, .075, "L-SW", lt=""); q.notiz([(9.2, 7.6)], ["BA1 Bodenablauf DN 50", "mit Geruchsverschluss, OK −2,975"], 1.8, LY["L-SW"][0])
+        if g == "KG": q.kreis(*BA1, .075, "L-SW", lt=""); q.notiz([BA1], ["BA1 Bodenablauf DN 50", "mit Geruchsverschluss, OK −2,975"], 1.8, LY["L-SW"][0])
     zoom(b, f, g, inhalt, (8.8, 4.6, 15.3, 8.9), 166)
     if g == "KG":
         from .abwasser import ERDLTG
@@ -199,8 +201,8 @@ def entwaesserung(g):
             q = [c for c in p if c[1] < 11.6][:2]; e = (q[0][0], 11.2); f.linie([q[0][:2], e], "L-"+sy, lt=""); f.notiz([(q[0][0], 10.9)], f"{n} {dm}", 1.8, LY["L-"+sy][0])
     y = tab_leitung(b, X, b.h-45, ls, g, "Q; ΣDU"); y = tab_arm(b, X, y-5, "A", g); y = tab_san(b, 26, 165, g)
     if g == "KG":
-        t = [["Hebeanlage A01 – Jung Pumpen compli 300 E", "Wert"], ["Schmutzwasserzufluss Qww (K = 0,5)", f"{z_(HEB['q'])} l/s"], ["Geodätische Förderhöhe bis Schleife", f"{z_(HEB['hg'])} m"], ["Rohr- und Einzelverluste", f"{z_(HEB['hv'])} m"], ["Betriebspunkt", f"{z_(HEB['Q'], 1)} m³/h bei {z_(HEB['H'])} m"], ["Geschwindigkeit DN 80", f"{z_(HEB['w'])} m/s (0,7 … 2,3)"], ["Sohle Rückstauschleife", f"{kote(HEB['sohle'])} > RSE {kote(RSE)}"], ["Druckleitungsinhalt", f"{z_(HEB['inh'], 0)} l < Schaltvolumen/Behälter 50 l"]]; b.p.tabelle(240, 165, [88, 60], t, 1.8)
-    return ende(b, ["Liegende Leitungen: Mindestgefälle unbelüftet 1,0 %, belüftete Sammelleitung 1,0 %, h/d ≤ 0,5.", "Rückstauebene = OK Straße −0,65. Alle Ablaufstellen im KG entwässern über Hebeanlage DIN EN 12050-1.", "Schalldämmendes Rohr Wavin SiTech+; Körperschallentkopplung aller Schellen; Reinigungsöffnungen frei zugänglich.", "Fettfreie Nutzung der Küchenleitung; Umlenkungen im Fallbereich mit 2 x 45°."], lg("SW", "SWD", "ENT")+[("L", "T-GERAET", "Gerät"), ("L", "T-WARTUNG", "Wartungsfläche")])
+        t = [["Hebeanlage A01 – Jung Pumpen compli 300 E", "Wert"], ["Schmutzwasserzufluss Qww (K = 0,5)", f"{z_(HEB['q'])} l/s"], ["Geodätische Förderhöhe bis Schleife", f"{z_(HEB['hg'])} m"], ["Rohr- und Einzelverluste", f"{z_(HEB['hv'])} m"], ["Betriebspunkt", f"{z_(HEB['Q'], 1)} m³/h bei {z_(HEB['H'])} m"], ["Geschwindigkeit DN 80", f"{z_(HEB['w'])} m/s (0,7 … 2,3)"], ["Sohle Rückstauschleife", f"{kote(HEB['sohle'])} > RSE {kote(RSE)}"], ["Druckleitungsinhalt", f"{z_(HEB['inh'], 0)} l > Nutzvolumen ca. 30 l: Austausch je Pumpgang nicht erreicht, Nachlauf einstellen"]]; b.p.tabelle(240, 165, [88, 60], t, 1.8)
+    return ende(b, ["Liegende Leitungen: Mindestgefälle unbelüftet 1,0 %, belüftete Sammelleitung 1,0 %, h/d ≤ 0,5.", "Rückstauebene = OK Straße −0,65. Alle Ablaufstellen im KG entwässern über Hebeanlage DIN EN 12050-1.", "Schalldämmendes Rohr Wavin SiTech+; Körperschallentkopplung aller Schellen; Reinigungsöffnungen frei zugänglich.", "Fettfreie Nutzung der Küchenleitung; Umlenkungen im Fallbereich mit 2 x 45°.", "Kondensat- und Abblaseleitungen N1 bis N3 (DN 32/40) mit freiem Auslauf auf BA1; Stutzenbelegung der Hebeanlage und Grube siehe Detail A-408."], lg("SW", "SWD", "ENT", "KON")+[("L", "T-GERAET", "Gerät"), ("L", "T-WARTUNG", "Wartungsfläche")])
 def lueftung(g):
     b, f = basis("L-101" if g == "KG" else "L-102", f"Lüftung {'Kellergeschoss' if g == 'KG' else 'Erdgeschoss'}", g, "L"); ls = [l for l in LEITUNGEN if l.gw == "L" and any(clip(l, g))]; 
     def inhalt(q):
@@ -238,7 +240,7 @@ def elektro(g):
         if RAUM[raum].g == g: esym(f, a, x, y); f.notiz([(x, y)], f"{k}"+(f" +{z_(h)}" if h else ""), 1.4, (0, 60, 160), prio=5)
     if g == "KG":
         for i, c in rinnen_boxen(): f.rechteck(c[0], c[1], c[3], c[4], "T-RINNE"); 
-        f.notiz([(10, 7.95)], "Kabelrinne 100/60, RA +2,205 ü. OKFF KG", 1.8); [leitung(f, LTG[i], g) for i in ("E-ST", "E-WP")]; f.rechteck(14.7, 8.55, 14.95, 8.65, "E-INST", farbe=(0, 130, 60)); f.notiz([(14.82, 8.6)], "HES Haupterdungsschiene +0,50", 1.8, (0, 130, 60))
+        f.notiz([(10, 7.95)], "Kabelrinne 100/60, RA +2,205 ü. OKFF KG", 1.8); [leitung(f, LTG[i], g) for i in ("E-ST", "E-WP", "E-BUS")]; f.rechteck(14.7, 8.55, 14.95, 8.65, "E-INST", farbe=(0, 130, 60)); f.notiz([(14.82, 8.6)], "HES Haupterdungsschiene +0,50", 1.8, (0, 130, 60))
     if g == "EG": leitung(f, LTG["E-ST"], g)
     t = [["Kreis", "Verbraucher", "P kW", "~", "LS", "FI", "Leitung", "L m", "I A", "ΔU %"]]+[[s["nr"], s["bez"], z_(s["p"], 2), str(s["ph"]), s["ls"], s["rcd"], s["ltg"], str(s["l"]), z_(s["i"], 1), z_(s["du"])] for s in SK]; y = b.p.tabelle(X, b.h-45, [10, 66, 11, 7, 12, 40, 24, 9, 10, 11], t, 1.6, "Stromkreisliste")
     t = [["Symbol", "Bedeutung"]]
@@ -246,18 +248,18 @@ def elektro(g):
     for a, tx in SY.items(): x0 = 30+(n % 3)*75; y0 = fy-(n//3)*8; esym(b.p, a, x0, y0) if False else None; n += 1
     pf = b.feld(26, 100, 240, 62, 50, 0, 0)
     for n, (a, tx) in enumerate(SY.items()): x0 = .25+(n % 3)*4.0; y0 = 2.85-(n//3)*.5; esym(pf, a, x0, y0); pf.text(x0+.25, y0-.04, tx, 1.9, "l")
-    return ende(b, ["Installation nach DIN VDE 0100, Installationszonen DIN 18015-3; Höhen = Mitte Gerät über OKFF.", "Bad/Duschbad: Schutzbereiche 0–2 nach DIN VDE 0100-701 einhalten, zusätzlicher Potentialausgleich prüfen.", "Stromkreis-Nr. siehe E-201; TGA-/MSR-Anschlüsse siehe E-103.", "Durchdringungen der luftdichten Ebene mit luftdichten Dosen.", "Einzelbohrungen ≤ Ø 50 mm für Installationsleitungen legt das Gewerk Elektro vor Ort fest; Trassen E-ST und E-WP siehe D-101/D-103."], [("L", "E-INST", "Installationsgerät"), ("L", "T-RINNE", "Kabelrinne"), ("L", "T-GERAET", "Verteiler/Gerät"), ("L", "T-WARTUNG", "Bedien-/Wartungsfläche")])
+    return ende(b, ["Installation nach DIN VDE 0100, Installationszonen DIN 18015-3; Höhen = Mitte Gerät über OKFF.", "Bad/Duschbad: Schutzbereiche 0–2 nach DIN VDE 0100-701 einhalten, zusätzlicher Potentialausgleich prüfen.", "Stromkreis-Nr. siehe E-201; TGA-/MSR-Anschlüsse siehe E-103.", "Durchdringungen der luftdichten Ebene mit luftdichten Dosen.", "Einzelbohrungen ≤ Ø 50 mm für Installationsleitungen legt das Gewerk Elektro vor Ort fest; Trassen E-ST, E-WP und E-BUS siehe D-101/D-103."], [("L", "E-INST", "Installationsgerät"), ("L", "T-RINNE", "Kabelrinne"), ("L", "T-GERAET", "Verteiler/Gerät"), ("L", "T-WARTUNG", "Bedien-/Wartungsfläche")])
 def elektro_tga():
     b, f = basis("E-103", "Elektro/MSR für TGA und Potentialausgleich Kellergeschoss", "KG", "E"); geraete(f, "KG", ("E",), wart=False); geraete(f, "KG", ("H", "T", "L", "A"), text=False, wart=False)
     for i, c in rinnen_boxen(): f.rechteck(c[0], c[1], c[3], c[4], "T-RINNE")
-    z = [("F1", "WP Außeneinheit", [(15.0, 9.3), (15.0, 10.82)]), ("F2", "MEH", [(11.2, 7.95), (11.2, 9.39)]), ("F3", "MSR-Verteiler", [(10.4, 7.95), (10.4, 6.55)]), ("F4", "Lüftungsgerät", [(7.6, 7.95), (7.6, 9.75), (7.0, 9.75)]), ("F5", "Hebeanlage", [(12.06, 7.95), (12.24, 7.95), (12.24, 7.6)]), ("F6", "Alarmgerät", [(12.06, 8.05), (12.24, 8.05), (12.24, 7.85)]), ("F27", "Wechselrichter", [(14.99, 8.3), (13.3, 8.3), (13.3, 7.4)]), ("RI", "Rinne – Zählerschrank", [(13.6, 8.65), (14.99, 8.65)])]
+    z = [("F1", "WP Außeneinheit", [(15.0, 9.3), (15.0, 10.82)]), ("eBUS", "Regler – WP", [(14.8, 9.3), (14.8, 10.68)]), ("F2", "MEH", [(11.2, 7.95), (11.2, 9.39)]), ("F3", "MSR-Verteiler", [(10.4, 7.95), (10.4, 6.55)]), ("F4", "Lüftungsgerät", [(7.6, 7.95), (7.6, 9.75), (7.0, 9.75)]), ("F5", "Hebeanlage", [(12.06, 7.95), (12.24, 7.95), (12.24, 7.6)]), ("F6", "Alarmgerät", [(12.06, 8.05), (12.24, 8.05), (12.24, 7.85)]), ("F27", "Wechselrichter", [(14.99, 8.3), (13.3, 8.3), (13.3, 7.4)]), ("RI", "Rinne – Zählerschrank", [(13.6, 8.65), (14.99, 8.65)])]
     for n, t, p in z: f.linie(p, "E-INST"); f.kreis(*p[-1], .05, "E-INST", fill=(0, 60, 160)); f.notiz([p[-1], p[-2]], f"{n} {t}", 1.7, (0, 60, 160))
     G = (0, 130, 60); hes = (14.82, 8.6); f.rechteck(14.7, 8.55, 14.95, 8.65, "E-INST", farbe=G); f.notiz([hes], "HES Haupterdungsschiene", 1.9, G)
-    for n, x, y in (("PA Wasser (nach HWS)", 14.2, 9.62), ("PA Heizung", 11.55, 9.55), ("PA Lüftung", 7.0, 9.3), ("PA Erder (Anschlussfahne)", 15.1, 9.2), ("PA PV-Gestell/WR", 13.2, 7.3), ("PA Bewehrung", 15.1, 7.6)): f.linie([hes, (hes[0], y), (x, y)], "E-INST", .25, G, "D"); f.kreis(x, y, .05, "E-INST", farbe=G); f.notiz([(x, y)], n+" 1x6 mm²" if "Erder" not in n else n+" 1x16 mm²", 1.7, G)
-    for n, x, y in (("M02", 10.4, 9.35), ("M03", 9.35, 9.1), ("M04", 9.85, 8.9), ("M05", 10.51, 8.7), ("M18", 11.2, 9.5), ("M23", 9.4, 7.7), ("M23", 14.4, 9.3), ("M22", 12.2, 7.4), ("M01", 9.0, 10.3)): f.kreis(x, y, .07, "T-DB", fill=(255, 255, 255)); f.notiz([(x, y)], n, 1.8, (200, 0, 160))
+    for n, x, y in (("PA Wasser (nach HWS)", 14.2, 9.62), ("PA Heizung", 11.55, 9.55), ("PA Lüftung", 7.0, 9.3), ("PA Erder (Anschlussfahne)", 15.1, 9.2), ("PA PV-Gestell/WR", 13.2, 7.3), ("PA Bewehrung", 15.1, 7.6)): f.linie([hes, (hes[0], y), (x, y)], "E-INST", .25, G, "D"); f.kreis(x, y, .05, "E-INST", farbe=G); f.notiz([(x, y)], n+" 1x6 mm²" if "Erder" not in n and "PV" not in n else n+" 1x16 mm²", 1.7, G)
+    for n, x, y in (("M02", 10.4, 9.35), ("M03", 9.35, 9.1), ("M04", 9.85, 8.9), ("M05", 10.51, 8.7), ("M18", 11.2, 9.5), ("M23", 8.95, 8.85), ("M23", 14.4, 9.3), ("M22", 12.2, 7.4), ("M01", 9.0, 10.3)): f.kreis(x, y, .07, "T-DB", fill=(255, 255, 255)); f.notiz([(x, y)], n, 1.8, (200, 0, 160))
     t = [["Nr.", "Datenpunkt", "Art", "Ort / Gerät", "Funktion"]]+[list(d) for d in DP]; y = b.p.tabelle(X, b.h-45, [10, 52, 17, 55, 66], t, 1.6, "Datenpunktliste"); 
     t = [["Kreis", "Verbraucher", "P kW", "LS", "FI", "Leitung", "L m", "I A", "ΔU %"]]+[[s["nr"], s["bez"], z_(s["p"], 2), s["ls"], s["rcd"], s["ltg"], str(s["l"]), z_(s["i"], 1), z_(s["du"])] for s in SK if s["gw"] in ("TGA", "PV")]; b.p.tabelle(26, 165, [10, 78, 12, 12, 42, 24, 9, 10, 11], t, 1.7, "Anschlusswerte TGA")
-    return ende(b, ["Fühlerleitungen J-Y(St)Y 2x2x0,8, getrennt von Leistungskabeln in der Rinne (Trennsteg).", "Steuerbare Verbrauchseinrichtung § 14a EnWG: Wärmepumpe mit E-Heizung; Steuerbox-Platz im Zählerschrank.", "Potentialausgleich DIN VDE 0100-540; Edelstahl- und Pressfittingsysteme durchgängig anschließen.", "Wärmepumpe: Zuleitung im Erdreich in Leerrohr DN 50, Warnband."], [("L", "E-INST", "Leistungs-/Steuerkabel"), ("L", "T-RINNE", "Kabelrinne 100/60"), ("L", "T-DB", "Datenpunkt M.."), ("L", "T-GERAET", "Gerät")])
+    return ende(b, ["Fühlerleitungen J-Y(St)Y 2x2x0,8, getrennt von Leistungskabeln in der Rinne (Trennsteg).", "Steuerbare Verbrauchseinrichtungen § 14a EnWG: Wärmepumpe mit E-Heizung, Batteriespeicher (Netzbezug) und vorgerüstete Wallbox; Steuerbox-Platz im Zählerschrank.", "Potentialausgleich DIN VDE 0100-540; Edelstahl- und Pressfittingsysteme durchgängig anschließen.", "Wärmepumpe: Leistungs- und eBUS-Leitung in je einem Leerrohr DN 50, Warnband; beide Leerrohre nach dem Kabelzug innen und außen gasdicht verschließen (R290 ist schwerer als Luft)."], [("L", "E-INST", "Leistungs-/Steuerkabel"), ("L", "T-RINNE", "Kabelrinne 100/60"), ("L", "T-DB", "Datenpunkt M.."), ("L", "T-GERAET", "Gerät")])
 def alle():
     return [x(g) for x in (heizung, fbh, kaelte, trinkwasser, entwaesserung, lueftung, elektro) for g in ("KG", "EG")]+[elektro_tga()]
 if __name__ == "__main__":

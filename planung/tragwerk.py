@@ -2,7 +2,7 @@
 import math
 from .haus import *
 from .basis import f
-GG, GQ = 1.35, 1.50; FCK, FYK = 25., 500.; FCD, FYD = .85*FCK/1.5, FYK/1.15
+H_KG_ = round(UKD["KG"]-OKRD["KG"], 3); GG, GQ = 1.35, 1.50; FCK, FYK = 25., 500.; FCD, FYD = .85*FCK/1.5, FYK/1.15
 sk = max(.19+.91*((57+140)/760)**2, .65); SCHNEE = .8*sk
 def biegung(m, d):
     """m in kNm/m, d in m → a_s cm²/m, x/d"""
@@ -19,7 +19,7 @@ def wand():
     ew, eg = PL[2], PL[0]; o = []
     b = (4.873+4.82)/2
     n_dach = 1.25*(PL[2]["ed"])*b; n_eg = GG*.175*20*2.76; o.append(("IW1 EG (17,5 cm KS 20-2,0/DM)", n_dach+n_eg, .175, 2.76))
-    n_kg = o[0][1]+1.25*PL[0]["ed"]*b+GG*.175*20*2.755; o.append(("IW1 KG (17,5 cm KS 20-2,0/DM)", n_kg, .175, 2.755))
+    n_kg = o[0][1]+1.25*PL[0]["ed"]*b+GG*.175*20*H_KG_; o.append(("IW1 KG (17,5 cm KS 20-2,0/DM)", n_kg, .175, H_KG_))
     n_aw = PL[2]["ed"]*.45*4.873+n_eg+GG*1.0; o.append(("Außenwand EG Süd (17,5 cm KS 20-2,0/DM)", n_aw, .175, 2.76))
     r = []
     for n, N, t, h in o:
@@ -29,7 +29,7 @@ def wand():
 WD = wand()
 def gruendung():
     gk = (PL[0]["g"]+PL[2]["g"]+.25*25+1.5+.3)*1.0; q = 1.5+SCHNEE
-    fl = gk + (2*(W+D)*(.25*25*2.755+.175*20*2.76)+W*(.175*20*5.5))/(W*D)+q
+    fl = gk + (2*(W+D)*(.25*25*H_KG_+.175*20*2.76)+W*(.175*20*5.5))/(W*D)+q
     # Streifen unter IW1: Lastausbreitung 45° über Platte
     n = WD[1]["N"]/1.38; b = .175+2*.25+2*.12; return dict(flaechig=fl, n=n, b=b, sigma=n/b+.25*25, aushub=(GOK-UK_AUSH)*18, sigma_zul=220)
 GR = gruendung()

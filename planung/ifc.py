@@ -120,7 +120,7 @@ def architektur():
     CV("Gefälledämmung Dach (i. M.)", box(.175, .175, W-.175, D-.175), OK_DD, .22, "DA", "INSULATION", "PIR 023, i. M. 22 cm", (245, 225, 160)); CV("Dachabdichtung", box(.175, .175, W-.175, D-.175), OK_DD+.22, .01, "DA", "MEMBRANE", "Bitumenbahnen 2-lagig", (60, 60, 60))
     for r in RAEUME:
         P = r.fertig.difference(DECKENLOCH) if r.nr == "E03" else r.fertig
-        for n, z, h, mt in (("Dämmung", 0, .08, "EPS DEO/DES 035"), ("Estrich", .08, .14-.08+.006, "Zementestrich CT-F4"), ("Belag", .146, .014, r.belag)): CV(f"{n} {r.nr}", P, OKRD[r.g]+z, h, r.g, "FLOORING", mt, (210, 200, 190))
+        for n, z, h, mt in (("Dämmung", 0, AUFBAU[r.g]-.08, "EPS DEO/DES 035"), ("Estrich", AUFBAU[r.g]-.08, .066, "Zementestrich CT-F4"), ("Belag", AUFBAU[r.g]-.014, .014, r.belag)): CV(f"{n} {r.nr}", P, OKRD[r.g]+z, h, r.g, "FLOORING", mt, (210, 200, 190))
         e = m.el("IfcSpace", r.nr, m.prisma(r.fertig, OKFF[r.g], r.lh, ST[r.g]), r.g, typ="INTERNAL", LongName=r.name, rgb=(200, 220, 255), trans=.8, ps={"Pset_SpaceCommon": {"Reference": r.nr, "IsExternal": False}, "EFH_Raum": {"DIN277": r.nutz, "Norm_Innentemperatur_C": r.ti, "Belag": r.belag, "Zuluft_m3h": r.zul, "Abluft_m3h": r.abl}})
         m.menge(e, "Qto_SpaceBaseQuantities", {"NetFloorArea": ("Area", r.nrf), "NetVolume": ("Volume", r.vol), "Height": ("Length", r.lh)}); m.f.createIfcRelAggregates(m.g(("SP", r.nr)), m.oh, None, None, m.st[r.g], [e])
     # Treppe

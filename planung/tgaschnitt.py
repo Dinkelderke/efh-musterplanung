@@ -2,6 +2,7 @@
 from .grundriss import *
 from .netz import *
 from .armaturen import ARM
+from .ausstattung import lage, ACHSEN_X, ACHSEN_Y
 from .koordination import DB, DECKEN, rinnen_boxen
 BL = {"N": ("y", 1, 1), "S": ("y", -1, -1), "O": ("x", 1, -1), "W": ("x", -1, 1)}     # Blick: Ebene normal zu, Tiefenrichtung, Vorzeichen u
 class Schnitt:
@@ -32,7 +33,7 @@ class Schnitt:
                 if c[0] < s.s < c[1]: p = p.difference(s.rect(c[2], z0-1, c[3], z1+1))
             if k == "BP":
                 q = GRUBE; c = (q["y0"], q["y1"], q["x0"], q["x1"]) if s.n == "y" else (q["x0"], q["x1"], q["y0"], q["y1"])
-                if c[0] < s.s < c[1]: p = p.union(s.rect(c[2]-.25, z0-.3, c[3]+.25, z0)).difference(s.rect(c[2], OKRD["KG"]-.3, c[3], OKRD["KG"]+1))
+                if c[0] < s.s < c[1]: p = p.union(s.rect(c[2]-.25, z0-GRUBE["t"], c[3]+.25, z0)).difference(s.rect(c[2], OKRD["KG"]-GRUBE["t"], c[3], OKRD["KG"]+1))
             for d in DB:
                 if d["wo"] == "D" and d["bt"] == k:
                     c, h, m, b = (d["y"], d["h"], d["x"], d["b"]) if s.n == "y" else (d["x"], d["b"], d["y"], d["h"])
@@ -41,7 +42,7 @@ class Schnitt:
         ksu = unary_union(ks) if ks else Polygon(); stb = unary_union(W_)
         if fb:
             for g in ("KG", "EG"):
-                z = OKFF[g]; r = s.rect(AWD[g], z-.16, U_-AWD[g], z).difference(unary_union([ksu.buffer(.002), stb.buffer(.0005)]))
+                z = OKFF[g]; r = s.rect(AWD[g], z-AUFBAU[g], U_-AWD[g], z).difference(unary_union([ksu.buffer(.002), stb.buffer(.0005)]))
                 if g == "KG" and ((GRUBE["y0"] < s.s < GRUBE["y1"]) if s.n == "y" else (GRUBE["x0"] < s.s < GRUBE["x1"])): r = r.difference(s.rect(*((GRUBE["x0"], -4, GRUBE["x1"], 0) if s.n == "y" else (GRUBE["y0"], -4, GRUBE["y1"], 0))))
                 b = DECKENLOCH.bounds; c = (b[1], b[3], b[0], b[2]) if s.n == "y" else (b[0], b[2], b[1], b[3])
                 if g == "EG" and c[0] < s.s < c[1]: r = r.difference(s.rect(c[2], -1, c[3], 1))
@@ -92,7 +93,7 @@ class Schnitt:
         if text:
             for i, v in lab.items():
                 l = LTG[i]; d, A_, B, p, q = max(v, key=lambda x: x[0]); t = f"{i}  {DIM[l.dim][2]}" if text > 1 else i
-                if z: t += f"  RA {kote(p[2]) if d < .02 or abs(p[2]-q[2]) < .01 else kote(min(p[2], q[2]))+'…'+kote(max(p[2], q[2]))}"
+                if z: t += (f"  RA {kote(p[2])}/{kote(p[2]-OKFF['KG'])}" if d < .02 or abs(p[2]-q[2]) < .01 else f"  RA {kote(min(p[2], q[2]))}…{kote(max(p[2], q[2]))}")+("  ["+(lage(x=p[0]) if s.n == 'y' else lage(y=p[1]))+"]" if d < .02 or abs(A_[0]-B[0]) < .01 else "")
                 f.notiz([((x[1][0]+x[2][0])/2, (x[1][1]+x[2][1])/2) for x in v], t, 1.8, LY["L-"+l.sys][0], parallel=[(x[1], x[2]) for x in sorted(v, key=lambda x: -x[0]) if x[0] > .3])
     def armaturen(s, gws="HTA"):
         f = s.f

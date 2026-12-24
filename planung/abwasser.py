@@ -2,10 +2,10 @@
 import math
 import numpy as np
 from .netz import *
-DU = {"Dusche EG": .8, "WC Bad": 2.0, "WC EG": 2.0, "Waschtisch EG": .5, "Handwaschbecken": .5, "Badewanne": .8, "Spüle": .8, "Geschirrspüler": .8,
+DU = {"Dusche EG": .8, "WC Bad": 2.0, "WC EG": 2.0, "Waschtisch EG Süd": .5, "Waschtisch EG Nord": .5, "Handwaschbecken": .5, "Badewanne": .8, "Spüle": .8, "Geschirrspüler": .8,
       "Dusche KG": .8, "WC KG": 2.0, "Waschtisch KG": .5, "Waschmaschine": .8, "Ausguss": .8, "Bodenablauf Technik": .8}
-AN = {"S2": ["Dusche EG"], "S3": ["WC Bad"], "S4": ["WC EG"], "S5": ["Waschtisch EG", "Handwaschbecken"], "S10": ["Handwaschbecken"], "S6": ["Badewanne"], "S8a": ["Spüle", "Geschirrspüler"], "S8": ["Spüle", "Geschirrspüler"],
-      "G1": ["WC KG", "Waschtisch KG"], "G6": ["Waschtisch KG"], "G2": ["Dusche KG"], "G3": ["Ausguss"], "G4": ["Waschmaschine"], "G5": ["Bodenablauf Technik"]}
+AN = {"S2": ["Dusche EG"], "S3": ["WC Bad"], "S4": ["WC EG"], "S5": ["Waschtisch EG Süd", "Waschtisch EG Nord", "Handwaschbecken"], "S11": ["Waschtisch EG Süd"], "S12": ["Waschtisch EG Nord"], "S10": ["Handwaschbecken"], "S6": ["Badewanne"], "S8a": ["Spüle", "Geschirrspüler"], "S8": ["Spüle", "Geschirrspüler"],
+      "G1": ["WC KG", "Waschtisch KG"], "G6": ["Waschtisch KG"], "G2": ["Dusche KG"], "G3": ["Ausguss"], "G4": ["Waschmaschine"], "G5": ["Bodenablauf Technik"], "G7": ["Ausguss", "Waschmaschine", "Bodenablauf Technik"]}
 KB = .5
 def qww(l): 
     s = sum(DU[x] for x in l); return max(KB*math.sqrt(s), max(DU[x] for x in l)), s
@@ -26,7 +26,7 @@ def gefaelle(l):
     """kleinstes Gefälle der liegenden Abschnitte (Neigung < 45°)"""
     g = [abs(b[2]-a[2])/math.dist(a[:2], b[:2]) for a, b in zip(l.pts, l.pts[1:]) if math.dist(a[:2], b[:2]) > .05 and abs(b[2]-a[2]) < math.dist(a[:2], b[:2])]
     return min(g) if g else None
-ALLE_S1 = ["Dusche EG", "WC Bad", "WC EG", "Handwaschbecken", "Waschtisch EG", "Badewanne"]
+ALLE_S1 = ["Dusche EG", "WC Bad", "WC EG", "Handwaschbecken", "Waschtisch EG Süd", "Waschtisch EG Nord", "Badewanne"]
 KGL = ["Dusche KG", "WC KG", "Waschtisch KG", "Waschmaschine", "Ausguss", "Bodenablauf Technik"]
 # --- Hebeanlage Jung compli 300 E [A1]
 PK = ([15, 19, 22, 24, 28, 29, 30], [7, 6, 5, 4, 3, 2, 1])      # Q m³/h, H m
@@ -44,9 +44,9 @@ def heb():
     return dict(q=q, sdu=s, hg=hg, hv=hv(m), H=hg+hv(m), Q=m, w=w, L=d.L, inh=math.pi*d.di**2/4*d.L*1000, bog=d.boegen, zmax=zmax, sohle=zmax-d.di/2)
 from .hydraulik_basis import lam_col
 def _l(w, d): return lam_col(w, d, .1e-3, 1.31e-6)
-GRUBE_Z = -3.435
+GRUBE_Z = OKRD["KG"]-GRUBE["t"]
 # Unbelüftete Anschlussleitungen DIN EN 12056-2 Tab. 4/5, System I (Sekundärquelle, am Original zu prüfen): Nennweite → max. Q_ww l/s; L ≤ 4 m, Höhenunterschied ≤ 1 m, höchstens 3 Bögen 90°, J ≥ 1 %
-QUNB = {"DN 50": .80, "DN 70": 1.50, "DN 90": 2.25, "DN 100": 2.50}; UNB = ("S2", "S3", "S4", "S5", "S10", "S6", "G2", "G3", "G4", "G5", "G6")
+QUNB = {"DN 50": .80, "DN 70": 1.50, "DN 90": 2.25, "DN 100": 2.50}; UNB = ("S2", "S3", "S4", "S5", "S10", "S11", "S12", "S6", "G2", "G3", "G4", "G5", "G6", "G7")
 def unbelueftet(i):
     l = LTG[i]; q = qww(AN[i])[0]; dz = l.pts[0][2]-l.pts[-1][2]; bog = sum(math.degrees(math.acos(max(-1, min(1, sum((y-x)*(w-v) for x, y, v, w in zip(a, b, b, c))/math.dist(a, b)/math.dist(b, c))))) for a, b, c in zip(l.pts, l.pts[1:], l.pts[2:]))/90
     return dict(q=q, qmax=QUNB[DIM[l.dim][2]], L=l.L, dz=dz, bog=bog, J=gefaelle(l))
