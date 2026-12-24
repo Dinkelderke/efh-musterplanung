@@ -88,13 +88,13 @@ def ansichten_blatt(nr, titel, g, gr, sichten, ids, extra=None):
         for r, k, pos in extra or (): f.kette(pos, r, k, 2.0)
         if nr == "B-102":
             for q0, q1, q2, tx in ((5.6, 8.0, .60, "Unterschränke"), (8.0, 9.015, .60, "Hochschränke")): f.rechteck(.19, q0, .19+q2, q1, "A-MOEBEL"); f.notiz([(.49, q1-.25)], tx, 1.9, linie=False, prio=1)
-            f.notiz([(3.3, 9.125)], ["Abkofferung S9 ab +1,90 m", "bis Decke, Detail A-410"], 1.9); f.rechteck(.26, 5.9, .72, 6.7, "A-MOEBEL"); f.notiz([(.49, 6.3)], "Kochfeld", 1.9, linie=False, prio=1)
+            f.notiz([(3.3, 9.085)], ["Abkofferung S9 ab +1,90 m", "bis Decke, Detail A-410"], 1.9); f.rechteck(.26, 5.9, .72, 6.7, "A-MOEBEL"); f.notiz([(.49, 6.3)], "Kochfeld", 1.9, linie=False, prio=1)
     for (xx, yy, blick, u0, u1, eb, t, tit, SA, km, kz) in sichten:
         v = BL[blick][2]; a, e = sorted((v*u0, v*u1)); f = b.feld(xx, yy, (e-a)*50, 2.95*50, 20, a, z-.22, tit)
         with f:
             s = Schnitt(f, blick, eb, t); s.architektur(); s.oeffnungen(); vorwand_el(f, s, SA, g); s.leitungen("TA", 2)
             if nr == "B-102" and blick == "N":
-                q, k_ = SCH_K, ABK_K; f.rechteck(q["x0"], z, q["x1"], z+2.6, "A-WAND"); f.rechteck(k_["x0"], z+k_["uk"], k_["x1"], z+2.6, "A-WAND-F"); f.notiz([(3.28, z+2.2)], ["Abkofferung S9,", "steht 34 cm vor Schacht"], 1.7); f.kreis(3.58, z+2.30, .0625, "L-ABL"); f.notiz([(3.58, z+2.30)], "Abluftventil A1 Ø 125", 1.7); f.notiz([(3.5, z+1.2)], "Eckschacht 53/35, A-410", 1.7)
+                q, k_ = SCH_K, ABK_K; f.rechteck(q["x0"], z, q["x1"], z+2.6, "A-WAND"); f.rechteck(k_["x0"], z+k_["uk"], k_["x1"], z+2.6, "A-WAND-F"); f.notiz([(3.28, z+2.2)], ["Abkofferung S9,", "steht 38 cm vor Schacht"], 1.7); f.kreis(3.555, z+2.30, .0625, "L-ABL"); f.notiz([(3.555, z+2.30)], "Abluftventil A1 Ø 125", 1.7); f.notiz([(3.5, z+1.2)], "Eckschacht 53/35, A-410", 1.7)
             if SA == () and g == "EG":
                 for u0_, u1_, h0, h1, tx in ((5.6, 8.0, .10, .86, "Unterschränke"), (5.6, 8.0, .86, .91, ""), (5.9, 6.7, .91, .93, "Kochfeld F10 +0,30"), (5.9, 6.7, 1.56, 1.76, "Dunstabzug Umluft"), (8.0, 9.015, 0, 2.3, ["Hochschränke", "Backofen F11 +0,30", "Kühl/Gefrier F13 +0,30"])): f.rechteck(s.v*u0_, z+h0, s.v*u1_, z+h1, "A-MOEBEL"); f.notiz([(s.v*(u0_+u1_)/2, z+(h0+h1)/2)], tx, 1.9, linie=False) if tx else None
             for v_ in VORWAND:
@@ -117,10 +117,10 @@ def bad(): return ansichten_blatt("B-101", "Bad und WC Erdgeschoss Grundriss und
     [(290, 370, "W", 6.35, 9.95, 10.75, 1.4, "Bad E07 Blick nach Westen (Vorwand)", ("E07.1", "E07.2", "E07.3"), [6.485, 6.985, 7.485, 8.0, 8.35, 8.45, 8.75, 9.05, 9.35, 9.815], [(6.62, [0, 1.10, 2.10]), (7.68, [0, .23, .42, 1.12]), (9.72, [0, .55, .86, 1.12])]),
      (480, 370, "O", 6.35, 9.95, 11.0, 1.4, "Bad E07 Blick nach Osten (Wanne)", ("E07.4", "E07.5"), [6.485, 7.36, 7.96, 8.8, 9.815], [(8.05, [0, .58]), (7.2, [0, .60, 1.80])]),
      (290, 190, "S", 8.05, 9.55, 9.0, 1.2, "WC E06 Blick nach Süden", ("E06.1",), [8.15, 8.95, 9.41], [(8.4, [0, .23, .42, 1.12])]),
-     (390, 190, "O", 7.8, 9.95, 8.6, 1.0, "WC E06 Blick nach Osten", ("E06.2",), [8.115, 9.15, 9.20, 9.815], [(9.6, [0, .49, .55, .86])])],
+     (390, 190, "O", 7.8, 9.95, 8.6, 1.0, "WC E06 Blick nach Osten", ("E06.2",), [8.115, 9.15, 9.24, 9.815], [(9.6, [0, .49, .55, .86])])],
     ("E07.1", "E07.2", "E07.3", "E07.4", "E07.5", "E06.1", "E06.2"), [("y", 9.72+.75, [6.485, 6.985, 7.485, 8.0, 8.35, 8.45, 8.75, 9.05, 9.35, 9.815]), ("x", 9.88, [8.15, 9.41, 9.525, 9.725, 10.205, 11.485, 12.285])])
 def kueche(): return ansichten_blatt("B-102", "Küche Erdgeschoss Grundriss und Wandansichten", "EG", (-.25, 5.0, 4.0, 10.20),
-    [(290, 370, "N", .0, 4.0, 9.0, .8, "Küche E02 Blick nach Norden (Installationswand)", ("E02.1", "E02.2"), [.175, 1.45, 1.85, 2.25, 2.57, 2.87, 3.155, 3.415, 3.685], [(1.3, [0, .25, .35, .47, .91]), (3.05, [0, .47, .91, 1.90, 2.30])]),
+    [(290, 370, "N", .0, 4.0, 9.0, .8, "Küche E02 Blick nach Norden (Installationswand)", ("E02.1", "E02.2"), [.175, 1.45, 1.85, 2.25, 2.57, 2.87, 3.155, 3.455, 3.685], [(1.3, [0, .25, .35, .47, .91]), (3.05, [0, .47, .91, 1.90, 2.30])]),
      (505, 370, "W", 5.0, 9.95, 1.2, 1.0, "Küche E02 Blick nach Westen (Kochfeld, Hochschränke)", (), [5.11, 5.60, 5.9, 6.7, 8.0, 9.015, 9.615, 9.815], [(5.35, [0, .86, .91, 1.56, 2.30])])],
     ("E02.1", "E02.2"), [("x", 8.85, [.175, 1.45, 2.25, 2.27, 2.87, 3.155, 3.685]), ("y", 1.1, [5.11, 5.60, 8.0, 9.015, 9.615, 9.815])])
 def duschbad(): return ansichten_blatt("B-103", "Duschbad und Waschraum Kellergeschoss Grundriss und Wandansichten", "KG", (8.9, 3.6, 15.6, 7.35),
@@ -133,7 +133,7 @@ ALPHA = {"E": (.0165, "Edelstahl, konservativ wie 1.4401; am Datenblatt zu prüf
 DT = {"HV": 40, "HR": 40, "PWC": 15, "PWH": 50, "PWH-C": 50, "SW": 40, "SWD": 20, "ENT": 30, "ZUL": 15, "ABL": 15}
 def halter(l):
     """Halterungen: (Punkt, 'F'|'G') auf waagerechten und senkrechten Strecken, Dehnung längste Gerade"""
-    R = []; a = 1.0 if l.id in ("N1", "N2", "N3") else AB.get(l.dim, 1.5)
+    R = []; a = 1.0 if l.id in ("N1", "N2", "N3", "C10") else AB.get(l.dim, 1.5)
     for p, q in zip(l.pts, l.pts[1:]):
         if q[1] > D-.25 > p[1]: t_ = (D-.25-p[1])/(q[1]-p[1]); q = tuple(p[k]+(q[k]-p[k])*t_ for k in range(3))
         d = math.dist(p, q)
@@ -180,7 +180,7 @@ def befestigung(nr, gws, titel):
             c = LY["L-"+l.sys][0]; r = f.m(1.1)
             if a == "F": f.fuell(box(p[0]-r, p[1]-r, p[0]+r, p[1]+r), c); f.linie([(p[0]-r, p[1]-r), (p[0]+r, p[1]+r)], "A-WAND", .18, (255, 255, 255)); f.notiz([p[:2]], "FP "+l.id, 1.6, c)
             else: f.kreis(p[0], p[1], r*.75, "T-GERAET", .2, c, fill=(255, 255, 255))
-        d = dehnung(l); T.append([l.id, DIM[l.dim][2], z_(1.0 if l.id in ("N1", "N2", "N3") else AB.get(l.dim, 1.5)), str(len(H))]+([z_(d[0], 1), z_(d[1], 4), str(d[2]), z_(d[3], 1), z_(d[3]/2, 1)] if d else ["–"]*5))
+        d = dehnung(l); T.append([l.id, DIM[l.dim][2], z_(1.0 if l.id in ("N1", "N2", "N3", "C10") else AB.get(l.dim, 1.5)), str(len(H))]+([z_(d[0], 1), z_(d[1], 4), str(d[2]), z_(d[3], 1), z_(d[3]/2, 1)] if d else ["–"]*5))
     n = 42; b.p.tabelle(X, b.h-45, [17, 28, 20, 14, 22, 20, 13, 14, 22], T[:n], 1.7, "Halterungen und Längenausdehnung (gesamte Leitung KG + EG)")
     if len(T) > n: b.p.tabelle(X+176, b.h-60, [17, 28, 20, 14, 22, 20, 13, 14, 22], [T[0]]+T[n:], 1.7)
     D_ = [["Befestigungstyp", "Ausführung"], ["G  Gleitpunkt", "Schraubrohrschelle mit EPDM-Einlage, Gewindestange M8, Schiene 27/18 an StB-Decke; Rohr axial frei"], ["F  Festpunkt", "Festpunktschelle mit Doppelschelle/Sperrring, Konsole an StB; Kräfte nach Systemhersteller"], ["Kaltgehende Leitungen", "Schellen mit Kältebrückeneinlage (PUR/PIR), Dämmung und Dampfbremse durchlaufend"], ["Rohrtrassen Lage A/B", "gemeinsame Traverse 41/21 an Gewindestangen M10, UK Schiene Lage A −0,51 / Lage B −0,615; Traversen ≥ 15 cm neben kreuzenden Rohren setzen"], ["Wandleitungen Nordwand KG", "N1, N2, N3, C10, Z-C1: Wandschellen auf Schiene 27/18 an StB-Wand, Rohrachse 7,5 cm (N) bzw. nach T-101 vor Rohwand, Abstand ≤ 1,0 m; vor Aufstellung von T01, H02 und H03 montieren und prüfen"], ["SW-Fallleitung", "je Geschoss 1 Festschelle über Muffe und 1 Losschelle, schallentkoppelt (Zweischellenprinzip)"], ["Verankerung", "Dübel mit Europäischer Technischer Bewertung für gerissenen Beton, Bohrtiefe ≤ 60 mm, Bewehrung orten"]]
@@ -229,7 +229,7 @@ def db_plan(nr, titel, g, L, dach=False, decke=False):
             else: f.kette([ACHSEN_Y[1][1]]+q+[ACHSEN_Y[2][1]], "y", w.x0-.45, 1.8)
     else:
         if any(d["bt"] == "DK" for d in L):
-            q = DECKENLOCH.bounds; f.rechteck(*q, "T-DB", .6); f.linie([q[:2], q[2:]], "T-DB", .18); f.linie([(q[0], q[3]), (q[2], q[1])], "T-DB", .18); f.notiz([(4.9, 8.2)], ["Treppenöffnung 2,10 x 3,255 m", "Rand: Umwehrung A-409"], 2.0, prio=2); t_ = TREPPE; xl = t_["x1"]-t_["fuge"]-t_["lauf_b"]; f.rechteck(xl, t_["y0"]-.12, t_["x1"]-t_["fuge"], t_["y0"], "T-DB", .4); f.notiz([(xl+.5, t_["y0"]-.06)], ["Ausklinkung Deckenkante oben 97 x 12 x 11,5 cm", "Auflager Treppenlauf 2, Detail A-409"], 1.8, prio=2); f.kette([0, q[0], q[2], W], "x", 9.0, 1.7); f.kette([0, q[1], q[3], D], "y", 5.0, 1.7)
+            q = DECKENLOCH.bounds; f.rechteck(*q, "T-DB", .6); f.linie([q[:2], q[2:]], "T-DB", .18); f.linie([(q[0], q[3]), (q[2], q[1])], "T-DB", .18); f.notiz([(4.9, 8.2)], ["Treppenöffnung 2,10 x 3,255 m", "Rand: Umwehrung A-409"], 2.0, prio=2); f.rechteck(*AUSKL, "T-DB", .4); f.notiz([(5.45, 6.425)], ["Ausklinkung Deckenkante oben 102,5 x 12 x 11,5 cm,", "bis Wandflucht Achse 3; Lauf 97 cm, Fugen 2/3,5 cm", "Auflager Treppenlauf 2, Detail A-409"], 1.8, prio=2); f.kette([0, q[0], q[2], W], "x", 9.0, 1.7); f.kette([0, q[1], q[3], D], "y", 5.0, 1.7)
         R_ = (7.9, 6.35, 12.6, 9.95); aus = [d for d in L if not (R_[0] < d["x"] < R_[2] and d["y"] > R_[1])]; inn = [d for d in L if d not in aus]
         u = lambda l: sorted({round(v, 3) for v in l}); q_ = lambda c: [d for d in aus if c(d)]
         f.kette([0]+u(d["x"] for d in q_(lambda d: d["y"] > 7.2))+[W], "x", D+.75, 1.7); f.kette([0]+u(d["x"] for d in q_(lambda d: d["y"] <= 7.2))+[W], "x", -.55, 1.7)

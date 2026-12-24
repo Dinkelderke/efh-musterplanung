@@ -55,7 +55,7 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Alle Positionsnummern in Schemata und Zentralenplänen | 79 Positionen | ok |
 | Alle Stromkreise im Übersichtsschaltplan |  | ok |
 | Alle Datenpunkte im Regelschema | 25 | ok |
-| Mengen Stücklisten = Leistungsverzeichnis | 200 Positionen verglichen, 297 LV-Positionen | ok |
+| Mengen Stücklisten = Leistungsverzeichnis | 200 Positionen verglichen, 298 LV-Positionen | ok |
 | Rohr- und Kanallängen IFC = Stückliste (Zuschlag 5 bis 10 %) | 17 Dimensionen | ok |
 | Fußbodenheizungsrohr IFC + Anschlusslängen, Zuschlag 5 % / Stückliste (Toleranz 0,1 %) | 1170 / 1170 m, Abweichung -0,00 % | ok |
 | Kreislängen Berechnung / IFC (Toleranz 0,1 %) | 1115 / 1115 m, Abweichung +0,00 % | ok |
@@ -63,7 +63,7 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Armaturen IFC = Armaturenliste | 56 | ok |
 | Einstellwerte je Heizkreis = Berechnung B-05 | 17 | ok |
 | Berechnungen B-01 bis B-13: Excel-Formeln = Python, keine Formelfehler | 2056 Formeln, 864 Vergleichswerte | ok |
-| IFC: Schema fehlerfrei, keine leeren Körper | architektur 256 Elemente; tga 1018 Elemente | ok |
+| IFC: Schema fehlerfrei, keine leeren Körper | architektur 256 Elemente; tga 1030 Elemente | ok |
 
 ## 4 Gefälle und Geschwindigkeiten
 
@@ -91,9 +91,9 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 
 | Prüfung | Ergebnis | Status |
 |---|---|---|
-| Kollisionsprüfung Achsmodell (Leitungen mit Dämmung + 10 mm, Geräte, Wände, Öffnungen, Wartungsflächen) | 24689 Prüfungen, 0 ungelöste Kollisionen | ok |
+| Kollisionsprüfung Achsmodell (Leitungen mit Dämmung + 10 mm, Geräte, Wände, Öffnungen, Wartungsflächen) | 24935 Prüfungen, 0 ungelöste Kollisionen | ok |
 | Jede Querung liegt vollständig in einem Durchbruch | 0 ohne Durchbruch | ok |
-| Volumenkörper aus IFC für zweite Kollisionsprüfung | 228 Bau-, 1027 TGA-Körper; 2 Teilkörper nicht geschlossen (nur Achsmodell geprüft) | ok |
+| Volumenkörper aus IFC für zweite Kollisionsprüfung | 228 Bau-, 1039 TGA-Körper; 2 Teilkörper nicht geschlossen (nur Achsmodell geprüft) | ok |
 | IFC-Volumenschnitt TGA gegen Wände, Decken, Bodenplatte, Treppe, Fenster, Türen | keine Durchdringung außerhalb der Aussparungen | ok |
 | IFC-Volumenschnitt TGA gegen TGA (nicht verbundene Teile) | 248 Berührungen, alle planmäßige Anschlüsse | ok |
 
@@ -117,7 +117,7 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | Spitzenvolumenstrom Hausanschluss von Hand (Toleranz 0,1 %) | 0,8524 / 0,8524 l/s, Abweichung +0,00 % | ok |
 | Lüftung ZUL: Gesamtdruckverlust (Toleranz 5 %) | 54,16 / 53,1 Pa, Abweichung -1,97 % | ok |
 | Lüftung ZUL: ungünstigster Kanal gleich | Z4 | ok |
-| Lüftung ABL: Gesamtdruckverlust (Toleranz 5 %) | 68,38 / 67,51 Pa, Abweichung -1,27 % | ok |
+| Lüftung ABL: Gesamtdruckverlust (Toleranz 5 %) | 68,41 / 67,55 Pa, Abweichung -1,27 % | ok |
 | Lüftung ABL: ungünstigster Kanal gleich | A1 | ok |
 | Lüftung: Zuluft ≥ 30 m³/(h·Person) bei 4 Personen | 170 ≥ 120 m³/h | ok |
 | Wärmepumpe + Heizstab decken Gesamtleistung bei Norm-Außentemperatur | 4,03 + 6,00 kW ≥ 4,29 kW, Bivalenz -8,2 °C | ok |

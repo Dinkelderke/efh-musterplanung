@@ -11,7 +11,7 @@ def plan_lage():
     f.fuell(box(-13, G["y1"]+1.6, 30.6, G["y1"]+6.6), (.90, .90, .90)); f.fuell(box(-13, G["y1"], 30.6, G["y1"]+1.6), (.96, .96, .96)); f.linie([(-13, G["y1"]+1.6), (30.6, G["y1"]+1.6)], "A-GRAU-F")
     f.text(-12, G["y1"]+3.6, "Öffentliche Straße  OK −0,65 (56,50 m ü. NHN)", 3, "l"); f.text(20, G["y1"]+.5, "Gehweg", 2.2, "l")
     f.rechteck(G["x0"], G["y0"], G["x1"], G["y1"], "A-GRENZE"); a = aussen("EG")
-    f.fuell(box(1.0, -3.4, 7.6, -.2), (.93, .90, .85)); f.rechteck(1.0, -3.4, 7.6, -.2, "A-FENSTER"); f.text(4.3, -2.2, "Terrasse  −0,02 … −0,07, Rinne vor F01/F02", 2.0, "m"); f.notiz([(7.6, -3.0)], ["Tiefbordkante, Gelände umlaufend auf −0,12", "angefüllt, Böschung 1:4 bis GOK"], 1.8)
+    f.fuell(box(*TERR), (.93, .90, .85)); f.rechteck(*TERR, "A-FENSTER"); f.text(4.3, -2.2, "Terrasse  −0,02 … −0,07, Rinne vor F01/F02", 2.0, "m"); f.notiz([(7.6, -3.0)], ["Tiefbordkante, Gelände auf −0,12 angefüllt,", "Böschung 1:4 bis GOK; an der Hauswand", "1,00 m frei: Kiesstreifen auf GOK −0,30"], 1.8)
     q = PODEST_W; f.fuell(box(q["x0"], q["y0"], q["x1"], q["y1"]), (.86, .84, .80)); f.rechteck(q["x0"], q["y0"], q["x1"], q["y1"], "A-WAND"); f.linie([(q["x0"]-q["stufe"], q["y0"]), (q["x0"]-q["stufe"], q["y1"])], "A-WAND"); f.linie([(q["x0"]-q["stufe"], q["y0"]), (q["x0"], q["y0"])], "A-WAND"); f.linie([(q["x0"]-q["stufe"], q["y1"]), (q["x0"], q["y1"])], "A-WAND"); f.notiz([(q["x0"]+.3, q["y1"]-.3)], ["Austritt F05: Podest 2,31 x 1,10, OK −0,02", "2 Steigungen 14, Auftritt 35, auf −0,30"], 1.8); f.fuell(box(6.0, 10.2, 7.8, G["y1"]), (.93, .90, .85)); f.rechteck(6.0, 10.2, 7.8, G["y1"], "A-FENSTER"); f.fuell(box(6.0, 10.2, 7.8, 11.7), (.86, .84, .80)); f.rechteck(6.0, 10.2, 7.8, 11.7, "A-WAND"); f.linie([(6.0, 12.05), (7.8, 12.05)], "A-WAND"); f.notiz([(6.3, 11.5)], ["Eingangspodest 1,80 x 1,50, OK −0,02", f"2 Stufen 14/35, davor Belag {kote(-.30)}", f"Zuweg {kote(-.30)} … {kote(gelaende(G['y1']))}, Gefälle ca. 7 %", "Randeinfassung Tiefbord, Gelände angeglichen"], 1.8); f.fuell(box(15.9, 6.6, 21.3, G["y1"]), (.93, .93, .90)) if False else None
     f.fuell(box(16.3, 11.5, 21.5, G["y1"]), (.93, .90, .85)); f.rechteck(16.3, 11.5, 21.5, G["y1"], "A-FENSTER"); f.text(18.9, 13.9, "2 Stellplätze", 2.2, "m"); f.text(18.9, 13.4, "2,60 x 5,00", 2.0, "m"); f.text(18.9, 12.9, f"OK {kote(gelaende(11.5))} … {kote(gelaende(G['y1']))}", 2.0, "m")
     f.fuell(a, (.80, .80, .80), marke=60); f.umriss(a, "A-WAND-F"); f.rechteck(.4, .4, W-.4, D-.4, "A-VERDECKT")
@@ -47,7 +47,7 @@ def grundriss_arch(g):
     f.notiz([(TREPPE["x0"]+.5, 7.8)], ["17 Stg 17,5/28", f"Lauf {z_(TREPPE['lauf_b'])} m, Auge {TREPPE['auge']*100:.0f} cm", "Fuge zur Wand 3,5 cm", "Podest "+kote(OKFF["KG"]+9*STEIG)], 1.9, prio=2)
     if kg: f.notiz([(GRUBE["x0"]+.5, GRUBE["y0"]+.5)], ["Vertiefung Hebeanlage 1,25/1,25, Detail A-408", f"OK Sohle {kote(OKRD['KG']-GRUBE['t'])}"], 1.9)
     else:
-        f.notiz([(8.4, 7.7)], ["Schacht S1 i. L. 126/35"], 1.8); f.notiz([(6.3, 8.6)], ["Schacht S2 AUL"], 1.8); f.notiz([(3.45, 9.68)], ["Rohrverkleidung S8/S9/A1", "53/35 cm, Detail A-410"], 1.8); f.notiz([(4.91, 7.6)], ["Umwehrung h = 0,90 m", "Detail A-409"], 1.8); f.notiz([(4.4, 8.95)], ["Deckenöffnung 2,10 x 3,255"], 1.8); t_ = TREPPE; xl = t_["x1"]-t_["fuge"]-t_["lauf_b"]; f.linie([(xl, t_["y0"]-.12), (t_["x1"]-t_["fuge"], t_["y0"]-.12)], "A-VERDECKT"); f.notiz([(xl+.6, t_["y0"]-.12)], ["Deckenkante ausgeklinkt 12 x 11,5 cm", "Auflager Lauf 2, A-409"], 1.8); f.notiz([(3.3, 9.125)], ["Abkofferung S9 ab +1,90 m", "bis Decke, A-410"], 1.8); f.notiz([(8.5, 9.1)], ["T05: Türstopper auf 85°,", "F09 bleibt frei öffenbar"], 1.8)
+        f.notiz([(8.4, 7.7)], ["Schacht S1 i. L. 126/35"], 1.8); f.notiz([(6.3, 8.6)], ["Schacht S2 AUL"], 1.8); f.notiz([(3.45, 9.68)], ["Rohrverkleidung S8/S9/A1", "53/35 cm, Detail A-410"], 1.8); f.notiz([(4.91, 7.6)], ["Umwehrung h = 0,90 m", "Detail A-409"], 1.8); f.notiz([(4.4, 8.95)], ["Deckenöffnung 2,10 x 3,255"], 1.8); q_ = AUSKL; f.linie([(q_[0], q_[3]), (q_[0], q_[1]), (q_[2], q_[1]), (q_[2], q_[3])], "A-VERDECKT"); f.notiz([(5.55, q_[1])], ["Deckenkante ausgeklinkt 102,5 x 12 x 11,5 cm", "Auflager Lauf 2, A-409"], 1.8); f.notiz([(3.3, 9.085)], ["Abkofferung S9 ab +1,90 m", "bis Decke, A-410"], 1.8); f.notiz([(8.5, 9.1)], ["T05: Türstopper auf 85°.", "F09 bei offener Tür nur kippen,", "Drehflügel nur bei geschlossener Tür"], 1.8)
     if kg:
         f.notiz([(12.8, 7.0)], ["Rohrverkleidung 80/23 cm raumhoch", "Detail A-410"], 1.8)
         for o in oeff(g):
@@ -116,7 +116,7 @@ def schnitt(f, r, s, tga=False):
     f.fuell(box(-2.2, UK_AUSH-.35, U_+2.2, GOK).difference(box(-.14, UK_AUSH, U_+.14, 5)), (.96, .94, .90)); f.schraffur(box(-2.2, UK_AUSH-.35, U_+2.2, GOK).difference(box(-.14, UK_AUSH, U_+.14, 5)), "ERDE"); f.linie([(-2.2, GOK), (-.2, GOK)], "A-GELAENDE"); f.linie([(U_+.2, GOK), (U_+2.2, GOK)], "A-GELAENDE")
     B = []; dl = DECKENLOCH.bounds; lo = (dl[1], dl[3]) if r == "x" else (dl[0], dl[2]); schn = dl[0] < s < dl[2] if r == "x" else dl[1] < s < dl[3]
     dk = sch(OKRD["EG"]-D_KG, OKRD["EG"], 0, U_); dk = dk.difference(sch(-1, 1, *lo)) if schn else dk; B += [dk, sch(UKD["EG"], OK_DD, 0, U_), sch(UK_BP, OKRD["KG"], 0, U_)]
-    att = [sch(OK_DD, OK_ATT-.03, 0, .175), sch(OK_DD, OK_ATT-.03, U_-.175, U_)]; B += att
+    att = [sch(OK_DD, OK_ATT-.06, 0, .175), sch(OK_DD, OK_ATT-.06, U_-.175, U_)]; B += att
     ks = []
     for w in WAENDE:
         a0, a1, q0, q1 = (w.x0, w.x1, w.y0, w.y1) if r == "x" else (w.y0, w.y1, w.x0, w.x1)
@@ -215,7 +215,7 @@ def ansicht(f, s):
         for y in sorted({(round(y, 3), c) for x, y, a, c, _ in PVM}): q = bo(y[0], y[0]+y[1], OK_ATT, OK_ATT+.12); f.umriss(q, "E-INST")
     for o in oeff("KG"):
         if o.art == "LS" and o.wand[-1] == s: q = lichtschacht(o).bounds; i = 0 if s in "SN" else 1; a, c = sorted((m(q[i]), m(q[i+2]))); f.linie([(a, GOK), (a, o.z0-.15), (c, o.z0-.15), (c, GOK)], "A-VERDECKT")
-    if s == "S": q = bo(1.0, 7.6, -.07, -.02); f.fuell(q, (.7, .7, .7)); f.umriss(q, "A-WAND"); f.notiz([(2.9, -.05)], "Terrasse −0,02 … −0,07 mit Rinne vor F01/F02", 1.9)
+    if s == "S": [f.linie([(m(x_), -.12), (m(x_+s_*.72), GOK)], "A-VERDECKT") for x_, s_ in ((TERR[0], -1), (TERR[2], 1))]; f.notiz([(m(TERR[2]+.36), -.21)], ["Anfüllung ab 1,00 m vor der Hauswand", "Böschung 1:4 bis GOK"], 1.8); q = bo(TERR[0], TERR[2], -.07, -.02); f.fuell(q, (.7, .7, .7)); f.umriss(q, "A-WAND"); f.notiz([(2.9, -.05)], "Terrasse −0,02 … −0,07 mit Rinne vor F01/F02", 1.9)
     x = U_+.9; f.kote(x, 0, text="OKFF EG"); f.kote(x, GOK, text="GOK", oben=False); f.kote(x, OK_ATT, text="OK Attika"); f.kette([GOK, 0, OK_ATT], "y", -.85); 
     q = sorted({p for o in oeff("EG") if o.wand == "EG-AW-"+s for p in (round(m(o.a), 4), round(m(o.a+o.b), 4))}); f.kette([-.2]+q+[U_+.2], "x", GOK-.55); f.kette([-.2, U_+.2], "x", GOK-1.0)
 def ansichten(p):

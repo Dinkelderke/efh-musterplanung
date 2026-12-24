@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.7297106483
+2461399.909699074
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.7297106483
+2461399.909710648
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{75722437-10E5-47F8-9DEF-585D85F28E6B}
+{3F76E7C8-3299-4AEF-B305-284DC5477636}
   9
 $VERSIONGUID
   2
-{85EE6C0A-098F-4C0D-AD83-08A644C701B9}
+{085996EE-DD6F-490F-A584-4C7472F49483}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -15581,7 +15581,7 @@ AcDbText
  40
 1.9
   1
-Reststeg bis OK StB-Attika +3,32
+Reststeg bis OK StB-Attika +3,29
   7
 EFHB
  11
@@ -15847,7 +15847,7 @@ AcDbText
  40
 1.9
   1
-27 cm, Bewehrung nach Statik
+24,0 cm, Bewehrung nach Statik
   7
 EFH
  11
@@ -16113,7 +16113,7 @@ AcDbText
  40
 1.9
   1
-27 cm, Bewehrung nach Statik
+24,0 cm, Bewehrung nach Statik
   7
 EFH
  11
@@ -16379,7 +16379,7 @@ AcDbText
  40
 1.9
   1
-15 cm, Bewehrung nach Statik
+11,5 cm, Bewehrung nach Statik
   7
 EFH
  11
@@ -16645,7 +16645,7 @@ AcDbText
  40
 1.9
   1
-15 cm, Bewehrung nach Statik
+11,5 cm, Bewehrung nach Statik
   7
 EFH
  11
@@ -16911,7 +16911,7 @@ AcDbText
  40
 1.9
   1
-15 cm, Bewehrung nach Statik
+11,5 cm, Bewehrung nach Statik
   7
 EFH
  11
@@ -17177,7 +17177,7 @@ AcDbText
  40
 1.9
   1
-15 cm, Bewehrung nach Statik
+11,5 cm, Bewehrung nach Statik
   7
 EFH
  11
@@ -22307,7 +22307,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:30:47.783991+00:00
+1.4.5 @ 2026-12-24T21:49:58.864669+00:00
   0
 VISUALSTYLE
   5
@@ -28869,7 +28869,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:30:47.936682+00:00
+1.4.5 @ 2026-12-24T21:49:59.021165+00:00
   0
 ENDSEC
   0

@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.730138889
+2461399.9101620372
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.730138889
+2461399.9101620372
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{2F9A35AE-E96D-4DFB-8310-763325AA627B}
+{E852FC24-713F-41E3-8444-68C45C4209C3}
   9
 $VERSIONGUID
   2
-{6E7B6B95-7EC7-43AD-A0A8-FEC51BBC9471}
+{2BD43060-E3E7-4258-977E-452DFA27F00C}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -21037,7 +21037,7 @@ AcDbText
  40
 1.7
   1
-PWC
+PWH
   7
 EFH
  11
@@ -21071,7 +21071,7 @@ AcDbText
  40
 1.7
   1
-Spüle
+Dusche KG
   7
 EFH
  11
@@ -21105,7 +21105,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C4-C5-C6
+C1-C2-C10-W1-W2-W3-W12
   7
 EFH
  11
@@ -21139,7 +21139,7 @@ AcDbText
  40
 1.7
   1
-0,46
+0,62
   7
 EFH
  11
@@ -21173,7 +21173,7 @@ AcDbText
  40
 1.7
   1
-0,23
+0,06
   7
 EFH
  11
@@ -21371,7 +21371,7 @@ AcDbText
  40
 1.7
   1
-PWH
+PWC
   7
 EFH
  11
@@ -21405,7 +21405,7 @@ AcDbText
  40
 1.7
   1
-Dusche KG
+Spüle
   7
 EFH
  11
@@ -21439,7 +21439,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W2-W3-W12
+C1-C2-C3-C4-C5-C6
   7
 EFH
  11
@@ -21473,7 +21473,7 @@ AcDbText
  40
 1.7
   1
-0,62
+0,46
   7
 EFH
  11
@@ -21507,7 +21507,7 @@ AcDbText
  40
 1.7
   1
-0,06
+0,23
   7
 EFH
  11
@@ -21575,7 +21575,7 @@ AcDbText
  40
 1.7
   1
-2,81
+2,80
   7
 EFH
  11
@@ -21643,7 +21643,7 @@ AcDbText
  40
 1.7
   1
-1,81
+1,80
   7
 EFH
  11
@@ -21807,7 +21807,7 @@ AcDbText
  40
 1.7
   1
-0,59
+0,61
   7
 EFH
  11
@@ -21909,7 +21909,7 @@ AcDbText
  40
 1.7
   1
-2,85
+2,83
   7
 EFH
  11
@@ -21977,7 +21977,7 @@ AcDbText
  40
 1.7
   1
-1,85
+1,83
   7
 EFH
  11
@@ -22373,7 +22373,7 @@ AcDbText
  40
 1.7
   1
-PWC
+PWH
   7
 EFH
  11
@@ -22407,7 +22407,7 @@ AcDbText
  40
 1.7
   1
-Waschtisch EG Süd
+Waschtisch KG
   7
 EFH
  11
@@ -22441,7 +22441,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C3-C11-C16-C19
+C1-C2-C10-W1-W2-W3-W12
   7
 EFH
  11
@@ -22475,7 +22475,7 @@ AcDbText
  40
 1.7
   1
-0,35
+0,62
   7
 EFH
  11
@@ -22509,7 +22509,7 @@ AcDbText
  40
 1.7
   1
-0,23
+-0,07
   7
 EFH
  11
@@ -22577,7 +22577,7 @@ AcDbText
  40
 1.7
   1
-2,93
+2,92
   7
 EFH
  11
@@ -22645,7 +22645,7 @@ AcDbText
  40
 1.7
   1
-1,93
+1,92
   7
 EFH
  11
@@ -22707,7 +22707,7 @@ AcDbText
  40
 1.7
   1
-PWH
+PWC
   7
 EFH
  11
@@ -22741,7 +22741,7 @@ AcDbText
  40
 1.7
   1
-Waschtisch KG
+Waschtisch EG Süd
   7
 EFH
  11
@@ -22775,7 +22775,7 @@ AcDbText
  40
 1.7
   1
-C1-C2-C10-W1-W2-W3-W12
+C1-C2-C3-C11-C16-C19
   7
 EFH
  11
@@ -22809,7 +22809,7 @@ AcDbText
  40
 1.7
   1
-0,62
+0,35
   7
 EFH
  11
@@ -22843,7 +22843,7 @@ AcDbText
  40
 1.7
   1
--0,07
+0,23
   7
 EFH
  11
@@ -27355,7 +27355,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:31:24.897284+00:00
+1.4.5 @ 2026-12-24T21:50:38.833204+00:00
   0
 VISUALSTYLE
   5
@@ -33917,7 +33917,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:31:24.979655+00:00
+1.4.5 @ 2026-12-24T21:50:38.920481+00:00
   0
 ENDSEC
   0

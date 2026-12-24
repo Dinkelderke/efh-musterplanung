@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461399.730150463
+2461399.9101736112
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461399.730150463
+2461399.9101736112
   9
 $TDUUPDATE
  40
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{4B316C63-9062-4BD1-8A7C-6C770E42AAA3}
+{424D3E2C-FA2F-4400-8F5F-F837FF86AD76}
   9
 $VERSIONGUID
   2
-{249F36F7-2635-493D-9A51-CF3FF34F85D8}
+{13EC050F-35C9-411A-AC15-D5F208591246}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -11095,7 +11095,7 @@ AcDbText
  40
 1.8
   1
-A1  DN 90 · L 12,0 m · 2,4 m/s · Δp 25,7 Pa · Drossel 0,0 Pa  (ungünstigster)
+A1  DN 90 · L 12,0 m · 2,4 m/s · Δp 25,8 Pa · Drossel 0,0 Pa  (ungünstigster)
   7
 EFH
  72
@@ -11835,7 +11835,7 @@ AcDbText
  40
 1.8
   1
-A3  DN 90 · L 5,8 m · 1,2 m/s · Δp 4,2 Pa · Drossel 21,5 Pa
+A3  DN 90 · L 5,8 m · 1,2 m/s · Δp 4,2 Pa · Drossel 21,6 Pa
   7
 EFH
  72
@@ -12945,7 +12945,7 @@ AcDbText
  40
 1.8
   1
-A6  DN 90 · L 5,2 m · 0,6 m/s · Δp 0,8 Pa · Drossel 24,9 Pa
+A6  DN 90 · L 5,2 m · 0,6 m/s · Δp 0,8 Pa · Drossel 25,0 Pa
   7
 EFH
  72
@@ -15037,7 +15037,7 @@ AcDbText
  40
 1.8
   1
-25,7
+25,8
   7
 EFH
  11
@@ -20647,7 +20647,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:31:25.158278+00:00
+1.4.5 @ 2026-12-24T21:50:39.114416+00:00
   0
 VISUALSTYLE
   5
@@ -27209,7 +27209,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-24T17:31:25.218123+00:00
+1.4.5 @ 2026-12-24T21:50:39.176461+00:00
   0
 ENDSEC
   0

@@ -4,7 +4,7 @@ Stand Index B, 24.12.2026. Jeder Plan wurde aus dem PDF als Bild erzeugt und vol
 
 Zusätzlich prüft das Programm in jedem Plan rechnerisch, ob sich Texte überdecken oder außerhalb des Blattrahmens liegen. Ergebnis im Prüfbericht: 0.
 
-Nach der dritten unabhängigen Prüfung wurden alle Pläne neu erzeugt. Erneut angesehen wurden danach die inhaltlich geänderten Pläne: A-101, A-104, A-105, A-201, A-302, A-405, A-407, A-409, A-410, A-411, B-101, B-102, B-103, D-102, D-103, E-103, K-101, K-102, L-102, M-101, S-102, S-103, S-201, T-201 und TZ-101. Die übrigen Pläne wurden rechnerisch auf Überlagerungen geprüft (0), aber nicht noch einmal einzeln angesehen.
+Nach der dritten und vierten unabhängigen Prüfung wurden alle Pläne neu erzeugt. Erneut angesehen wurden danach die inhaltlich geänderten Pläne: A-101 bis A-105 (ohne A-102), A-201, A-301, A-302, A-402, A-405, A-407, A-409, A-410, A-411, B-101, B-102, B-103, D-102, D-103, E-103, K-101, K-102, L-102, M-101, S-101, S-102, S-103, S-201, T-201 und TZ-101. Die übrigen Pläne wurden rechnerisch auf Überlagerungen geprüft (0), aber nicht noch einmal einzeln angesehen.
 
 Die Spalte „Befund“ nennt nur, was in der letzten Durchsicht gefunden und danach behoben wurde. Befunde aus den unabhängigen Prüfungen stehen in [unabhaengige_pruefung.md](unabhaengige_pruefung.md). Angesehen hat die Pläne dieselbe KI, die sie erstellt hat; das ersetzt keine Prüfung durch eine Fachperson.
 

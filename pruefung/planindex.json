@@ -7,7 +7,7 @@
 "gewerk": "Architektur",
 "datei": "A-101_Lageplan_mit_Aussenanlagen_und_Hausanschluessen",
 "koll": 0,
-"ntext": 134,
+"ntext": 135,
 "ausser": 0,
 "warn": []
 },
@@ -43,7 +43,7 @@
 "gewerk": "Architektur",
 "datei": "A-104_Grundriss_Erdgeschoss",
 "koll": 0,
-"ntext": 549,
+"ntext": 550,
 "ausser": 0,
 "warn": []
 },
@@ -79,7 +79,7 @@
 "gewerk": "Architektur",
 "datei": "A-301_Ansicht_Sued_und_Ansicht_Nord",
 "koll": 0,
-"ntext": 111,
+"ntext": 113,
 "ausser": 0,
 "warn": []
 },
@@ -115,7 +115,7 @@
 "gewerk": "Architektur Details",
 "datei": "A-402_Detail_Kellerwand_auf_Bodenplatte_15",
 "koll": 0,
-"ntext": 80,
+"ntext": 82,
 "ausser": 0,
 "warn": []
 },
@@ -199,7 +199,7 @@
 "gewerk": "Architektur Details",
 "datei": "A-409_Detail_Umwehrung_Treppengelaender_und_Treppenauflager_15",
 "koll": 0,
-"ntext": 220,
+"ntext": 227,
 "ausser": 0,
 "warn": []
 },
@@ -211,7 +211,7 @@
 "gewerk": "Architektur Details",
 "datei": "A-410_Detail_Innenwandfuss_KG_und_Rohrverkleidungen",
 "koll": 0,
-"ntext": 92,
+"ntext": 93,
 "ausser": 0,
 "warn": []
 },
@@ -547,7 +547,7 @@
 "gewerk": "Schlitze und Durchbrüche",
 "datei": "D-103_Durchbruchsplan_Decke_ueber_Kellergeschoss_und_Bodenplatte",
 "koll": 0,
-"ntext": 373,
+"ntext": 374,
 "ausser": 0,
 "warn": []
 },

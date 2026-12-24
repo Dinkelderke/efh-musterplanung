@@ -8,7 +8,7 @@ SAN = [
  dict(id="E07.4", raum="E07", art="Wanne", name="Badewanne 180/80", r=(11.485, 8.00, 12.285, 9.80), ok=.58, kw="C9", ww="W9", sw="S6", el="UP-Wannenarmatur, UK Körper +0,60", vr="KW/WW 0,15 l/s"),
  dict(id="E07.5", raum="E07", art="HHK", name="Handtuchheizkörper elektrisch 600 W, 600 x 1200", r=(12.225, 7.36, 12.285, 7.96), ok=1.80, kw=None, ww=None, sw=None, el="UP-Dose +0,60, Schutzbereich beachten", vr="-"),
  dict(id="E06.1", raum="E06", art="WC", name="Wand-WC spülrandlos", r=(8.77, 8.115, 9.13, 8.655), ok=.42, kw="C18", ww=None, sw="S4", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
- dict(id="E06.2", raum="E06", art="WT", name="Handwaschbecken 45/28, nur kalt", r=(9.13, 8.975, 9.41, 9.425), ok=.86, kw="C16", ww=None, sw="S10", el="ohne Vorwandelement, mit Stockschrauben an KS-Wand; Eckventil +0,55", vr="KW 0,07 l/s"),
+ dict(id="E06.2", raum="E06", art="WT", name="Handwaschbecken 45/28, nur kalt", r=(9.13, 9.015, 9.41, 9.465), ok=.86, kw="C16", ww=None, sw="S10", el="ohne Vorwandelement, mit Stockschrauben an KS-Wand; Eckventil +0,55", vr="KW 0,07 l/s"),
  dict(id="K04.1", raum="K04", art="WC", name="Wand-WC spülrandlos", r=(12.77, 6.33, 13.13, 6.87), ok=.42, kw="C12", ww=None, sw="G1", el="Vorwandelement WC, Bauhöhe 1,12 m", vr="0,13 l/s"),
  dict(id="K04.2", raum="K04", art="WT", name="Waschtisch 60", r=(13.45, 6.40, 14.05, 6.87), ok=.86, kw="C12", ww="W12", sw="G6", el="Vorwandelement WT", vr="KW/WW 0,07 l/s"),
  dict(id="K04.3", raum="K04", art="Dusche", name="Dusche bodengleich 90/90, Rinne nordseitig", r=(14.325, 5.97, 15.24, 6.87), ok=0, kw="C12", ww="W12", sw="G2", el="UP-Thermostat +1,10", vr="KW/WW 0,15 l/s"),
