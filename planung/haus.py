@@ -107,7 +107,7 @@ OEFFNUNGEN = [
     O("T08", "EG-IW1", 11.385, .885, 0, 2.135, "IT", "Innentür", "L", -1),
     O("T09", "EG-IW9", 5.25, .885, 0, 2.135, "IT", "Innentür", "L", 1),
     # KG Außen: Kellerfenster in Lichtschächten
-    O("K01F", "KG-AW-S", 2.00, 1.00, 1.225, 1.25, "LS", "Kellerfenster Notausstieg, Leibungsfenster", "L", 1, .9),
+    O("K01F", "KG-AW-S", 1.87, 1.26, 1.10, 1.385, "LS", "Kellerfenster Notausstieg, licht ≥ 0,90 x 1,20", "L", 1, .9),
     O("K02F", "KG-AW-S", 5.90, 1.00, 1.85, .625, "LS", "Kellerfenster, Leibungsfenster", "L", 1, .9),
     O("K03F", "KG-AW-S", 9.00, 1.00, 1.85, .625, "LS", "Kellerfenster, Leibungsfenster", "L", 1, .9),
     O("K04F", "KG-AW-S", 12.80, 1.00, 1.85, .625, "LS", "Kellerfenster, Leibungsfenster", "L", 1, .9),
@@ -160,7 +160,8 @@ DECKENLOCH = box(3.86, 6.485, 5.96, D-.25)    # Treppenöffnung in Decke über K
 GRUBE = dict(x0=11.05, y0=6.60, x1=12.05, y1=7.60, t=0.30)    # Vertiefung Hebeanlage in Bodenplatte
 VORWAND = [  # Installationsvorwände (Geschoss, x0,y0,x1,y1, Höhe über OKFF)
     ("EG", 9.525, 6.485, 9.725, D-.175, 1.20, "Bad West"), ("EG", 8.15, 7.915, 9.41, 8.115, 1.20, "WC Süd"),
-    ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.90, W-.25, 7.10, 1.20, "Duschbad Nord")]
+    ("EG", 12.185, 8.0, 12.285, D-.175, .60, "Wanne"), ("KG", 12.40, 6.90, W-.25, 7.10, 1.20, "Duschbad Nord"),
+    ("EG", .175, 9.615, 3.485, D-.175, .86, "Küche Nord")]
 
 def waende(g): return [w for w in WAENDE if w.g == g]
 def raeume(g): return [r for r in RAEUME if r.g == g]

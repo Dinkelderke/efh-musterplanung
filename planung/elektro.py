@@ -53,10 +53,10 @@ def pv_module():
             for j in range(3 if p < 5 else 0): o.append((x+s*bx, .95+j*ly, bx, 1.762, "O" if s else "W"))
         x += 2*bx+.45
     # sechste Doppelreihe nicht erforderlich: 26 Module
-    return o[:26]
+    return o[:24]+[o[24], o[27]]                  # 13 x West, 13 x Ost = zwei gleich ausgerichtete Strings
 PVM = pv_module()
 # --- Datenpunktliste
-DP = [("M01", "Außentemperatur", "AI", "NTC, Nordwand", "Regler VR 921/sensoCOMFORT o. glw."), ("M02", "Systemtemperatur Puffer oben", "AI", "Tauchfühler PUF", "Vorlauf-Istwert Trennspeicher"), ("M03", "Speichertemperatur TWW", "AI", "Tauchfühler SPW", "Ein 45 °C / Aus 50 °C"),
+DP = [("M01", "Außentemperatur", "AI", "NTC, Nordwand", "Systemregler sensoCOMFORT mit Funktionsmodul für 2 Pumpenkreise (Typ mit Hersteller abstimmen)"), ("M02", "Systemtemperatur Puffer oben", "AI", "Tauchfühler PUF", "Vorlauf-Istwert Trennspeicher"), ("M03", "Speichertemperatur TWW", "AI", "Tauchfühler SPW", "Ein 45 °C / Aus 50 °C"),
  ("M04", "Vorlauftemperatur HK1 EG", "AI", "Anlegefühler H1V", "Heizkurve/Kühl-Sollwert"), ("M05", "Vorlauftemperatur HK2 KG", "AI", "Anlegefühler H2V", "Heizkurve"), ("M06", "Raumtemperatur/-feuchte Wohnen", "AI", "Raumgerät E01", "Taupunktberechnung"),
  ("M07", "Raumtemperatur/-feuchte Schlafen", "AI", "Raumgerät E08", "Taupunktberechnung"), ("M08", "Taupunktwächter Verteiler EG", "DI", "Vorlaufbalken HKV-EG", "Kühlsperre hardwareseitig"), ("M09", "Temperaturwächter FBH HK1", "DI", "Anlegethermostat 50 °C", "Pumpe HK1 aus"), ("M10", "Temperaturwächter FBH HK2", "DI", "Anlegethermostat 50 °C", "Pumpe HK2 aus"),
  ("M11", "Pumpe HK1", "DO", "230 V Relais", "Ein/Aus"), ("M12", "Pumpe HK2", "DO", "230 V Relais", "Ein/Aus, im Kühlbetrieb gesperrt"), ("M13", "Zirkulationspumpe", "DO", "230 V Relais", "bedarfsgesteuert Taster/Zeit, max. 3 h/d"), ("M14", "Umschaltventil Heizen/TWW", "DO", "in MEH 97/6", "TWW-Vorrang"),

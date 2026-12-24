@@ -97,7 +97,7 @@ def tab_arm(b, x, y, gw, g):
     return b.p.tabelle(x, y, [12, 50, 22, 17, 25, 74], t, 1.7, "Armaturen") if len(t) > 1 else y
 ALLG_T = ["Höhen: RA = Rohrachse in m über OKFF des dargestellten Geschosses (OKFF EG ±0,00; OKFF KG −2,975). UK Rohdecke KG = +2,595 über OKFF KG.", "Steigpunkte: Kreis mit Schrägstrich, Angabe Unter-/Oberkante des Steigabschnitts.", "Durchbrüche siehe D-101 bis D-103, Koordination X-101 bis X-103, Befestigung M-101/M-102."]
 def basis(nr, titel, g, gw, fmt="A1"):
-    b = Blatt(nr, titel, fmt, "1:50", GN[gw]); f = b.feld(24, 175, 400, 330, 50, -2.6, -2.6); grund(f, g, "tga"); stempel(f, g, kurz=True); achsen(f, g, 1.6); f.kette([a[1] for a in ACHSEN_X], "x", D+1.25); f.kette([a[1] for a in ACHSEN_Y], "y", -1.25); return b, f
+    b = Blatt(nr, titel, fmt, "1:50/1:20" if nr in ("H-101", "T-101", "S-101", "L-101", "D-103") else "1:50", GN[gw]); f = b.feld(24, 175, 400, 330, 50, -2.6, -2.6); grund(f, g, "tga"); stempel(f, g, kurz=True); achsen(f, g, 1.6); f.kette([a[1] for a in ACHSEN_X], "x", D+1.25); f.kette([a[1] for a in ACHSEN_Y], "y", -1.25); return b, f
 def ende(b, hin, leg):
     y = b.kopf(ALLG_T+hin); b.legende(y+2, leg); b.nord(b.w-28, b.h-38); b.leiste(b.w-185, b.h-26, 50); return b.speichern()
 def lg(*k): return [("L", "L-"+x, SYS[x][1]) for x in k]
@@ -190,9 +190,9 @@ def entwaesserung(g):
         geraete(q, g, ("A",)); objekte(q, g, "sw")
         for l in ls: leitung(q, l, g)
         armaturen(q, g, "A")
+        if g == "KG": q.kreis(9.20, 7.60, .075, "L-SW", lt=""); q.notiz([(9.2, 7.6)], ["BA1 Bodenablauf DN 50", "mit Geruchsverschluss, OK −2,975"], 1.8, LY["L-SW"][0])
     zoom(b, f, g, inhalt, (8.8, 4.6, 15.3, 8.9), 166)
     if g == "KG":
-        f.kreis(9.20, 7.60, .075, "L-SW", lt=""); f.notiz([(9.2, 7.6)], ["BA1 Bodenablauf DN 50", "mit Geruchsverschluss, OK −2,975"], 1.8, LY["L-SW"][0])
         from .abwasser import ERDLTG
         for n, sy, p, dm in ERDLTG[:3]:
             q = [c for c in p if c[1] < 11.6][:2]; e = (q[0][0], 11.2); f.linie([q[0][:2], e], "L-"+sy, lt=""); f.notiz([(q[0][0], 10.9)], f"{n} {dm}", 1.8, LY["L-"+sy][0])
@@ -237,18 +237,19 @@ def elektro(g):
         if RAUM[raum].g == g: esym(f, a, x, y); f.notiz([(x, y)], f"{k}"+(f" +{z_(h)}" if h else ""), 1.4, (0, 60, 160), prio=5)
     if g == "KG":
         for i, c in rinnen_boxen(): f.rechteck(c[0], c[1], c[3], c[4], "T-RINNE"); 
-        f.notiz([(10, 7.95)], "Kabelrinne 100/60, RA +2,205 ü. OKFF KG", 1.8); f.rechteck(14.7, 8.55, 14.95, 8.65, "E-INST", farbe=(0, 130, 60)); f.notiz([(14.82, 8.6)], "HES Haupterdungsschiene +0,50", 1.8, (0, 130, 60))
+        f.notiz([(10, 7.95)], "Kabelrinne 100/60, RA +2,205 ü. OKFF KG", 1.8); [leitung(f, LTG[i], g) for i in ("E-ST", "E-WP")]; f.rechteck(14.7, 8.55, 14.95, 8.65, "E-INST", farbe=(0, 130, 60)); f.notiz([(14.82, 8.6)], "HES Haupterdungsschiene +0,50", 1.8, (0, 130, 60))
+    if g == "EG": leitung(f, LTG["E-ST"], g)
     t = [["Kreis", "Verbraucher", "P kW", "~", "LS", "FI", "Leitung", "L m", "I A", "ΔU %"]]+[[s["nr"], s["bez"], z_(s["p"], 2), str(s["ph"]), s["ls"], s["rcd"], s["ltg"], str(s["l"]), z_(s["i"], 1), z_(s["du"])] for s in SK]; y = b.p.tabelle(X, b.h-45, [10, 66, 11, 7, 12, 40, 24, 9, 10, 11], t, 1.6, "Stromkreisliste")
     t = [["Symbol", "Bedeutung"]]
     fy = 158; n = 0
     for a, tx in SY.items(): x0 = 30+(n % 3)*75; y0 = fy-(n//3)*8; esym(b.p, a, x0, y0) if False else None; n += 1
     pf = b.feld(26, 100, 240, 62, 50, 0, 0)
     for n, (a, tx) in enumerate(SY.items()): x0 = .25+(n % 3)*4.0; y0 = 2.85-(n//3)*.5; esym(pf, a, x0, y0); pf.text(x0+.25, y0-.04, tx, 1.9, "l")
-    return ende(b, ["Installation nach DIN VDE 0100, Installationszonen DIN 18015-3; Höhen = Mitte Gerät über OKFF.", "Bad/Duschbad: Schutzbereiche 0–2 nach DIN VDE 0100-701 einhalten, zusätzlicher Potentialausgleich prüfen.", "Stromkreis-Nr. siehe E-201; TGA-/MSR-Anschlüsse siehe E-103.", "Durchdringungen der luftdichten Ebene mit luftdichten Dosen."], [("L", "E-INST", "Installationsgerät"), ("L", "T-RINNE", "Kabelrinne"), ("L", "T-GERAET", "Verteiler/Gerät"), ("L", "T-WARTUNG", "Bedien-/Wartungsfläche")])
+    return ende(b, ["Installation nach DIN VDE 0100, Installationszonen DIN 18015-3; Höhen = Mitte Gerät über OKFF.", "Bad/Duschbad: Schutzbereiche 0–2 nach DIN VDE 0100-701 einhalten, zusätzlicher Potentialausgleich prüfen.", "Stromkreis-Nr. siehe E-201; TGA-/MSR-Anschlüsse siehe E-103.", "Durchdringungen der luftdichten Ebene mit luftdichten Dosen.", "Einzelbohrungen ≤ Ø 50 mm für Installationsleitungen legt das Gewerk Elektro vor Ort fest; Trassen E-ST und E-WP siehe D-101/D-103."], [("L", "E-INST", "Installationsgerät"), ("L", "T-RINNE", "Kabelrinne"), ("L", "T-GERAET", "Verteiler/Gerät"), ("L", "T-WARTUNG", "Bedien-/Wartungsfläche")])
 def elektro_tga():
     b, f = basis("E-103", "Elektro/MSR für TGA und Potentialausgleich Kellergeschoss", "KG", "E"); geraete(f, "KG", ("E",), wart=False); geraete(f, "KG", ("H", "T", "L", "A"), text=False, wart=False)
     for i, c in rinnen_boxen(): f.rechteck(c[0], c[1], c[3], c[4], "T-RINNE")
-    z = [("F1", "WP Außeneinheit", [(15.0, 9.3), (15.0, 10.4), (14.55, 10.6)]), ("F2", "MEH", [(11.2, 7.95), (11.2, 9.39)]), ("F3", "MSR-Verteiler", [(10.4, 7.95), (10.4, 6.55)]), ("F4", "Lüftungsgerät", [(7.6, 7.95), (7.6, 9.75), (7.0, 9.75)]), ("F5", "Hebeanlage", [(12.06, 7.95), (12.24, 7.95), (12.24, 7.6)]), ("F6", "Alarmgerät", [(12.06, 8.05), (12.24, 8.05), (12.24, 7.85)]), ("F27", "Wechselrichter", [(14.99, 8.3), (13.3, 8.3), (13.3, 7.4)]), ("RI", "Rinne – Zählerschrank", [(13.6, 8.65), (14.99, 8.65)])]
+    z = [("F1", "WP Außeneinheit", [(15.0, 9.3), (15.0, 10.82)]), ("F2", "MEH", [(11.2, 7.95), (11.2, 9.39)]), ("F3", "MSR-Verteiler", [(10.4, 7.95), (10.4, 6.55)]), ("F4", "Lüftungsgerät", [(7.6, 7.95), (7.6, 9.75), (7.0, 9.75)]), ("F5", "Hebeanlage", [(12.06, 7.95), (12.24, 7.95), (12.24, 7.6)]), ("F6", "Alarmgerät", [(12.06, 8.05), (12.24, 8.05), (12.24, 7.85)]), ("F27", "Wechselrichter", [(14.99, 8.3), (13.3, 8.3), (13.3, 7.4)]), ("RI", "Rinne – Zählerschrank", [(13.6, 8.65), (14.99, 8.65)])]
     for n, t, p in z: f.linie(p, "E-INST"); f.kreis(*p[-1], .05, "E-INST", fill=(0, 60, 160)); f.notiz([p[-1], p[-2]], f"{n} {t}", 1.7, (0, 60, 160))
     G = (0, 130, 60); hes = (14.82, 8.6); f.rechteck(14.7, 8.55, 14.95, 8.65, "E-INST", farbe=G); f.notiz([hes], "HES Haupterdungsschiene", 1.9, G)
     for n, x, y in (("PA Wasser (nach HWS)", 14.2, 9.62), ("PA Heizung", 11.55, 9.55), ("PA Lüftung", 7.0, 9.3), ("PA Erder (Anschlussfahne)", 15.1, 9.2), ("PA PV-Gestell/WR", 13.2, 7.3), ("PA Bewehrung", 15.1, 7.6)): f.linie([hes, (hes[0], y), (x, y)], "E-INST", .25, G, "D"); f.kreis(x, y, .05, "E-INST", farbe=G); f.notiz([(x, y)], n+" 1x6 mm²" if "Erder" not in n else n+" 1x16 mm²", 1.7, G)

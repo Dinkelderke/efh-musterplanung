@@ -4,8 +4,8 @@ import numpy as np
 from .netz import *
 DU = {"Dusche EG": .8, "WC Bad": 2.0, "WC EG": 2.0, "Waschtisch EG": .5, "Handwaschbecken": .5, "Badewanne": .8, "Spüle": .8, "Geschirrspüler": .8,
       "Dusche KG": .8, "WC KG": 2.0, "Waschtisch KG": .5, "Waschmaschine": .8, "Ausguss": .8, "Bodenablauf Technik": .8}
-AN = {"S2": ["Dusche EG"], "S3": ["WC Bad"], "S4": ["WC EG", "Handwaschbecken"], "S5": ["Waschtisch EG"], "S6": ["Badewanne"], "S8a": ["Spüle", "Geschirrspüler"], "S8": ["Spüle", "Geschirrspüler"],
-      "G1": ["WC KG", "Waschtisch KG"], "G2": ["Dusche KG"], "G3": ["Ausguss"], "G4": ["Waschmaschine"], "G5": ["Bodenablauf Technik"]}
+AN = {"S2": ["Dusche EG"], "S3": ["WC Bad"], "S4": ["WC EG"], "S5": ["Waschtisch EG", "Handwaschbecken"], "S10": ["Handwaschbecken"], "S6": ["Badewanne"], "S8a": ["Spüle", "Geschirrspüler"], "S8": ["Spüle", "Geschirrspüler"],
+      "G1": ["WC KG", "Waschtisch KG"], "G6": ["Waschtisch KG"], "G2": ["Dusche KG"], "G3": ["Ausguss"], "G4": ["Waschmaschine"], "G5": ["Bodenablauf Technik"]}
 KB = .5
 def qww(l): 
     s = sum(DU[x] for x in l); return max(KB*math.sqrt(s), max(DU[x] for x in l)), s

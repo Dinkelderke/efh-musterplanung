@@ -118,7 +118,7 @@ def bemassung(f, g):
     def innen_y(x):
         q = sorted((w.y0, w.y1) for w in waende(g) if w.richtung == "x" and w.x0 < x < w.x1); f.kette([p for a in q for p in a], "y", x)
     if g == "EG": innen_x(1.25); innen_x(8.30); innen_y(1.35); innen_y(7.45); innen_y(11.0); innen_y(13.05)
-    else: innen_x(1.25); innen_x(8.60); innen_y(1.35); innen_y(7.45); innen_y(12.10); innen_y(14.55)
+    else: innen_x(1.25); innen_x(8.60); innen_y(1.35); innen_y(7.45); innen_y(11.35); innen_y(14.55)
     # Türen in Innenwänden: Lage zu nächster Wandecke
     for o in oeff(g):
         if o.w.typ == "AW": continue
