@@ -2,7 +2,7 @@
 
 Erzeugt mit `python3 pruefung/pruefskript.py`, Planungsstand Index B (24.12.2026).
 
-**ERGEBNIS: 93 Prüfpunkte, 3 Fehler, 0 ungelöste Kollisionen**
+**ERGEBNIS: 94 Prüfpunkte, 2 Fehler, 0 ungelöste Kollisionen**
 
 Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweitrechnung (`zweitrechnung.py`) nimmt die Geometrie aus den IFC-Dateien und nutzt andere Rechenwege; Eingangsdaten wie Schichtaufbauten, Pumpenkennlinie und Normfaktoren sind gemeinsam. Fehler in diesen Eingangsdaten deckt sie deshalb nicht auf.
 
@@ -49,7 +49,8 @@ Das Skript liest die ausgelieferten IFC-, DXF-, PDF- und XLSX-Dateien. Die Zweit
 | H-111: alle Heizkreise mit Volumenstrom wie Berechnung | 6 Kreise | ok |
 | H-112: alle Heizkreise mit Volumenstrom wie Berechnung | 11 Kreise | ok |
 | Durchbruchspläne: alle Nummern der Durchbruchsliste enthalten | 62 Durchbrüche | ok |
-| Durchbruchsliste = Datenbasis = IFC-Öffnungen | 68 | FEHLER |
+| Durchbruchsliste = Datenbasis = IFC-Öffnungen | 68, davon 6 Attika-Aussparungen | ok |
+| Attika-Aussparungen in D-102, A-105 und A-411 eingetragen | 6 | ok |
 | Jede Leitungsnummer in Gewerkeplan oder Schema | 88 Leitungen | ok |
 | Alle Positionsnummern in Schemata und Zentralenplänen | 79 Positionen | ok |
 | Alle Stromkreise im Übersichtsschaltplan |  | ok |
