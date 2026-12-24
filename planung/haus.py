@@ -88,7 +88,7 @@ OEFFNUNGEN = [
     O("F03", "EG-AW-S", 8.76, 1.51, .85, 1.41, "F", "Fenster einflügelig DK, Rettungsweg", "L", 1),
     O("F04", "EG-AW-S", 12.51, 1.51, .85, 1.41, "F", "Fenster einflügelig DK, Rettungsweg", "R", 1),
     O("F05", "EG-AW-W", 1.68, 2.01, 0, 2.26, "FT", "Fensterelement bodentief, 1 Flügel DK, 1 fest", "L", 1),
-    O("F06", "EG-AW-W", 6.93, 1.01, .85, 1.41, "F", "Fenster einflügelig DK", "L", 1),
+    O("F06", "EG-AW-W", 6.93, 1.01, 1.10, 1.16, "F", "Fenster einflügelig DK", "L", 1),
     O("F07", "EG-AW-N", 1.18, 1.51, 1.10, 1.16, "F", "Küchenfenster einflügelig DK", "L", -1),
     O("F08", "EG-AW-N", 4.40, 1.01, 1.25, 1.01, "F", "Treppenfenster Festverglasung", "L", -1),
     O("T01", "EG-AW-N", 6.455, 1.26, 0, 2.26, "HT", "Haustür RC 2, UD ≤ 1,0", "R", -1, 1.0, .0, False),
