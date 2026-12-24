@@ -35,3 +35,12 @@ python3 pruefung/pruefskript.py
 ```
 
 Maße ändert man nur in `planung/basis.py`, `planung/haus.py` und `planung/netz.py`; danach beide Befehle ausführen.
+
+## Hinweise zur Nutzung
+
+- **Entstehung:** Ein Technischer Systemplaner hat den Auftrag formuliert ([AUFTRAG.md](AUFTRAG.md)), um zu sehen, wie weit eine KI ohne Hilfe kommt. Pläne, Berechnungen, Texte und Programm hat die KI (Claude) erstellt. Auch die unabhängige Prüfung haben KI-Agenten gemacht, keine Fachpersonen.
+- **Fiktives Projekt:** Grundstück, Bauherrschaft und Termine sind erfunden. Es gibt kein Bauvorhaben dazu.
+- **Keine Gewähr:** Die Unterlagen dienen nur zur Anschauung. Für Richtigkeit, Vollständigkeit und Eignung wird keine Gewähr übernommen. Sie ersetzen keine Fachplanung und dürfen nicht als Grundlage für Bauantrag, Bestellung oder Ausführung dienen.
+- **Normen und Produktdaten:** Viele Werte stammen aus Sekundärquellen und Suchauszügen, nicht aus den Originalen, siehe [quellen.md](quellen.md). Normtexte und Herstellerunterlagen sind nicht enthalten.
+- **Hersteller und Marken:** Fabrikate sind Planungsbeispiele. Es besteht keine Verbindung zu den genannten Firmen, die Nennung ist keine Empfehlung. Marken gehören ihren Inhabern.
+- **Lizenz:** Es ist keine Lizenz vergeben.
