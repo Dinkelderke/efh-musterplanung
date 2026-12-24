@@ -40,6 +40,10 @@ KW = kellerwand()
 STURZ = []
 for o in ("F01", "F02", "F05"):
     q = OEF[o]; ed = PL[2]["ed"]*(.45*4.873 if q.wand[-1] in "SN" else 1.0)+GG*3; l = q.b+.2; m = ed*l*l/8; a, _ = biegung(m/.175, .34-.045); STURZ.append(dict(id=o, l=l, ed=ed, m=m, as_=a*.175, h=UKD["EG"]-OEF[o].z1+D_EG))
+def sturz_iw(n, l0, ed, h):
+    l = l0+.2; m = ed*l*l/8; a, xd = biegung(m/.175, h-.045); STURZ.append(dict(id=n, l=l, ed=ed, m=m, as_=a*.175, h=h, xd=xd))
+_b = (4.873+4.82)/2; _eg = 1.25*PL[2]["ed"]*_b+GG*.175*25*.34; _kg = WD[1]["N"]
+sturz_iw("D01 (IW1 EG)", OEF["D01"].b, _eg, .34); sturz_iw("T02, T07, T08 (IW1 EG)", .885, _eg, .46); sturz_iw("T21, T23, T24 (IW1 KG, eigener Balken unter Durchbruch)", .885, _kg, .28); sturz_iw("T22 (IW1 KG)", .885, _kg, .46); sturz_iw("T25 (IW3 KG, eigener Balken unter Durchbruch)", .885, PL[0]["ed"]+GG*.175*20*2.76, .22)
 AUFTRIEB = dict(frei=UK_AUSH-HGW)
 if __name__ == "__main__":
     for x in PL+WD+[GR, KW]+STURZ+[AUFTRIEB, dict(sk=sk)]: print({k: round(v, 3) if isinstance(v, float) else v for k, v in x.items()})

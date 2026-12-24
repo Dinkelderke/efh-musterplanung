@@ -133,6 +133,14 @@ def din(o):
     if o.art == "DG" or "Festverglasung" in o.bez: return "–"
     l = o.anschlag == "L"; return "links" if (l == (o.auf < 0) if o.w.richtung == "x" else l == (o.auf > 0)) else "rechts"
 
+def fluegel(o):
+    """Flügelteilung: (von, bis, Art 'HS'|'DK'|'F', Bandseite 'L'|'R') entlang der Wandkoordinate; L = kleinere Koordinate"""
+    m = o.a+o.b/2
+    if "Festverglasung" in o.bez: return [(o.a, o.a+o.b, "F", "")]
+    if "Schiebe" in o.bez: return [(o.a, m, "HS", ""), (m, o.a+o.b, "F", "")]
+    if o.art == "FT": return [(o.a, m, "DK", "L"), (m, o.a+o.b, "F", "")] if o.anschlag == "L" else [(o.a, m, "F", ""), (m, o.a+o.b, "DK", "R")]
+    return [(o.a, o.a+o.b, "DK", o.anschlag)]
+DA_HOCH, DA_TIEF, DA_GEF = .333, .14, .02     # Gefälledämmung Nord/Süd, i. M. 23,5 cm
 R = Raum
 _e, _k = .175, .25
 RAEUME = [

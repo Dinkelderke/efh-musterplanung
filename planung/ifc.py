@@ -117,7 +117,7 @@ def architektur():
             if o.z0 <= u+1e-6 and o.z1 >= v-1e-6: q = o.rect; y = o.w.richtung == "y"; P = P.difference(box(q[0]-(.5 if y else 0), q[1]-(0 if y else .5), q[2]+(.5 if y else 0), q[3]+(0 if y else .5)))
         CV(f"Perimeterdämmung Wand Zone {i+1}", P, u, v-u, "KG", "INSULATION", "XPS 036, 12 cm", (150, 190, 220))
     CV("Perimeterdämmung Bodenplatte", a0.buffer(.13, join_style=2).difference(gr.buffer(.25, join_style=2)), UK_BP-XPS_BP, XPS_BP, "KG", "INSULATION", "XPS 300 036, 12 cm", (150, 190, 220))
-    CV("Gefälledämmung Dach (i. M.)", box(.175, .175, W-.175, D-.175), OK_DD, .22, "DA", "INSULATION", "PIR 023, i. M. 22 cm", (245, 225, 160)); CV("Dachabdichtung", box(.175, .175, W-.175, D-.175), OK_DD+.22, .01, "DA", "MEMBRANE", "Bitumenbahnen 2-lagig", (60, 60, 60))
+    CV("Gefälledämmung Dach (i. M.)", box(.175, .175, W-.175, D-.175), OK_DD, .235, "DA", "INSULATION", "PIR 023, i. M. 23,5 cm", (245, 225, 160)); CV("Dachabdichtung", box(.175, .175, W-.175, D-.175), OK_DD+.235, .01, "DA", "MEMBRANE", "Bitumenbahnen 2-lagig", (60, 60, 60))
     for r in RAEUME:
         P = r.fertig.difference(DECKENLOCH) if r.nr == "E03" else r.fertig
         for n, z, h, mt in (("Dämmung", 0, AUFBAU[r.g]-.08, "EPS DEO/DES 035"), ("Estrich", AUFBAU[r.g]-.08, .066, "Zementestrich CT-F4"), ("Belag", AUFBAU[r.g]-.014, .014, r.belag)): CV(f"{n} {r.nr}", P, OKRD[r.g]+z, h, r.g, "FLOORING", mt, (210, 200, 190))
@@ -125,9 +125,9 @@ def architektur():
         m.menge(e, "Qto_SpaceBaseQuantities", {"NetFloorArea": ("Area", r.nrf), "NetVolume": ("Volume", r.vol), "Height": ("Length", r.lh)}); m.f.createIfcRelAggregates(m.g(("SP", r.nr)), m.oh, None, None, m.st[r.g], [e])
     # Treppe
     t = TREPPE; g = []
-    for i in range(1, t["n1"]): y = t["y0"]+(i-1)*AUFTR; g += m.prisma(box(t["x0"], y, t["x0"]+1, y+AUFTR), OKFF["KG"]+max(0, i*STEIG-.35), min(i*STEIG, .35), ST["KG"])
+    for i in range(1, t["n1"]): y = t["y0"]+(i-1)*AUFTR; g += m.prisma(box(t["x0"]+t["fuge"], y, t["x0"]+t["fuge"]+t["lauf_b"], y+AUFTR), OKFF["KG"]+max(0, i*STEIG-.35), min(i*STEIG, .35), ST["KG"])
     g += m.prisma(box(t["x0"], t["podest_y"], t["x1"], D-.25), OKFF["KG"]+9*STEIG-.20, .20, ST["KG"])
-    for i in range(1, t["n2"]): y = t["podest_y"]-i*AUFTR; g += m.prisma(box(t["x1"]-1, y, t["x1"], y+AUFTR), OKFF["KG"]+(9+i)*STEIG-.35, .35, ST["KG"])
+    for i in range(1, t["n2"]): y = t["podest_y"]-i*AUFTR; g += m.prisma(box(t["x1"]-t["fuge"]-t["lauf_b"], y, t["x1"]-t["fuge"], y+AUFTR), OKFF["KG"]+(9+i)*STEIG-.35, .35, ST["KG"])
     m.el("IfcStair", "Treppe KG–EG", g, "KG", typ="HALF_TURN_STAIR", rgb=(190, 190, 185), mat="Stahlbeton-Fertigteil", ps={"Pset_StairCommon": {"NumberOfRiser": STUFEN, "NumberOfTreads": STUFEN-2, "RiserHeight": STEIG, "TreadLength": AUFTR}})
     for v in VORWAND: m.el("IfcWall", "Vorwand "+v[6], m.prisma(box(*v[1:5]), OKRD[v[0]], v[5]-OKRD[v[0]]+OKFF[v[0]], ST[v[0]]), v[0], typ="PLUMBINGWALL", rgb=(210, 225, 210), mat="Trockenbau-Vorwand")
     # Durchbrüche

@@ -25,7 +25,7 @@ def lichtschacht(o):
     s = o.wand[-1]; c = o.a+o.b/2; b = 1.25 if o.hoehe < 1 else 1.50; t = .60 if o.hoehe < 1 else .90; e = DAEMM["KG"]+.02
     return {"S": box(c-b/2, -e-t, c+b/2, -e), "N": box(c-b/2, D+e, c+b/2, D+e+t), "W": box(-e-t, c-b/2, -e, c+b/2), "O": box(W+e, c-b/2, W+e+t, c+b/2)}[s]
 def treppe(f, g, grau=False):
-    t = TREPPE; L = "A-GRAU" if grau else "A-TREPPE"; x0, x1, y0, yp = t["x0"], t["x1"], t["y0"], t["podest_y"]; xm = x0+t["lauf_b"]; yn = D-.25 if g == "KG" else D-.175
+    t = TREPPE; L = "A-GRAU" if grau else "A-TREPPE"; x0, x1, y0, yp = t["x0"], t["x1"], t["y0"], t["podest_y"]; x0, x1 = x0+t["fuge"], x1-t["fuge"]; xm = x0+t["lauf_b"]; yn = D-.25 if g == "KG" else D-.175
     for i in range(9): f.linie([(x0, y0+.28*i), (xm, y0+.28*i)], L)
     for i in range(8): f.linie([(x1-t["lauf_b"], yp-.28*i), (x1, yp-.28*i)], L)
     f.rechteck(xm, y0, x1-t["lauf_b"], yp, L); f.linie([(x0, yp), (x1, yp)], L)
@@ -72,11 +72,12 @@ def grund(f, g, art="arch", stempel=True):
             else: f.umriss(b.difference(b.buffer(-.0125, join_style=2)), "A-GRAU-F" if G else "A-WAND")
             f.linie([(s["x0"], s["y0"]), (s["x1"], s["y1"])], "A-GRAU" if G else "A-VERDECKT", lt="")
             f.linie([(s["x0"], s["y1"]), (s["x1"], s["y0"])], "A-GRAU" if G else "A-VERDECKT", lt="")
-        f.rechteck(3.86, 9.60, 3.90, 9.60+.001, "A-GRAU"); f.linie([(3.52, 9.815), (3.52, 9.56), (3.685, 9.56)], "A-GRAU-F" if G else "A-WAND")
+        f.linie([(3.205, 9.815), (3.205, 9.545), (3.685, 9.545)], "A-GRAU-F" if G else "A-WAND"); f.linie([(3.23, 9.815), (3.23, 9.57), (3.685, 9.57)], "A-GRAU" if G else "A-FENSTER")
+        f.linie([(3.86, 6.46), (4.91, 6.46), (4.91, 8.725)], "A-GRAU" if G else "A-TREPPE", .5)
     else:
         q = GRUBE; f.rechteck(q["x0"], q["y0"], q["x1"], q["y1"], "A-GRAU" if G else "A-VERDECKT")
-STP = {"E01": (3.9, 1.9), "E02": (1.9, 6.35), "E03": (9.2, 5.42), "E04": (7.12, 7.35), "E05": (8.78, 6.98), "E06": (8.62, 8.90), "E07": (10.75, 7.75), "E08": (13.6, 3.5), "E09": (9.6, 3.0), "E10": (13.65, 7.0),
-       "K01": (8.6, 5.42), "K02": (8.9, 8.05), "K03": (9.5, 2.4), "K04": (13.55, 5.62), "K05": (2.6, 2.4), "K06": (6.6, 2.4), "K07": (13.75, 8.45), "K08": (13.2, 2.4), "K09": (2.0, 7.4)}
+STP = {"E01": (3.9, 1.9), "E02": (1.9, 6.35), "E03": (9.2, 5.42), "E04": (7.0, 7.7), "E05": (8.78, 6.98), "E06": (8.62, 8.90), "E07": (10.95, 8.05), "E08": (13.6, 3.5), "E09": (9.6, 3.0), "E10": (13.65, 7.0),
+       "K01": (8.6, 5.42), "K02": (8.9, 8.05), "K03": (9.5, 2.4), "K04": (14.12, 5.45), "K05": (2.6, 2.4), "K06": (6.6, 2.4), "K07": (13.75, 8.45), "K08": (13.2, 2.4), "K09": (2.0, 7.4)}
 def stempel(f, g, kurz=False, extra=None):
     for r in raeume(g):
         z = [f"{r.nr} {r.name}"]
@@ -84,7 +85,7 @@ def stempel(f, g, kurz=False, extra=None):
             z += [f"A = {z_(r.nrf)} m²   U = {z_(r.fertig.length)} m", f"LH = {z_(r.lh)} m   {r.belag}", f"OKFF {kote(OKFF[g])} / OKRD {kote(OKRD[g])}"]
         if extra and extra.get(r.nr): z += extra[r.nr]
         x, y = STP[r.nr]; h = 1.9 if not kurz else 1.8
-        if r.nr in ("E05", "E06") and not kurz: z = [f"{r.nr}", r.name, f"{z_(r.nrf)} m²"]
+        if r.nr in ("E04", "E05", "E06", "E07") and not kurz: z = [f"{r.nr}", r.name, f"{z_(r.nrf)} m²"]
         f.notiz([(x, y)], z, h, nah=False, linie=False, rahmen=not kurz, prio=2, fett=False)
 def achsen(f, g, ex=1.9):
     for n, x in ACHSEN_X: f.achse(x, n, "x", -.45, D+ex)
@@ -119,6 +120,19 @@ def bemassung(f, g):
         q = sorted((w.y0, w.y1) for w in waende(g) if w.richtung == "x" and w.x0 < x < w.x1); f.kette([p for a in q for p in a], "y", x)
     if g == "EG": innen_x(1.25); innen_x(8.30); innen_y(1.35); innen_y(7.45); innen_y(11.0); innen_y(13.05)
     else: innen_x(1.25); innen_x(8.60); innen_y(1.35); innen_y(7.45); innen_y(11.35); innen_y(14.55)
+    # Treppe, Lichtschächte, Schächte
+    t = TREPPE; f.kette([t["x0"], t["x0"]+t["fuge"], t["x0"]+t["fuge"]+t["lauf_b"], t["x1"]-t["fuge"]-t["lauf_b"], t["x1"]-t["fuge"], t["x1"]], "x", 6.62, h=1.7); f.kette([5.11, t["y0"], t["podest_y"], D-AWD[g]], "y", 5.45 if g == "EG" else 4.62, h=1.7)
+    if g == "KG":
+        for o in oeff(g):
+            if o.art != "LS": continue
+            b = lichtschacht(o).bounds; s_ = o.wand[-1]; e = f.m(3)
+            if s_ in "SN": k_ = b[1]+e if s_ == "S" else b[3]-e; f.kette([b[0], b[2]], "x", k_, h=1.7); f.kette([b[1], b[3]], "y", b[2]-e, h=1.7)
+            else: k_ = b[0]+e if s_ == "W" else b[2]-e; f.kette([b[1], b[3]], "y", k_, h=1.7); f.kette([b[0], b[2]], "x", b[3]-e, h=1.7)
+        f.kette([6.485, GRUBE["y0"], GRUBE["y1"], D-AWD[g]], "y", GRUBE["x0"]-.15, h=1.7); f.kette([GRUBE["x0"], GRUBE["x1"], 12.285], "x", GRUBE["y1"]+.45, h=1.7)
+    else:
+        f.kette([D-.255-.02+.02, D-.175], "y", 3.25, h=1.7) if False else None
+        f.kette([6.485, 7.375, 7.45, 7.80, 7.915, 8.115, D-.175], "y", 9.30, h=1.7); f.kette([SCHACHT2["y0"], SCHACHT2["y1"], D-.175], "y", 6.62, h=1.7); f.kette([6.135, SCHACHT2["x1"]], "x", 8.04, h=1.7)
+        f.kette([3.205, 3.685], "x", 9.44, h=1.7); f.kette([9.545, 9.815], "y", 3.10, h=1.7)
     # Türen in Innenwänden: Lage zu nächster Wandecke
     for o in oeff(g):
         if o.w.typ == "AW": continue

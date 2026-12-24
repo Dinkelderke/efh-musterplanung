@@ -202,6 +202,8 @@ def db_plan(nr, titel, g, L, dach=False, decke=False):
             if w.richtung == "x": f.kette([ACHSEN_X[0][1]]+q+[ACHSEN_X[-1][1]], "x", {"KG-AW-N": D+.85, "EG-AW-N": D+.85, "KG-IW1": 4.55, "KG-IW5": 6.95, "KG-IW12": 7.5, "EG-IW5": 6.75, "EG-IW8": 8.3}.get(bt, w.y0-.4), 1.8)
             else: f.kette([ACHSEN_Y[1][1]]+q+[ACHSEN_Y[2][1]], "y", w.x0-.45, 1.8)
     else:
+        if any(d["bt"] == "DK" for d in L):
+            q = DECKENLOCH.bounds; f.rechteck(*q, "T-DB", .6); f.linie([q[:2], q[2:]], "T-DB", .18); f.linie([(q[0], q[3]), (q[2], q[1])], "T-DB", .18); f.notiz([(4.9, 8.2)], ["Treppenöffnung 2,10 x 3,255 m", "Rand: Umwehrung A-409"], 2.0, prio=2); f.kette([0, q[0], q[2], W], "x", 9.0, 1.7); f.kette([0, q[1], q[3], D], "y", 5.0, 1.7)
         R_ = (7.9, 6.35, 12.6, 9.95); aus = [d for d in L if not (R_[0] < d["x"] < R_[2] and d["y"] > R_[1])]; inn = [d for d in L if d not in aus]
         u = lambda l: sorted({round(v, 3) for v in l}); q_ = lambda c: [d for d in aus if c(d)]
         f.kette([0]+u(d["x"] for d in q_(lambda d: d["y"] > 7.2))+[W], "x", D+.75, 1.7); f.kette([0]+u(d["x"] for d in q_(lambda d: d["y"] <= 7.2))+[W], "x", -.55, 1.7)
@@ -281,21 +283,16 @@ def grundl():
     y = b.kopf(["Vor Ausführung Sohlhöhe des Anschlusskanals einmessen (Annahme −2,65); Anschlusshöhe anpassen.", "Rohrbettung DIN EN 1610, Sand 0/2, Warnband; Dichtheitsprüfung vor Verfüllung (Luft oder Wasser).", "Versickerung DWA-A 138-1; wasserrechtliche Anzeige/Erlaubnis bei der Unteren Wasserbehörde klären.", "Kein Anschluss von Regenwasser an den Schmutzwasserkanal."]); b.legende(y+2, [("L", "L-SW", "Schmutzwasser"), ("L", "L-SWD", "SW-Druckleitung"), ("L", "L-RW", "Regenwasser"), ("L", "A-GRENZE", "Grundstücksgrenze")]); b.nord(b.w-28, 330); b.leiste(b.w-200, 300, 100); return b.speichern()
 def RAUMZU(o):
     c = box(*o.rect).centroid; h = o.w.richtung == "x"; P_ = [Point(c.x+(0 if h else k), c.y+(k if h else 0)) for k in (.4, -.4)]; return "/".join(r.nr for r in raeume(o.w.g) if any(r.poly.contains(p) for p in P_))+("  fest" if "Festverglasung" in o.bez else "  RC 2" if o.art == "HT" else "  Pfeil: Schiebeflügel" if "Schiebe" in o.bez else "")
+from .plaene_arch import fluegel_z
 def oeffnungen():
     b = Blatt("A-501", "Fenster- und Türübersicht", "A1", "1:50", "Architektur"); O = list(OEFFNUNGEN); sp = 9; dx, dy = 86, 84; f = b.feld(28, 170, 800, 400, 50, 0, 0)
     for i, o in enumerate(o for o in O if o.art != "DG"):
         x = .75+(i % sp)*4.35; y = 16.5-(i//sp)*3.7; f.rechteck(x, y, x+o.b, y+o.hoehe, "A-WAND"); 
-        if o.art in ("IT", "HT"): f.rechteck(x+.06, y, x+o.b-.06, y+o.hoehe-.06, "A-TUER"); s_ = x+o.b-.06 if o.anschlag == "L" else x+.06; q_ = x+.06 if o.anschlag == "L" else x+o.b-.06; f.linie([(s_, y), (q_, y+(o.hoehe-.06)/2), (s_, y+o.hoehe-.06)], "A-VERDECKT")
+        if o.art in ("IT", "HT"): f.rechteck(x+.06, y, x+o.b-.06, y+o.hoehe-.06, "A-TUER"); s_, q_ = (x+.06, x+o.b-.06) if din(o) == "links" else (x+o.b-.06, x+.06); f.linie([(s_, y), (q_, y+(o.hoehe-.06)/2), (s_, y+o.hoehe-.06)], "A-VERDECKT")
         else:
-            f.rechteck(x+.08, y+.08, x+o.b-.08, y+o.hoehe-.08, "A-FENSTER"); n = 2 if o.b > 1.6 else 1
-            for k in range(n if "Festverglasung" not in o.bez else 0):
-                xa = x+.08+k*(o.b-.16)/n; xe = xa+(o.b-.16)/n; (f.linie([(xe, y+.08), (xe, y+o.hoehe-.08)], "A-FENSTER") if k < n-1 else None)
-                if "Hebe-Schiebe" in o.bez:
-                    if k == 1: f.linie([(xe-.15, y+.5), (xa+.15, y+.5)], "A-VERDECKT", .35); f.linie([(xa+.3, y+.58), (xa+.15, y+.5), (xa+.3, y+.42)], "A-VERDECKT", .35)
-                    continue
-                if n == 1 or k == 1 or o.art == "F": f.linie([(xe, y+.08), (xa, y+o.hoehe/2), (xe, y+o.hoehe-.08)], "A-VERDECKT"); f.linie([(xa, y+.08), ((xa+xe)/2, y+o.hoehe-.08), (xe, y+.08)], "A-VERDECKT")
-        f.kette([x, x+o.b], "x", y-.25, 2.0); f.kette([y, y+o.hoehe], "y", x-.22, 2.0); f.text(x+o.b/2, y+o.hoehe+.38, o.id, 3, "m", fett=True); f.text(x+o.b/2, y+o.hoehe+.14, f"BRH {cm(o.br) if o.br else '0'}", 1.8, "m"); f.text(x+o.b/2, y-.62, RAUMZU(o), 1.7, "m")
-    y = b.kopf(["Rohbaumaße; Fertigmaße nach örtlichem Aufmaß. Ansicht von außen bzw. von der Aufschlagseite.", "Rettungsfenster (Schlafräume, K05) licht ≥ 0,90 x 1,20 m, Brüstung ≤ 1,20 m; Lichtschacht vor K01F mit Steigeisen und von innen öffenbarem Rost.", "Vollständige Eigenschaften (Uw, g, RC, Beschlag, Luftspalt) siehe listen/Fenster-Tuerliste.xlsx."]); b.legende(y+2, [("L", "A-WAND", "Rohbauöffnung"), ("L", "A-VERDECKT", "Öffnungsart (Spitze = Band)")]); b.leiste(300, 60, 50); return b.speichern()
+            m_ = (lambda u, o=o, x=x: x+u-o.a) if o.wand[-1] in "SO" else (lambda u, o=o, x=x: x+o.a+o.b-u); fluegel_z(f, o, m_, "A-VERDECKT", y-o.z0)
+        f.kette([x, x+o.b], "x", y-.25, 2.0); f.kette([y, y+o.hoehe], "y", x-.22, 2.0); f.text(x+o.b/2, y+o.hoehe+.38, o.id, 3, "m", fett=True); f.text(x+o.b/2, y+o.hoehe+.14, f"BRH {cm(o.br) if o.br else '0'}", 1.8, "m"); f.text(x+o.b/2, y-.62, RAUMZU(o)+(f"  DIN {din(o)}" if o.art in ("IT", "HT") else ""), 1.7, "m")
+    y = b.kopf(["Rohbaumaße; Fertigmaße nach örtlichem Aufmaß. Fenster: Ansicht von außen. Türen: Ansicht von der Aufschlagseite (DIN 107), dort links/rechts wie Türliste.", "Rettungsfenster (Schlafräume, K05) licht ≥ 0,90 x 1,20 m, Brüstung ≤ 1,20 m; Lichtschacht vor K01F mit Steigeisen und von innen öffenbarem Rost.", "Vollständige Eigenschaften (Uw, g, RC, Beschlag, Luftspalt) siehe listen/Fenster-Tuerliste.xlsx."]); b.legende(y+2, [("L", "A-WAND", "Rohbauöffnung"), ("L", "A-VERDECKT", "Öffnungsart (Basis = Band, Spitze = Griff)")]); b.leiste(300, 60, 50); return b.speichern()
 def alle():
     W_ = lambda g: [d for d in DB if d["wo"] == "W" and d["g"] == g]; Dk = lambda bt: [d for d in DB if d["wo"] == "D" and d["bt"] == bt]
     return [oeffnungen(), grundl(), tz_gr(), tz_schnitte(), bad(), kueche(), duschbad(), befestigung("M-101", "HT", "Befestigungsplan Heizung und Trinkwasser Kellergeschoss"), befestigung("M-102", "ALE", "Befestigungsplan Entwässerung, Lüftung, Elektrotrassen Kellergeschoss"),
