@@ -19,7 +19,8 @@ except KeyError:
     pdfmetrics.registerFontFamily("LS", normal="LS", bold="LSB", italic="LSI", boldItalic="LSB")
 ST_ = dict(n=ParagraphStyle("n", fontName="LS", fontSize=9, leading=12, spaceAfter=3), z=ParagraphStyle("z", fontName="LS", fontSize=7.6, leading=9.4), zb=ParagraphStyle("zb", fontName="LSB", fontSize=7.6, leading=9.4), zr=ParagraphStyle("zr", fontName="LS", fontSize=7.6, leading=9.4, alignment=2),
            h1=ParagraphStyle("h1", fontName="LSB", fontSize=15, leading=19, spaceAfter=6), h2=ParagraphStyle("h2", fontName="LSB", fontSize=11.5, leading=15, spaceBefore=8, spaceAfter=3, keepWithNext=1), h3=ParagraphStyle("h3", fontName="LSB", fontSize=9.5, leading=12, spaceBefore=5, spaceAfter=2, keepWithNext=1), kl=ParagraphStyle("kl", fontName="LSI", fontSize=7.6, leading=9.5, textColor=colors.Color(.3, .3, .3)))
-esc = lambda t: str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+_HO = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "−0123456789")
+esc = lambda t: re.sub(r"⁻[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[⁰⁴⁵⁶⁷⁸⁹]+", lambda m: f"<super>{m.group(0).translate(_HO)}</super>", str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 def P(t, s="n", roh=False): return Paragraph(t if roh else esc(t), ST_[s])
 def pdf(datei, nr, titel, story, quer=False, untertitel="LPH 5 Ausführungsplanung"):
     gr = landscape(A4) if quer else A4; tmp = datei+".tmp"
